@@ -376,31 +376,69 @@ button, input {
 .chev { color: var(--ink-soft); font-size: 13px; flex-shrink: 0; }
 .home-footer-note { text-align: center; font-size: 11.5px; color: var(--ink-soft); padding: 6px 0 4px; }
 
+/* Informational Game Summary (clearly non-clickable, soft recessed style) */
 .selected-game-banner {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: var(--radius-card);
-  background: var(--honey-bg);
-  border: 1.4px solid var(--border);
-  box-shadow: var(--shadow-sm);
+  gap: 13px;
+  padding: 14px 14px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #F5EFE2 0%, #EFE6D5 100%);
+  border: 1px dashed rgba(138, 118, 96, 0.45);
+  border-left: 4px solid var(--honey-dark);
+  box-shadow: none;
+}
+.selected-game-banner .game-thumb {
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(59, 46, 38, 0.2);
+  border-radius: 12px;
+}
+.selected-game-eyebrow {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #8A5D0F;
+  letter-spacing: 0.3px;
+  margin-bottom: 2px;
+}
+.mode-divider {
+  height: 1px;
+  background: rgba(59, 46, 38, 0.12);
+  margin: 2px 2px 4px;
 }
 
+/* Tactile Action Mode Buttons (clearly clickable) */
 .mode-card {
   width: 100%;
   display: flex;
   align-items: center;
   gap: 13px;
-  padding: 14px;
-  border-radius: var(--radius-card);
-  background: var(--card);
-  border: 1.4px solid var(--border);
-  box-shadow: var(--shadow-sm);
+  padding: 15px 14px;
+  border-radius: 18px;
+  background: #FFFDF8;
+  border: 1.9px solid var(--border);
+  box-shadow: 0 4px 0 var(--border);
   text-align: left;
   cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
-.mode-card:active { transform: translateY(1.5px); box-shadow: none; }
+.mode-card:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--border); }
+.mode-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: 1.4px solid var(--border);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 2px 0 rgba(59, 46, 38, 0.22);
+}
+.mode-cta-sage { background: var(--sage); color: #FFFFFF; }
+.mode-cta-sky { background: var(--sky); color: #FFFFFF; }
 .mode-ico-box {
   width: 56px;
   height: 56px;
@@ -1286,58 +1324,147 @@ button, input {
 }
 
 
-/* Seamless Home Top Bar & Tiny Version Tag */
+/* Full-Bleed Atmospheric Home Screen with Natural Background Blend */
+#screen-home {
+  position: relative;
+}
 .home-top-bar {
-  background: transparent;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  background: linear-gradient(180deg, rgba(251, 247, 238, 0.85) 0%, rgba(251, 247, 238, 0) 100%);
   border-bottom: none;
-  padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 2px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 8px;
+  pointer-events: none;
+}
+.home-top-bar .top-actions,
+.home-top-bar button {
+  pointer-events: auto;
+}
+.home-top-bar .btn-icon-sq {
+  background: rgba(255, 253, 248, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 .version-tag {
   font-size: 10.5px;
   font-weight: 600;
-  color: #9A8A7A;
+  color: #8A7A6A;
   letter-spacing: 0.25px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  text-shadow: 0 1px 2px rgba(251, 247, 238, 0.9);
 }
 
-/* Borderless Soft-Faded Hero Vignette */
+#screen-home .scroll-body {
+  padding-top: 0;
+}
+
+/* Full-Bleed Background Illustration naturally melting into cream canvas */
 .hero-vignette-wrap {
   position: relative;
-  width: 100%;
+  width: calc(100% + 28px);
+  margin: 0 -14px -8px;
+  padding: calc(30px + env(safe-area-inset-top, 0px)) 0 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: -6px 0 2px;
-  padding: 0;
-  background: transparent;
+  background: radial-gradient(ellipse 110% 90% at 50% 42%, #FFF9EC 0%, #FBF7EE 74%, rgba(251, 247, 238, 0) 100%);
   border: none;
   box-shadow: none;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.hero-vignette-wrap::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  background: linear-gradient(180deg, rgba(251, 247, 238, 0) 0%, rgba(251, 247, 238, 0.82) 65%, #FBF7EE 100%);
+  pointer-events: none;
+  z-index: 1;
 }
 .hero-vignette-img {
   display: block;
-  width: 88%;
-  max-width: 330px;
+  width: 106%;
+  max-width: 500px;
   height: auto;
-  max-height: 215px;
-  object-fit: contain;
+  object-fit: cover;
   border: none;
   border-radius: 0;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 88% 86% at 50% 48%, #000 66%, rgba(0,0,0,0.65) 82%, transparent 100%);
-  mask-image: radial-gradient(ellipse 88% 86% at 50% 48%, #000 66%, rgba(0,0,0,0.65) 82%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 96% 92% at 50% 47%, #000 68%, rgba(0,0,0,0.6) 86%, transparent 100%);
+  mask-image: radial-gradient(ellipse 96% 92% at 50% 47%, #000 68%, rgba(0,0,0,0.6) 86%, transparent 100%);
 }
 .hero-vignette-wrap .hero-sub-pill {
-  margin-top: -10px;
+  margin-top: -20px;
   position: relative;
-  z-index: 2;
-  padding: 5px 15px;
+  z-index: 3;
+  padding: 5px 16px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 253, 248, 0.96);
+  background: rgba(255, 253, 248, 0.94);
   border: 1.3px solid var(--border);
   font-size: 12px;
   font-weight: 800;
   color: var(--ink);
-  box-shadow: 0 2px 0 rgba(59, 46, 38, 0.2);
+  box-shadow: 0 2px 0 rgba(59, 46, 38, 0.18);
+}
+
+/* Online Multiplayer Live Status & Spectator Bar */
+.net-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 800;
+  border: 1.2px solid rgba(59, 46, 38, 0.25);
+  background: #FFFDF8;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+.net-status-pill.connected { background: var(--sage-bg); color: #245B37; border-color: var(--sage-dark); }
+.net-status-pill.connecting { background: var(--honey-bg); color: #8A5D0F; border-color: var(--honey-dark); }
+.net-status-pill.error { background: var(--coral-bg); color: var(--coral-dark); border-color: var(--coral-dark); }
+.net-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.room-code-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+.spectator-bar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 22;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.spectator-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(47, 36, 29, 0.88);
+  color: #FFFDF8;
+  border: 1.4px solid #F3BD4F;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+  font-size: 13px;
+  font-weight: 800;
 }
 
 </style>
@@ -1347,7 +1474,7 @@ button, input {
     <!-- ================= SCREEN 1: HOME HUB ================= -->
     <section id="screen-home" class="screen active">
       <header class="top-bar home-top-bar">
-        <span class="version-tag">tjnoh_ver20261228</span>
+        <span class="version-tag">tjnoh_ver20261229</span>
         <div class="top-actions">
           <button type="button" class="btn-icon-sq" id="btn-home-sound" aria-label="소리 켜기/끄기">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sound-ico-on">
@@ -1393,10 +1520,11 @@ button, input {
 
       <main class="scroll-body">
         <div class="selected-game-banner" id="mode-game-banner"></div>
+        <div class="mode-divider"></div>
 
         <div class="section-head">
           <h2>플레이 방식 선택</h2>
-          <span class="section-hint">함께 즐길 방식을 골라주세요</span>
+          <span class="section-hint">아래 버튼을 눌러 입장하세요</span>
         </div>
 
         <button type="button" class="mode-card" id="btn-choose-local">
@@ -1411,7 +1539,7 @@ button, input {
               <span class="tag tag-cream">턴 넘기기 지원</span>
             </div>
           </div>
-          <div class="chev">&#9656;</div>
+          <div class="mode-cta mode-cta-sage">입장 &rsaquo;</div>
         </button>
 
         <button type="button" class="mode-card" id="btn-choose-online">
@@ -1420,13 +1548,13 @@ button, input {
           </div>
           <div class="mode-info">
             <div class="mode-title">온라인 친구 초대 모드</div>
-            <div class="mode-desc">초대 코드로 2~4명 입장 · 각자 연습 후 전원 준비 시 시작</div>
+            <div class="mode-desc">초대 코드·링크로 2~4명 실시간 연결! 각자 연습 후 도전</div>
             <div class="tag-row">
-              <span class="tag tag-sky">2~4명</span>
-              <span class="tag tag-honey">전원 준비 자동 시작</span>
+              <span class="tag tag-sky">실시간 2~4명</span>
+              <span class="tag tag-honey">다른 기기 초대</span>
             </div>
           </div>
-          <div class="chev">&#9656;</div>
+          <div class="mode-cta mode-cta-sky">입장 &rsaquo;</div>
         </button>
       </main>
     </section>
@@ -1527,11 +1655,16 @@ button, input {
 
         <div id="online-room-view" class="hidden">
           <div class="card room-code-card">
+            <div class="net-status-pill connecting" id="online-net-status">
+              <span class="net-dot"></span>
+              <span id="online-net-status-text">실시간 서버 연결 중...</span>
+            </div>
             <div class="room-code-label">방 초대 코드</div>
             <div class="room-code-value" id="room-code-display">K7M2P</div>
             <div class="room-code-actions">
               <button type="button" class="btn-pill" id="btn-copy-code">코드 복사</button>
-              <button type="button" class="btn-pill btn-sky-soft" id="btn-add-bot">테스트 친구 초대</button>
+              <button type="button" class="btn-pill btn-sky-soft" id="btn-copy-link">초대 링크 복사</button>
+              <button type="button" class="btn-pill" id="btn-add-bot">테스트 AI 추가</button>
             </div>
           </div>
 
@@ -1673,6 +1806,11 @@ button, input {
             <span class="online-ready-stat" id="online-ready-stat">준비 0/2</span>
             <button type="button" class="btn-primary" id="btn-online-ready-toggle">도전 준비 완료</button>
           </div>
+        </div>
+
+        <!-- Online Spectator Bar (when watching a remote friend's turn) -->
+        <div id="spectator-bar" class="spectator-bar hidden">
+          <div class="spectator-pill" id="spectator-pill-text">도전 관전 중...</div>
         </div>
       </div>
     </section>
@@ -1927,7 +2065,7 @@ Teum.generateStageRule = function(gameId, stage, playerCount) {
   var targetCount = 1;
 
   if (n === 1) {
-    ruleType = stage === 3 ? 'ace' : 'quota';
+    ruleType = stage === 1 ? 'quota' : 'ace';
     targetCount = stage === 1 ? 1 : (stage === 2 ? 2 : 3);
   } else {
     if (stage === 1) {
@@ -2234,10 +2372,348 @@ Teum.Audio = (function() {
 })();
 
 
+/* ===== js/net.js ===== */
+/* ==========================================================================
+   js/net.js — Real-Time Cross-Device Multiplayer (Pure-JS MQTT 3.1.1 over WSS
+               + BroadcastChannel local tab sync, automatic broker failover)
+   ========================================================================== */
+window.Teum = window.Teum || {};
+
+Teum.Net = (function() {
+  var BROKERS = [
+    'wss://broker.emqx.io:8084/mqtt',
+    'wss://broker.hivemq.com:8884/mqtt'
+  ];
+
+  var clientId = 'tm_' + Math.random().toString(36).slice(2, 11);
+  var ws = null;
+  var bc = null;
+  var roomCode = '';
+  var topic = '';
+  var isHost = false;
+  var brokerIdx = 0;
+  var connected = false;
+  var subscribed = false;
+  var destroyed = true;
+  var rxBuf = new Uint8Array(0);
+  var pingTimer = null;
+  var connectTimer = null;
+  var reconnectTimer = null;
+  var pktIdCounter = 1;
+  var seenMids = [];
+  var seenSet = {};
+  var onMsgHandler = null;
+  var onStatusHandler = null;
+
+  function utf8Encode(str) {
+    if (typeof TextEncoder !== 'undefined') {
+      return new TextEncoder().encode(str);
+    }
+    var out = [];
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 128) out.push(c);
+      else if (c < 2048) out.push(192 | (c >> 6), 128 | (c & 63));
+      else out.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63));
+    }
+    return new Uint8Array(out);
+  }
+
+  function utf8Decode(bytes) {
+    if (typeof TextDecoder !== 'undefined') {
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+    var s = '';
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    try { return decodeURIComponent(escape(s)); } catch (e) { return s; }
+  }
+
+  function encodeRemLen(len) {
+    var out = [];
+    do {
+      var b = len % 128;
+      len = Math.floor(len / 128);
+      if (len > 0) b |= 128;
+      out.push(b);
+    } while (len > 0);
+    return out;
+  }
+
+  function encodeStr(str) {
+    var bytes = utf8Encode(str);
+    var out = new Uint8Array(2 + bytes.length);
+    out[0] = (bytes.length >> 8) & 0xFF;
+    out[1] = bytes.length & 0xFF;
+    out.set(bytes, 2);
+    return out;
+  }
+
+  function concatBytes(parts) {
+    var total = 0;
+    for (var i = 0; i < parts.length; i++) total += parts[i].length;
+    var out = new Uint8Array(total);
+    var off = 0;
+    for (var j = 0; j < parts.length; j++) {
+      out.set(parts[j], off);
+      off += parts[j].length;
+    }
+    return out;
+  }
+
+  function buildConnectPacket(cid) {
+    var vh = new Uint8Array([0x00, 0x04, 0x4D, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x1E]);
+    var pl = encodeStr(cid);
+    var rl = new Uint8Array(encodeRemLen(vh.length + pl.length));
+    return concatBytes([new Uint8Array([0x10]), rl, vh, pl]);
+  }
+
+  function buildSubscribePacket(tp) {
+    var pid = (pktIdCounter++) & 0xFFFF;
+    if (pid === 0) pid = 1;
+    var vh = new Uint8Array([(pid >> 8) & 0xFF, pid & 0xFF]);
+    var tpBytes = encodeStr(tp);
+    var qos = new Uint8Array([0x00]);
+    var rl = new Uint8Array(encodeRemLen(vh.length + tpBytes.length + 1));
+    return concatBytes([new Uint8Array([0x82]), rl, vh, tpBytes, qos]);
+  }
+
+  function buildPublishPacket(tp, jsonStr) {
+    var tpBytes = encodeStr(tp);
+    var plBytes = utf8Encode(jsonStr);
+    var rl = new Uint8Array(encodeRemLen(tpBytes.length + plBytes.length));
+    return concatBytes([new Uint8Array([0x30]), rl, tpBytes, plBytes]);
+  }
+
+  function markSeen(mid) {
+    if (!mid) return false;
+    if (seenSet[mid]) return true;
+    seenSet[mid] = true;
+    seenMids.push(mid);
+    if (seenMids.length > 220) {
+      var old = seenMids.shift();
+      delete seenSet[old];
+    }
+    return false;
+  }
+
+  function emitStatus(state, text) {
+    if (onStatusHandler) onStatusHandler(state, text);
+  }
+
+  function handleIncomingJson(rawText) {
+    var msg = null;
+    try { msg = JSON.parse(rawText); } catch (e) { return; }
+    if (!msg || !msg.type) return;
+    if (msg.from === clientId) return;
+    if (markSeen(msg.mid)) return;
+    if (onMsgHandler) onMsgHandler(msg);
+  }
+
+  function processRxBuffer() {
+    while (rxBuf.length >= 2) {
+      var byte0 = rxBuf[0];
+      var pktType = (byte0 >> 4) & 0x0F;
+      var flags = byte0 & 0x0F;
+
+      var mult = 1;
+      var remLen = 0;
+      var idx = 1;
+      var complete = false;
+      while (idx < rxBuf.length && idx <= 4) {
+        var b = rxBuf[idx++];
+        remLen += (b & 0x7F) * mult;
+        if ((b & 0x80) === 0) { complete = true; break; }
+        mult *= 128;
+      }
+      if (!complete) break;
+      if (rxBuf.length < idx + remLen) break;
+
+      var body = rxBuf.subarray(idx, idx + remLen);
+      rxBuf = rxBuf.subarray(idx + remLen);
+
+      if (pktType === 2) {
+        if (body.length >= 2 && body[1] === 0) {
+          connected = true;
+          clearTimeout(connectTimer);
+          if (ws && ws.readyState === 1) {
+            ws.send(buildSubscribePacket(topic));
+          }
+          clearInterval(pingTimer);
+          pingTimer = setInterval(function() {
+            if (ws && ws.readyState === 1) {
+              try { ws.send(new Uint8Array([0xC0, 0x00])); } catch (e) {}
+            }
+          }, 18000);
+        }
+      } else if (pktType === 9) {
+        subscribed = true;
+        emitStatus('connected', isHost ? '실시간 연결됨 · 초대 코드를 공유하세요' : '실시간 서버 연결됨 · 방 확인 중...');
+      } else if (pktType === 3) {
+        if (body.length >= 2) {
+          var tLen = (body[0] << 8) | body[1];
+          var qos = (flags >> 1) & 0x03;
+          var offset = 2 + tLen + (qos > 0 ? 2 : 0);
+          if (offset <= body.length) {
+            var payloadText = utf8Decode(body.subarray(offset));
+            handleIncomingJson(payloadText);
+          }
+        }
+      }
+    }
+  }
+
+  function openSocket() {
+    if (destroyed || !roomCode) return;
+    cleanupSocketOnly();
+    var url = BROKERS[brokerIdx % BROKERS.length];
+    emitStatus('connecting', '실시간 서버 연결 중...');
+    rxBuf = new Uint8Array(0);
+    connected = false;
+    subscribed = false;
+
+    try {
+      ws = new WebSocket(url, 'mqtt');
+      ws.binaryType = 'arraybuffer';
+    } catch (e) {
+      scheduleFailover();
+      return;
+    }
+
+    connectTimer = setTimeout(function() {
+      if (!subscribed && !destroyed) {
+        scheduleFailover();
+      }
+    }, 4500);
+
+    ws.onopen = function() {
+      if (destroyed) return;
+      try { ws.send(buildConnectPacket(clientId)); } catch (e) {}
+    };
+
+    ws.onmessage = function(ev) {
+      if (destroyed) return;
+      if (ev.data instanceof ArrayBuffer) {
+        var chunk = new Uint8Array(ev.data);
+        rxBuf = concatBytes([rxBuf, chunk]);
+        processRxBuffer();
+      }
+    };
+
+    ws.onerror = function() {
+      if (!subscribed && !destroyed) {
+        scheduleFailover();
+      }
+    };
+
+    ws.onclose = function() {
+      clearInterval(pingTimer);
+      clearTimeout(connectTimer);
+      connected = false;
+      subscribed = false;
+      if (!destroyed) {
+        emitStatus('connecting', '서버 재연결 중...');
+        clearTimeout(reconnectTimer);
+        reconnectTimer = setTimeout(function() {
+          brokerIdx = (brokerIdx + 1) % BROKERS.length;
+          openSocket();
+        }, 1600);
+      }
+    };
+  }
+
+  function scheduleFailover() {
+    cleanupSocketOnly();
+    brokerIdx = (brokerIdx + 1) % BROKERS.length;
+    clearTimeout(reconnectTimer);
+    reconnectTimer = setTimeout(function() {
+      if (!destroyed) openSocket();
+    }, 700);
+  }
+
+  function cleanupSocketOnly() {
+    clearInterval(pingTimer);
+    clearTimeout(connectTimer);
+    clearTimeout(reconnectTimer);
+    if (ws) {
+      try {
+        ws.onopen = ws.onmessage = ws.onerror = ws.onclose = null;
+        if (ws.readyState === 1) ws.send(new Uint8Array([0xE0, 0x00]));
+        ws.close();
+      } catch (e) {}
+      ws = null;
+    }
+    connected = false;
+    subscribed = false;
+  }
+
+  function connectRoom(code, hostFlag, msgCb, statusCb) {
+    disconnect();
+    roomCode = String(code || '').trim().toUpperCase();
+    topic = 'teum2026/v1/room/' + roomCode;
+    isHost = !!hostFlag;
+    onMsgHandler = msgCb || null;
+    onStatusHandler = statusCb || null;
+    destroyed = false;
+    brokerIdx = 0;
+
+    if (typeof BroadcastChannel !== 'undefined') {
+      try {
+        bc = new BroadcastChannel('teum_v1_' + roomCode);
+        bc.onmessage = function(ev) {
+          if (ev && typeof ev.data === 'string') handleIncomingJson(ev.data);
+        };
+      } catch (e) { bc = null; }
+    }
+    openSocket();
+  }
+
+  function send(type, payload) {
+    if (destroyed || !roomCode) return;
+    var mid = clientId + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    markSeen(mid);
+    var msg = {
+      type: type,
+      from: clientId,
+      mid: mid,
+      ts: Date.now(),
+      payload: payload || {}
+    };
+    var raw = JSON.stringify(msg);
+    if (bc) {
+      try { bc.postMessage(raw); } catch (e) {}
+    }
+    if (ws && ws.readyState === 1 && connected) {
+      try { ws.send(buildPublishPacket(topic, raw)); } catch (e) {}
+    }
+  }
+
+  function disconnect() {
+    destroyed = true;
+    cleanupSocketOnly();
+    if (bc) {
+      try { bc.close(); } catch (e) {}
+      bc = null;
+    }
+    roomCode = '';
+    topic = '';
+  }
+
+  return {
+    getClientId: function() { return clientId; },
+    isConnected: function() { return subscribed; },
+    isHost: function() { return isHost; },
+    getRoomCode: function() { return roomCode; },
+    connectRoom: connectRoom,
+    send: send,
+    disconnect: disconnect
+  };
+})();
+
 /* ===== js/state.js ===== */
 /* ==========================================================================
    js/state.js — Global Party State, Strict 10-Attempt Counter & Turn Logic
-   - Practice entry during challenge is ONLY allowed before the 1st member shoots!
+   - Immediate attempt failure when winning condition becomes impossible!
+   - Full local & real-time online synchronization support
    ========================================================================== */
 window.Teum = window.Teum || {};
 
@@ -2261,6 +2737,7 @@ Teum.state = {
 
   onlineMe: { name: '재석이', avatarId: 'yoo' },
   onlineRoomCode: '',
+  onlineIsHost: false,
   onlineMembers: [],
 
   players: [],
@@ -2294,15 +2771,35 @@ Teum.State = (function() {
     return Math.min(Teum.MAX_ATTEMPTS, S.attemptsUsed + 1);
   }
 
+  function getMyOnlinePlayer() {
+    if (S.playType !== 'online') return S.players[0] || null;
+    var myId = Teum.Net ? Teum.Net.getClientId() : '';
+    var found = S.players.find(function(p) { return p.clientId === myId; });
+    return found || S.players[0] || null;
+  }
+
   function getCurrentPlayer() {
     if (S.players.length === 0) return null;
-    if (S.mode === 'practice') return S.players[S.practicePlayerIdx % S.players.length];
+    if (S.mode === 'practice') {
+      if (S.playType === 'online') return getMyOnlinePlayer();
+      return S.players[S.practicePlayerIdx % S.players.length];
+    }
     var pIdx = S.turnOrder[S.turnIndex];
     return S.players[pIdx != null ? pIdx : 0];
   }
 
+  function isLocalTurn() {
+    if (S.playType === 'local' || S.mode === 'practice') return true;
+    var cur = getCurrentPlayer();
+    if (!cur) return false;
+    if (cur.isBot) return false;
+    var myId = Teum.Net ? Teum.Net.getClientId() : '';
+    return cur.clientId === myId;
+  }
+
   function canReturnToPracticeDuringChallenge() {
     if (S.mode !== 'challenge') return false;
+    if (S.playType === 'online' && !S.onlineIsHost) return false;
     return S.turnIndex === 0 && !S.attemptShotTaken;
   }
 
@@ -2322,25 +2819,37 @@ Teum.State = (function() {
     return a;
   }
 
-  function initSession(gameId, playType) {
+  function initSession(gameId, playType, remoteCfg) {
     S.gameId = gameId;
     S.playType = playType;
-    if (playType === 'local') {
-      S.players = S.localPlayers.slice(0, S.localCount).map(function(p, idx) {
-        return { id: idx, name: (p.name || '').trim() || ('도전자' + (idx + 1)), avatarId: p.avatarId, isBot: false, ready: false };
+    if (remoteCfg) {
+      S.players = remoteCfg.players.map(function(p, idx) {
+        return { id: idx, clientId: p.clientId || ('m_' + idx), name: p.name, avatarId: p.avatarId, isBot: !!p.isBot, ready: false };
       });
+      S.stage = remoteCfg.stage || 1;
+      S.attemptsUsed = remoteCfg.attemptsUsed || 0;
+      S.securedStage = remoteCfg.securedStage || 0;
+      S.rewards = remoteCfg.rewards || Teum.generateRewards();
+      S.revealedStages = remoteCfg.revealedStages || { 1: true, 2: false, 3: false };
+      S.rule = remoteCfg.rule;
     } else {
-      S.players = S.onlineMembers.map(function(m, idx) {
-        return { id: idx, name: m.name, avatarId: m.avatarId, isBot: !!m.isBot, ready: false };
-      });
-    }
+      if (playType === 'local') {
+        S.players = S.localPlayers.slice(0, S.localCount).map(function(p, idx) {
+          return { id: idx, clientId: 'local_' + idx, name: (p.name || '').trim() || ('도전자' + (idx + 1)), avatarId: p.avatarId, isBot: false, ready: false };
+        });
+      } else {
+        S.players = S.onlineMembers.map(function(m, idx) {
+          return { id: idx, clientId: m.clientId || ('m_' + idx), name: m.name, avatarId: m.avatarId, isBot: !!m.isBot, ready: false };
+        });
+      }
 
-    S.stage = 1;
-    S.attemptsUsed = 0;
-    S.securedStage = 0;
-    S.rewards = Teum.generateRewards();
-    S.revealedStages = { 1: true, 2: false, 3: false };
-    S.rule = Teum.generateStageRule(S.gameId, 1, S.players.length);
+      S.stage = 1;
+      S.attemptsUsed = 0;
+      S.securedStage = 0;
+      S.rewards = Teum.generateRewards();
+      S.revealedStages = { 1: true, 2: false, 3: false };
+      S.rule = Teum.generateStageRule(S.gameId, 1, S.players.length);
+    }
 
     enterPracticeMode(true);
   }
@@ -2364,7 +2873,7 @@ Teum.State = (function() {
     }
   }
 
-  function prepareNewChallengeAttempt() {
+  function prepareNewChallengeAttempt(forcedTurnOrder) {
     if (getAttemptsLeft() <= 0) {
       if (Teum.UI) Teum.UI.showFinalModal('exhausted');
       return;
@@ -2377,8 +2886,12 @@ Teum.State = (function() {
     S.turnIndex = 0;
     S.turnBusy = false;
 
-    var indices = S.players.map(function(_, idx) { return idx; });
-    S.turnOrder = shuffleArray(indices);
+    if (forcedTurnOrder && forcedTurnOrder.length === S.players.length) {
+      S.turnOrder = forcedTurnOrder.slice();
+    } else {
+      var indices = S.players.map(function(_, idx) { return idx; });
+      S.turnOrder = shuffleArray(indices);
+    }
 
     if (Teum.Main && Teum.Main.resetActiveGameStage) {
       Teum.Main.resetActiveGameStage(false);
@@ -2397,25 +2910,51 @@ Teum.State = (function() {
     if (Teum.UI) Teum.UI.updateHUD();
   }
 
+  /* Strict feasibility check: returns false the EXACT moment clearing becomes impossible! */
   function canRemainingPlayersSucceed(nextTurnIndex) {
     var rule = S.rule;
     var remainingTurns = S.turnOrder.length - nextTurnIndex;
     if (remainingTurns <= 0) return false;
 
+    var needed = rule.targetCount - S.attemptSuccessCount;
+    if (needed <= 0) return true;
+
     if (rule.ruleType === 'quota') {
-      if (S.gameId === 'curling' || S.gameId === 'pingpong_bottle') return remainingTurns > 0;
-      var needed = rule.targetCount - S.attemptSuccessCount;
+      if (S.gameId === 'curling') {
+        var maxSafe = (Teum.Games && Teum.Games.curling && Teum.Games.curling.getMaxPossibleSafeCount)
+          ? Teum.Games.curling.getMaxPossibleSafeCount(remainingTurns)
+          : (S.attemptSuccessCount + remainingTurns);
+        return maxSafe >= rule.targetCount;
+      }
+      if (S.gameId === 'pingpong_bottle') {
+        var remBalls = (Teum.Games && Teum.Games.pingpong && Teum.Games.pingpong.getRemainingValidTargets)
+          ? Teum.Games.pingpong.getRemainingValidTargets()
+          : remainingTurns;
+        return remBalls >= needed && (remainingTurns * 2) >= needed;
+      }
+      if (S.gameId === 'pingpong_cup') {
+        var remCups = (Teum.Games && Teum.Games.pingpong && Teum.Games.pingpong.getRemainingValidTargets)
+          ? Teum.Games.pingpong.getRemainingValidTargets()
+          : remainingTurns;
+        return remainingTurns >= needed && remCups >= needed;
+      }
       return remainingTurns >= needed;
     } else if (rule.ruleType === 'streak') {
       var streakNeeded = rule.targetCount - S.attemptStreakCount;
       return remainingTurns >= streakNeeded;
     } else if (rule.ruleType === 'ace') {
+      if (S.gameId === 'pingpong_cup' || S.gameId === 'pingpong_bottle') {
+        var remT = (Teum.Games && Teum.Games.pingpong && Teum.Games.pingpong.getRemainingValidTargets)
+          ? Teum.Games.pingpong.getRemainingValidTargets()
+          : needed;
+        return remainingTurns > 0 && remT >= needed;
+      }
       return remainingTurns > 0;
     }
     return false;
   }
 
-  function resolveShotOutcome(outcome) {
+  function resolveShotOutcome(outcome, fromRemote) {
     var isPractice = (S.mode === 'practice');
     var rule = S.rule;
 
@@ -2436,6 +2975,20 @@ Teum.State = (function() {
         if (Teum.Main && Teum.Main.prepareNextShot) Teum.Main.prepareNextShot(true);
       }, 1250);
       return;
+    }
+
+    if (S.playType === 'online' && !fromRemote) {
+      var shooter = getCurrentPlayer();
+      var shouldBroadcast = isLocalTurn() || (S.onlineIsHost && shooter && shooter.isBot);
+      if (!shouldBroadcast) {
+        return;
+      }
+      if (Teum.Net) {
+        Teum.Net.send('shot_outcome', {
+          turnIndex: S.turnIndex,
+          outcome: outcome
+        });
+      }
     }
 
     if (outcome.instantFail) {
@@ -2485,13 +3038,16 @@ Teum.State = (function() {
 
     var keepSamePlayer = (rule.ruleType === 'ace' && outcome.success);
     var nextTurnIdx = keepSamePlayer ? S.turnIndex : (S.turnIndex + 1);
+    var remainingAfter = S.turnOrder.length - nextTurnIdx;
     var stillPossible = keepSamePlayer ? true : canRemainingPlayersSucceed(nextTurnIdx);
 
     if (!stillPossible) {
       consumeAttempt();
       Teum.Audio.playFailWhistle();
-      var failSub = outcome.sub ? (outcome.sub + ' · 남은 기회 ' + getAttemptsLeft() + '회') : ('남은 기회 ' + getAttemptsLeft() + '회');
-      Teum.UI.showResultBanner('fail', '제 ' + S.attemptsUsed + '차 도전 실패!', failSub);
+      var failReason = remainingAfter > 0
+        ? ('남은 차례로 목표(' + rule.targetCount + '회) 달성 불가 · 남은 기회 ' + getAttemptsLeft() + '회')
+        : (outcome.sub ? (outcome.sub + ' · 남은 기회 ' + getAttemptsLeft() + '회') : ('남은 기회 ' + getAttemptsLeft() + '회'));
+      Teum.UI.showResultBanner('fail', '제 ' + S.attemptsUsed + '차 도전 실패!', failReason);
       setTimeout(function() {
         Teum.UI.hideResultBanner();
         handleAttemptFailedFinish();
@@ -2505,7 +3061,13 @@ Teum.State = (function() {
       Teum.UI.showResultBanner('success', outcome.title || '성공!', contSub);
     } else {
       Teum.Audio.play('practiceMiss');
-      Teum.UI.showResultBanner('info', outcome.title || '아쉽지만 기회는 남았다!', outcome.sub || '다음 멤버에게 바통 터치!');
+      var missSub = outcome.sub || '다음 멤버에게 바통 터치!';
+      if (S.gameId === 'curling' && rule.ruleType === 'quota' && (S.attemptSuccessCount + remainingAfter) < rule.targetCount) {
+        missSub = '테이블 잔류 뚜껑 어시스트로 역전 가능! 다음 멤버 도전!';
+      } else if (S.gameId === 'pingpong_bottle' && rule.ruleType === 'quota' && (S.attemptSuccessCount + remainingAfter) < rule.targetCount) {
+        missSub = '연쇄 도미노 샷으로 역전 가능! 다음 멤버 도전!';
+      }
+      Teum.UI.showResultBanner('info', outcome.title || '아쉽지만 기회는 남았다!', missSub);
     }
 
     setTimeout(function() {
@@ -2517,8 +3079,13 @@ Teum.State = (function() {
 
       if (!keepSamePlayer && S.playType === 'local' && S.players.length > 1) {
         Teum.UI.showTurnPassModal();
-      } else if (S.playType === 'online' && getCurrentPlayer() && getCurrentPlayer().isBot) {
-        if (Teum.Main && Teum.Main.runBotTurn) Teum.Main.runBotTurn();
+      } else if (S.playType === 'online') {
+        var nextP = getCurrentPlayer();
+        if (nextP && nextP.isBot && S.onlineIsHost) {
+          if (Teum.Main && Teum.Main.runBotTurn) Teum.Main.runBotTurn();
+        } else if (nextP && isLocalTurn()) {
+          Teum.UI.showToast('내 차례입니다! 집중해서 도전하세요!');
+        }
       }
     }, 1350);
   }
@@ -2528,24 +3095,41 @@ Teum.State = (function() {
     if (getAttemptsLeft() <= 0) {
       S.securedStage = 0;
       Teum.UI.showFinalModal('exhausted');
+    } else if (S.playType === 'online') {
+      if (S.onlineIsHost) {
+        var indices = S.players.map(function(_, idx) { return idx; });
+        var nextOrder = shuffleArray(indices);
+        if (Teum.Net) {
+          Teum.Net.send('prepare_attempt', {
+            turnOrder: nextOrder,
+            attemptsUsed: S.attemptsUsed
+          });
+        }
+        prepareNewChallengeAttempt(nextOrder);
+      } else {
+        Teum.UI.showToast('호스트가 다음 도전 차수를 준비 중입니다...');
+      }
     } else {
       prepareNewChallengeAttempt();
     }
   }
 
-  function advanceToNextStage() {
+  function advanceToNextStage(remoteRule) {
     S.stage = Math.min(3, S.stage + 1);
     S.revealedStages[S.stage] = true;
-    S.rule = Teum.generateStageRule(S.gameId, S.stage, S.players.length);
+    S.rule = remoteRule || Teum.generateStageRule(S.gameId, S.stage, S.players.length);
     if (Teum.UI) Teum.UI.showRewardRevealModal();
   }
 
   return {
     getAttemptsLeft: getAttemptsLeft,
     getCurrentAttemptNumber: getCurrentAttemptNumber,
+    getMyOnlinePlayer: getMyOnlinePlayer,
     getCurrentPlayer: getCurrentPlayer,
+    isLocalTurn: isLocalTurn,
     canReturnToPracticeDuringChallenge: canReturnToPracticeDuringChallenge,
     markAttemptShotStarted: markAttemptShotStarted,
+    shuffleArray: shuffleArray,
     initSession: initSession,
     enterPracticeMode: enterPracticeMode,
     prepareNewChallengeAttempt: prepareNewChallengeAttempt,
@@ -2760,13 +3344,45 @@ Teum.Games.curling = (function() {
     launchActiveCap();
   }
 
-  function launchActiveCap() {
+  function launchActiveCap(fromRemote) {
     Teum.State.markAttemptShotStarted();
     Teum.state.turnBusy = true;
+    if (!fromRemote && Teum.state.playType === 'online' && Teum.state.mode === 'challenge' && Teum.Net) {
+      var curP = Teum.State.getCurrentPlayer();
+      if (Teum.State.isLocalTurn() || (Teum.state.onlineIsHost && curP && curP.isBot)) {
+        Teum.Net.send('shot_action', {
+          game: 'curling',
+          xRatio: (activeCap.x - M.tableX) / Math.max(1, M.tableW),
+          vx: activeCap.vx,
+          vy: activeCap.vy,
+          vrot: activeCap.vrot
+        });
+      }
+    }
     caps.push(activeCap);
     phase = 'sliding';
     settledTimer = 0;
     Teum.Audio.play('flick');
+  }
+
+  function applyRemoteShot(data) {
+    if (phase !== 'aim' || !activeCap || !data) return;
+    if (typeof data.xRatio === 'number') {
+      activeCap.x = M.tableX + Math.max(0.05, Math.min(0.95, data.xRatio)) * M.tableW;
+    }
+    activeCap.y = M.launchY;
+    activeCap.vx = data.vx || 0;
+    activeCap.vy = data.vy || -10;
+    activeCap.vrot = data.vrot || 0;
+    launchActiveCap(true);
+  }
+
+  function getMaxPossibleSafeCount(remainingTurns) {
+    var nonFallen = 0;
+    for (var i = 0; i < caps.length; i++) {
+      if (!caps[i].fallen) nonFallen++;
+    }
+    return nonFallen + remainingTurns;
   }
 
   function runBotShot() {
@@ -3170,6 +3786,8 @@ Teum.Games.curling = (function() {
     onPointerMove: onPointerMove,
     onPointerUp: onPointerUp,
     runBotShot: runBotShot,
+    applyRemoteShot: applyRemoteShot,
+    getMaxPossibleSafeCount: getMaxPossibleSafeCount,
     update: update,
     render: render
   };
@@ -3245,6 +3863,12 @@ Teum.Games.timer = (function() {
       e.curtain.classList.add('hidden');
       e.btn.textContent = '지금 멈추기!';
       e.btn.classList.add('running');
+      if (Teum.state.playType === 'online' && Teum.state.mode === 'challenge' && Teum.Net) {
+        var curP = Teum.State.getCurrentPlayer();
+        if (Teum.State.isLocalTurn() || (Teum.state.onlineIsHost && curP && curP.isBot)) {
+          Teum.Net.send('shot_action', { game: 'timer', started: true });
+        }
+      }
       Teum.Audio.play('click');
       rafId = requestAnimationFrame(tick);
     } else {
@@ -3252,11 +3876,17 @@ Teum.Games.timer = (function() {
     }
   }
 
-  function stopStopwatch() {
-    if (!running) return;
+  function stopStopwatch(forcedElapsed, fromRemote) {
+    if (!running && !fromRemote) return;
     running = false;
     stopLoop();
-    var elapsed = (performance.now() - startTime) / 1000;
+    var elapsed = (typeof forcedElapsed === 'number') ? forcedElapsed : ((performance.now() - startTime) / 1000);
+    if (!fromRemote && Teum.state.playType === 'online' && Teum.state.mode === 'challenge' && Teum.Net) {
+      var curP = Teum.State.getCurrentPlayer();
+      if (Teum.State.isLocalTurn() || (Teum.state.onlineIsHost && curP && curP.isBot)) {
+        Teum.Net.send('shot_action', { game: 'timer', elapsed: elapsed });
+      }
+    }
     var rule = Teum.state.rule || { targetSec: 5.0, tolerance: 0.35, hideAt: 2.0 };
     var diff = elapsed - rule.targetSec;
     var absDiff = Math.abs(diff);
@@ -3302,7 +3932,23 @@ Teum.Games.timer = (function() {
     resetStage: resetStage,
     prepareNextShot: resetStage,
     onActionClick: onActionClick,
-    runBotShot: runBotShot
+    runBotShot: runBotShot,
+    applyRemoteShot: function(data) {
+      if (!data) return;
+      if (data.started) {
+        Teum.State.markAttemptShotStarted();
+        Teum.state.turnBusy = true;
+        var e = els();
+        e.curtain.classList.remove('hidden');
+        e.btn.textContent = '상대 측정 중...';
+        e.btn.disabled = true;
+        Teum.Audio.play('click');
+      } else if (typeof data.elapsed === 'number') {
+        Teum.State.markAttemptShotStarted();
+        Teum.state.turnBusy = true;
+        stopStopwatch(data.elapsed, true);
+      }
+    }
   };
 })();
 
@@ -3361,17 +4007,38 @@ Teum.Games.roulette = (function() {
     pegBounce = 0;
   }
 
-  function stopWheel() {
-    if (!spinning || Teum.state.turnBusy) return;
+  function stopWheel(remoteData) {
+    var fromRemote = !!(remoteData && typeof remoteData.wheelAngle === 'number');
+    if (!fromRemote && (!spinning || Teum.state.turnBusy)) return;
     Teum.State.markAttemptShotStarted();
     Teum.state.turnBusy = true;
     spinning = false;
-    var hit = isPointerInTarget();
-    Teum.State.resolveShotOutcome({
-      success: hit,
-      title: hit ? '황금 과녁 적중!' : '살짝 빗나갔어요!',
-      sub: hit ? '12시 화살표에 정확히 멈췄습니다!' : '다음 타이밍을 노려보세요!'
-    });
+    var hit;
+    if (fromRemote) {
+      wheelAngle = remoteData.wheelAngle;
+      if (typeof remoteData.targetStart === 'number') targetStart = remoteData.targetStart;
+      hit = !!remoteData.hit;
+    } else {
+      hit = isPointerInTarget();
+      if (Teum.state.playType === 'online' && Teum.state.mode === 'challenge' && Teum.Net) {
+        var curP = Teum.State.getCurrentPlayer();
+        if (Teum.State.isLocalTurn() || (Teum.state.onlineIsHost && curP && curP.isBot)) {
+          Teum.Net.send('shot_action', {
+            game: 'roulette',
+            wheelAngle: wheelAngle,
+            targetStart: targetStart,
+            hit: hit
+          });
+        }
+      }
+    }
+    if (!fromRemote) {
+      Teum.State.resolveShotOutcome({
+        success: hit,
+        title: hit ? '황금 과녁 적중!' : '살짝 빗나갔어요!',
+        sub: hit ? '12시 화살표에 정확히 멈췄습니다!' : '다음 타이밍을 노려보세요!'
+      });
+    }
   }
 
   function runBotShot() {
@@ -3557,10 +4224,11 @@ Teum.Games.roulette = (function() {
   return {
     resetStage: resetStage,
     prepareNextShot: prepareNextShot,
-    onPointerDown: stopWheel,
+    onPointerDown: function() { stopWheel(null); },
     onPointerMove: function() {},
     onPointerUp: function() {},
     runBotShot: runBotShot,
+    applyRemoteShot: function(data) { stopWheel(data); },
     update: update,
     render: render
   };
@@ -3841,21 +4509,25 @@ Teum.Games.pingpong = (function() {
     aimZ = mapped.wz;
     cueBall.x = aimX;
     cueBall.z = aimZ;
-    drag = { startX: x, startY: y, lastX: x, lastY: y, samples: [{ x: x, y: y, t: performance.now() }] };
+    drag = {
+      startX: x, startY: y, startZ: aimZ,
+      lastX: x, lastY: y,
+      samples: [{ x: x, y: y, wx: aimX, wz: aimZ, t: performance.now() }]
+    };
   }
 
   function onPointerMove(x, y) {
     if (!drag || phase !== 'aim' || !cueBall) return;
     var now = performance.now();
     drag.lastX = x; drag.lastY = y;
-    drag.samples.push({ x: x, y: y, t: now });
-    if (drag.samples.length > 8) drag.samples.shift();
 
     var mapped = screenToAim(x, y);
     aimX = mapped.wx;
     aimZ = mapped.wz;
     cueBall.x = aimX;
     cueBall.z = aimZ;
+    drag.samples.push({ x: x, y: y, wx: aimX, wz: aimZ, t: now });
+    if (drag.samples.length > 14) drag.samples.shift();
   }
 
   function onPointerUp(x, y) {
@@ -3863,47 +4535,90 @@ Teum.Games.pingpong = (function() {
     var now = performance.now();
     var ref = drag.samples[0];
     for (var i = drag.samples.length - 1; i >= 0; i--) {
-      if (now - drag.samples[i].t >= 70) { ref = drag.samples[i]; break; }
+      if (now - drag.samples[i].t >= 85) { ref = drag.samples[i]; break; }
     }
     var dt = Math.max(20, now - ref.t);
     var dx = x - ref.x;
     var dy = y - ref.y;
     var dist = Math.hypot(dx, dy);
+    var totalDy = y - drag.startY;
+    var peakZ = ref.wz;
+    for (var s = 0; s < drag.samples.length; s++) {
+      if (now - drag.samples[s].t <= 150 && drag.samples[s].wz > peakZ) {
+        peakZ = drag.samples[s].wz;
+      }
+    }
     drag = null;
 
     if (dist < 18 || Math.abs(dy) < 12) return;
 
     var speedPx = (dist / dt) * 16.0;
     var sens = getSensScale();
-    var power = Math.pow(Math.max(1.2, speedPx), 0.70) * 0.140 * sens;
-    power = Math.max(0.42, Math.min(1.48, power));
+    var power = Math.pow(Math.max(1.2, speedPx), 0.72) * 0.148 * sens;
+    power = Math.max(0.45, Math.min(1.50, power));
 
     var horizRatio = Math.max(-0.78, Math.min(0.78, (dx / Math.max(24, Math.abs(dy))) * 0.62));
-    var hNorm = (cueBall.z - MIN_HEIGHT) / (MAX_HEIGHT - MIN_HEIGHT);
 
     if (dy < 0) {
-      // Flick UP -> Parabolic Lob
+      cueBall.x = ref.wx;
+      cueBall.z = ref.wz;
+      var hNormUp = (cueBall.z - MIN_HEIGHT) / (MAX_HEIGHT - MIN_HEIGHT);
       shotInfo.launchMode = 'lob';
       cueBall.vx = horizRatio * power * 0.90;
       cueBall.vy = -(0.50 + power * 0.56);
-      cueBall.vz = (205 + power * 135) * (1.10 - hNorm * 0.40);
+      cueBall.vz = (205 + power * 135) * (1.10 - hNormUp * 0.40);
     } else {
-      // Flick DOWN -> Crisp Table Bounce Shot (higher start height = higher rebound!)
+      // Preserve pre-flick aimed height & apply full power transfer on downward table bounce!
+      cueBall.x = ref.wx;
+      cueBall.z = Math.max(MIN_HEIGHT, Math.min(MAX_HEIGHT, Math.max(ref.wz, totalDy > 26 ? peakZ : ref.wz)));
+      var hNormDown = (cueBall.z - MIN_HEIGHT) / (MAX_HEIGHT - MIN_HEIGHT);
       shotInfo.launchMode = 'bounce';
-      cueBall.vx = horizRatio * power * 0.86;
-      cueBall.vy = -(0.54 + power * 0.62);
-      cueBall.vz = -(140 + power * 185 + hNorm * 195);
+      cueBall.vx = horizRatio * power * 0.72;
+      cueBall.vy = -(0.34 + power * 0.34) * (1.04 - hNormDown * 0.16);
+      cueBall.vz = -(145 + power * 205 + hNormDown * 125);
     }
-    launchCueBall();
+    launchCueBall(false);
   }
 
-  function launchCueBall() {
+  function launchCueBall(fromRemote) {
     Teum.State.markAttemptShotStarted();
     Teum.state.turnBusy = true;
+    if (!fromRemote && Teum.state.playType === 'online' && Teum.state.mode === 'challenge' && Teum.Net) {
+      var curP = Teum.State.getCurrentPlayer();
+      if (Teum.State.isLocalTurn() || (Teum.state.onlineIsHost && curP && curP.isBot)) {
+        Teum.Net.send('shot_action', {
+          game: 'pingpong',
+          x: cueBall.x, y: cueBall.y, z: cueBall.z,
+          vx: cueBall.vx, vy: cueBall.vy, vz: cueBall.vz,
+          launchMode: shotInfo.launchMode
+        });
+      }
+    }
     phase = 'flying';
     shotTimer = 0;
     settleTimer = 0;
     Teum.Audio.play('flick');
+  }
+
+  function applyRemoteShot(data) {
+    if (phase !== 'aim' || !cueBall || !data) return;
+    cueBall.x = typeof data.x === 'number' ? data.x : 0;
+    cueBall.y = typeof data.y === 'number' ? data.y : 0.85;
+    cueBall.z = typeof data.z === 'number' ? data.z : 60;
+    cueBall.vx = data.vx || 0;
+    cueBall.vy = data.vy || -0.7;
+    cueBall.vz = data.vz || 240;
+    shotInfo.launchMode = data.launchMode || 'lob';
+    launchCueBall(true);
+  }
+
+  function getRemainingValidTargets() {
+    var cnt = 0;
+    for (var i = 0; i < targets.length; i++) {
+      if (targets[i].isTrap) continue;
+      if (isCupGame() ? !targets[i].scored : targets[i].ballStanding) cnt++;
+    }
+    return cnt;
   }
 
   function runBotShot() {
@@ -3914,20 +4629,20 @@ Teum.Games.pingpong = (function() {
     });
     var pick = avail.length > 0 ? avail[Math.floor(Math.random() * avail.length)] : targets[0];
     cueBall.x = pick ? (pick.x * 0.85 + (Math.random() - 0.5) * 0.12) : 0;
-    cueBall.z = isCupGame() ? (50 + Math.random() * 40) : (95 + Math.random() * 45);
+    cueBall.z = isCupGame() ? (55 + Math.random() * 45) : (85 + Math.random() * 45);
     var needBounce = Teum.state.rule && Teum.state.rule.requireBounce;
     if (needBounce) {
       shotInfo.launchMode = 'bounce';
-      cueBall.vx = (pick.x - cueBall.x) * 1.15 + (Math.random() - 0.5) * 0.12;
-      cueBall.vy = -0.96 - Math.random() * 0.16;
-      cueBall.vz = isCupGame() ? -280 : -360;
+      cueBall.vx = (pick.x - cueBall.x) * 0.95 + (Math.random() - 0.5) * 0.10;
+      cueBall.vy = isCupGame() ? (-0.56 - Math.random() * 0.12) : (-0.60 - Math.random() * 0.12);
+      cueBall.vz = isCupGame() ? -285 : -365;
     } else {
       shotInfo.launchMode = 'lob';
       cueBall.vx = (pick.x - cueBall.x) * 1.1 + (Math.random() - 0.5) * 0.14;
       cueBall.vy = -0.88 - Math.random() * 0.16;
       cueBall.vz = isCupGame() ? 270 : 315;
     }
-    launchCueBall();
+    launchCueBall(false);
   }
 
   function update(dt, newW, newH) {
@@ -4019,9 +4734,10 @@ Teum.Games.pingpong = (function() {
     if (!b.fellOff && onTbl && b.z <= 0) {
       b.z = 0;
       if (b.vz < -25) {
-        b.vz = -b.vz * 0.74;
-        b.vx *= 0.93;
-        b.vy *= 0.93;
+        var rest = shotInfo.bounces === 0 ? 0.86 : 0.76;
+        b.vz = -b.vz * rest;
+        b.vx *= 0.92;
+        b.vy *= 0.92;
         shotInfo.bounces++;
         Teum.Audio.play('bounce');
       } else {
@@ -4903,6 +5619,8 @@ Teum.Games.pingpong = (function() {
     onPointerMove: onPointerMove,
     onPointerUp: onPointerUp,
     runBotShot: runBotShot,
+    applyRemoteShot: applyRemoteShot,
+    getRemainingValidTargets: getRemainingValidTargets,
     update: update,
     render: render
   };
@@ -4980,6 +5698,7 @@ Teum.UI = (function() {
     $('mode-game-banner').innerHTML =
       '<div class="game-thumb ' + g.bgCls + '"><img src="' + g.thumbSrc + '" alt="' + g.title + '" /></div>' +
       '<div class="game-card-body">' +
+        '<span class="selected-game-eyebrow">선택한 종목 안내</span>' +
         '<div class="game-card-title">' + g.title + '</div>' +
         '<div class="game-card-desc" style="margin-bottom:0;">' + g.shortDesc + '</div>' +
       '</div>';
@@ -5039,6 +5758,14 @@ Teum.UI = (function() {
     }
   }
 
+  function setOnlineNetStatus(state, text) {
+    var pill = $('online-net-status');
+    var lbl = $('online-net-status-text');
+    if (!pill || !lbl) return;
+    pill.className = 'net-status-pill ' + (state || 'connecting');
+    lbl.textContent = text || '';
+  }
+
   function renderOnlineLobby() {
     var S = Teum.state;
     var av = Teum.getAvatarById(S.onlineMe.avatarId);
@@ -5051,22 +5778,37 @@ Teum.UI = (function() {
     $('online-room-view').classList.toggle('hidden', !inRoom);
 
     if (inRoom) {
+      var myId = Teum.Net ? Teum.Net.getClientId() : '';
       $('room-code-display').textContent = S.onlineRoomCode;
       $('room-member-count').textContent = S.onlineMembers.length + ' / 4명';
       var list = $('room-member-list');
       list.innerHTML = '';
       S.onlineMembers.forEach(function(m, idx) {
         var mav = Teum.getAvatarById(m.avatarId);
+        var isMe = m.clientId === myId;
         var div = document.createElement('div');
         div.className = 'room-member-item';
         div.innerHTML =
           '<img src="' + mav.src + '" alt="' + mav.name + '" />' +
-          '<div class="room-member-name">' + m.name + (m.isBot ? ' (테스트 친구)' : '') + '</div>' +
-          (idx === 0 ? '<span class="room-host-badge">호스트</span>' : '');
+          '<div class="room-member-name">' + m.name + (isMe ? ' (나)' : (m.isBot ? ' (AI)' : '')) + '</div>' +
+          ((m.isHost || idx === 0) ? '<span class="room-host-badge">호스트</span>' : '');
         list.appendChild(div);
       });
-      $('btn-add-bot').disabled = S.onlineMembers.length >= 4;
-      $('btn-online-enter-practice').disabled = S.onlineMembers.length < 2;
+
+      var botBtn = $('btn-add-bot');
+      var enterBtn = $('btn-online-enter-practice');
+      botBtn.classList.toggle('hidden', !S.onlineIsHost);
+      botBtn.disabled = S.onlineMembers.length >= 4;
+
+      if (S.onlineIsHost) {
+        enterBtn.disabled = S.onlineMembers.length < 2;
+        enterBtn.textContent = S.onlineMembers.length < 2
+          ? '최소 2명 이상 모여야 입장 가능'
+          : '전원 연습장 입장하기 (' + S.onlineMembers.length + '명)';
+      } else {
+        enterBtn.disabled = true;
+        enterBtn.textContent = '호스트가 연습장 입장을 누르면 자동 시작됩니다';
+      }
     }
   }
 
@@ -5182,10 +5924,20 @@ Teum.UI = (function() {
         $('btn-practice-next').classList.toggle('hidden', S.players.length <= 1);
         $('btn-practice-go-challenge').textContent = '제 ' + nextNo + '차 도전 시작';
       } else {
-        var me = S.players[0];
+        var me = Teum.State.getMyOnlinePlayer();
         var rCnt = S.players.filter(function(p) { return p.ready; }).length;
         $('online-ready-stat').textContent = '도전 준비 ' + rCnt + '/' + S.players.length;
         $('btn-online-ready-toggle').textContent = (me && me.ready) ? '준비 취소' : '도전 준비 완료';
+      }
+    }
+
+    var specBar = $('spectator-bar');
+    if (specBar) {
+      var spectating = (S.playType === 'online' && isChallenge && !Teum.State.isLocalTurn());
+      specBar.classList.toggle('hidden', !spectating);
+      if (spectating) {
+        var curP = Teum.State.getCurrentPlayer();
+        $('spectator-pill-text').textContent = (curP ? curP.name : '상대') + ' 차례 관전 중...';
       }
     }
   }
@@ -5251,6 +6003,16 @@ Teum.UI = (function() {
       oList.appendChild(pill);
     });
 
+    var isOnlineGuest = (S.playType === 'online' && !S.onlineIsHost);
+    var extraBtn = $('btn-attempt-extra-practice');
+    var beginBtn = $('btn-attempt-begin');
+    extraBtn.disabled = isOnlineGuest;
+    beginBtn.disabled = isOnlineGuest;
+    beginBtn.textContent = isOnlineGuest ? '호스트 시작 대기 중...' : '도전 시작!';
+    $('attempt-note').textContent = isOnlineGuest
+      ? '호스트가 시작을 누르면 모든 참가자가 동시에 도전합니다.'
+      : '첫 번째 도전자 시도 전에만 추가 연습이 가능합니다.';
+
     Teum.Audio.play('attemptBanner');
     $('modal-attempt-start').classList.remove('hidden');
   }
@@ -5282,6 +6044,14 @@ Teum.UI = (function() {
       goBtn.textContent = (S.stage + 1) + '단계 GO! (비밀 보상 오픈)';
       $('gostop-warning').textContent = '다음 단계에 GO했다가 남은 ' + left + '회 안에 실패하면 모든 보상을 잃습니다!';
     }
+    var stopBtn = $('btn-stop-keep');
+    if (S.playType === 'online' && !S.onlineIsHost) {
+      goBtn.disabled = true;
+      stopBtn.disabled = true;
+      goBtn.textContent = '호스트가 GO/STOP을 선택 중...';
+    } else {
+      stopBtn.disabled = false;
+    }
     $('modal-gostop').classList.remove('hidden');
   }
 
@@ -5290,6 +6060,14 @@ Teum.UI = (function() {
     $('reveal-eyebrow').textContent = S.stage + '단계 PD 랜덤 보상 공개!';
     $('reveal-reward-name').textContent = S.rewards[S.stage];
     $('reveal-rule-summary').textContent = S.rule.ruleTitle + ' (' + S.rule.targetCount + '회) · ' + S.rule.extraDetail;
+    var revBtn = $('btn-reveal-continue');
+    if (S.playType === 'online' && !S.onlineIsHost) {
+      revBtn.disabled = true;
+      revBtn.textContent = '호스트가 연습장으로 이동 중...';
+    } else {
+      revBtn.disabled = false;
+      revBtn.textContent = '추가 연습하러 가기';
+    }
     Teum.Audio.play('stageClear');
     $('modal-reward-reveal').classList.remove('hidden');
   }
@@ -5355,6 +6133,7 @@ Teum.UI = (function() {
     renderModeSelect: renderModeSelect,
     renderLocalSetup: renderLocalSetup,
     renderOnlineLobby: renderOnlineLobby,
+    setOnlineNetStatus: setOnlineNetStatus,
     openAvatarModal: openAvatarModal,
     updateHUD: updateHUD,
     showResultBanner: showResultBanner,
@@ -5373,11 +6152,10 @@ Teum.UI = (function() {
 
 /* ===== js/main.js ===== */
 /* ==========================================================================
-   js/main.js — Application Entry, Canvas Loop, Pointer Routing & Online Flow
+   js/main.js — Application Entry, Canvas Loop, Pointer Routing & Online Sync
    ========================================================================== */
 window.Teum = window.Teum || {};
 
-/* Safe cross-browser rounded rectangle helper (works on all iOS Safari versions) */
 Teum.drawRoundRect = function(ctx, x, y, w, h, r) {
   var rad = Math.min(r || 0, w * 0.5, h * 0.5);
   ctx.beginPath();
@@ -5394,6 +6172,10 @@ Teum.Main = (function() {
   var ctx = null;
   var lastTs = 0;
   var cssW = 360, cssH = 540;
+  var joinRetryTimer = null;
+  var joinTimeoutTimer = null;
+  var hostBeaconTimer = null;
+  var countdownRunning = false;
 
   function $(id) { return document.getElementById(id); }
 
@@ -5449,7 +6231,10 @@ Teum.Main = (function() {
 
   function runBotTurn() {
     if (Teum.state.mode !== 'challenge') return;
-    Teum.UI.showToast(Teum.State.getCurrentPlayer().name + ' 차례 진행 중...');
+    if (Teum.state.playType === 'online' && !Teum.state.onlineIsHost) return;
+    var cur = Teum.State.getCurrentPlayer();
+    if (!cur || !cur.isBot) return;
+    Teum.UI.showToast(cur.name + ' 차례 진행 중...');
     setTimeout(function() {
       if (Teum.state.mode !== 'challenge') return;
       if (Teum.state.gameId === 'timer') Teum.Games.timer.runBotShot();
@@ -5472,9 +6257,7 @@ Teum.Main = (function() {
           g.update(dt, cssW, cssH);
           g.render(ctx, cssW, cssH);
         }
-      } catch (err) {
-        // Keep animation loop alive safely
-      }
+      } catch (err) {}
     }
     requestAnimationFrame(loop);
   }
@@ -5490,7 +6273,7 @@ Teum.Main = (function() {
     var activePointer = false;
     function down(ev) {
       if (Teum.state.screen !== 'game' || Teum.state.gameId === 'timer') return;
-      if (Teum.state.mode === 'challenge' && Teum.State.getCurrentPlayer() && Teum.State.getCurrentPlayer().isBot) return;
+      if (Teum.state.mode === 'challenge' && !Teum.State.isLocalTurn()) return;
       Teum.Audio.ensureCtx();
       activePointer = true;
       var p = getCanvasPos(ev);
@@ -5526,8 +6309,403 @@ Teum.Main = (function() {
     return out;
   }
 
+  /* ==================== REAL-TIME ONLINE ROOM & SYNC ==================== */
+  function clearOnlineTimers() {
+    clearInterval(joinRetryTimer);
+    clearTimeout(joinTimeoutTimer);
+    clearInterval(hostBeaconTimer);
+    joinRetryTimer = null;
+    joinTimeoutTimer = null;
+    hostBeaconTimer = null;
+  }
+
+  function leaveOnlineRoom() {
+    var S = Teum.state;
+    clearOnlineTimers();
+    if (S.onlineRoomCode && Teum.Net) {
+      Teum.Net.send('leave_room', { clientId: Teum.Net.getClientId(), name: S.onlineMe.name });
+      Teum.Net.disconnect();
+    }
+    S.onlineRoomCode = '';
+    S.onlineIsHost = false;
+    S.onlineMembers = [];
+    countdownRunning = false;
+  }
+
+  function broadcastRoomState() {
+    var S = Teum.state;
+    if (!S.onlineIsHost || !S.onlineRoomCode || !Teum.Net) return;
+    Teum.Net.send('room_state', {
+      roomCode: S.onlineRoomCode,
+      gameId: S.gameId,
+      members: S.onlineMembers,
+      inSession: S.screen === 'game'
+    });
+  }
+
+  function broadcastSessionInit() {
+    var S = Teum.state;
+    if (!S.onlineIsHost || !Teum.Net) return;
+    Teum.Net.send('session_init', {
+      gameId: S.gameId,
+      players: S.players,
+      rewards: S.rewards,
+      revealedStages: S.revealedStages,
+      stage: S.stage,
+      attemptsUsed: S.attemptsUsed,
+      securedStage: S.securedStage,
+      rule: S.rule
+    });
+  }
+
+  function handleNetMessage(msg) {
+    var S = Teum.state;
+    var p = msg.payload || {};
+
+    if (msg.type === 'join_req') {
+      if (!S.onlineIsHost) return;
+      if (S.screen === 'game') {
+        var existing = S.onlineMembers.find(function(m) { return m.clientId === p.clientId; });
+        if (existing) {
+          broadcastRoomState();
+          broadcastSessionInit();
+        } else {
+          Teum.Net.send('join_denied', { targetId: p.clientId, reason: '이미 게임이 진행 중인 방입니다.' });
+        }
+        return;
+      }
+      var idx = S.onlineMembers.findIndex(function(m) { return m.clientId === p.clientId; });
+      if (idx === -1) {
+        if (S.onlineMembers.length >= 4) {
+          Teum.Net.send('join_denied', { targetId: p.clientId, reason: '방 인원(최대 4명)이 가득 찼습니다.' });
+          return;
+        }
+        S.onlineMembers.push({
+          clientId: p.clientId,
+          name: (p.name || '친구').slice(0, 8),
+          avatarId: p.avatarId || 'yeonseok',
+          isHost: false,
+          isBot: false
+        });
+        Teum.Audio.play('click');
+        Teum.UI.showToast((p.name || '친구') + ' 님이 입장했습니다!');
+      } else {
+        S.onlineMembers[idx].name = (p.name || '친구').slice(0, 8);
+        S.onlineMembers[idx].avatarId = p.avatarId || S.onlineMembers[idx].avatarId;
+      }
+      Teum.UI.renderOnlineLobby();
+      broadcastRoomState();
+      return;
+    }
+
+    if (msg.type === 'join_denied') {
+      if (p.targetId && p.targetId !== Teum.Net.getClientId()) return;
+      clearOnlineTimers();
+      leaveOnlineRoom();
+      Teum.UI.renderOnlineLobby();
+      Teum.UI.showToast(p.reason || '방 입장이 거절되었습니다.');
+      return;
+    }
+
+    if (msg.type === 'room_state') {
+      if (S.onlineIsHost) return;
+      clearInterval(joinRetryTimer);
+      clearTimeout(joinTimeoutTimer);
+      joinRetryTimer = null;
+      joinTimeoutTimer = null;
+      if (p.gameId) S.gameId = p.gameId;
+      if (Array.isArray(p.members)) {
+        S.onlineMembers = p.members;
+      }
+      Teum.UI.setOnlineNetStatus('connected', '실시간 연결 완료 · ' + Teum.getGameById(S.gameId).title);
+      Teum.UI.renderOnlineLobby();
+      return;
+    }
+
+    if (msg.type === 'leave_room') {
+      if (S.onlineIsHost && S.screen === 'online') {
+        var before = S.onlineMembers.length;
+        S.onlineMembers = S.onlineMembers.filter(function(m) { return m.clientId !== p.clientId; });
+        if (S.onlineMembers.length !== before) {
+          Teum.UI.renderOnlineLobby();
+          Teum.UI.showToast((p.name || '친구') + ' 님이 방을 나갔습니다.');
+          broadcastRoomState();
+        }
+      } else if (!S.onlineIsHost) {
+        var leftHost = S.onlineMembers.some(function(m) { return m.isHost && m.clientId === p.clientId; });
+        if (leftHost) {
+          Teum.UI.showToast('호스트가 방을 종료했습니다.');
+          leaveOnlineRoom();
+          Teum.UI.hideAllModals();
+          Teum.UI.showScreen('online');
+          Teum.UI.renderOnlineLobby();
+        }
+      }
+      return;
+    }
+
+    if (msg.type === 'session_init') {
+      if (S.onlineIsHost) return;
+      clearOnlineTimers();
+      countdownRunning = false;
+      Teum.UI.hideAllModals();
+      Teum.UI.hideResultBanner();
+      Teum.UI.showScreen('game');
+      Teum.State.initSession(p.gameId, 'online', p);
+      Teum.UI.showToast('연습장에 입장했습니다! 연습 후 준비 완료를 누르세요.');
+      return;
+    }
+
+    if (msg.type === 'ready_update') {
+      if (S.mode !== 'practice' || S.playType !== 'online') return;
+      var target = S.players.find(function(pl) { return pl.clientId === p.clientId; });
+      if (target) {
+        target.ready = !!p.ready;
+        Teum.Audio.play('click');
+        Teum.UI.updateHUD();
+        if (p.ready) Teum.UI.showToast(target.name + ' 도전 준비 완료!');
+      }
+      if (S.onlineIsHost) {
+        Teum.Net.send('ready_sync', {
+          states: S.players.map(function(pl) { return { clientId: pl.clientId, ready: !!pl.ready }; })
+        });
+        maybeTriggerHostAllReady();
+      }
+      return;
+    }
+
+    if (msg.type === 'ready_sync') {
+      if (S.mode !== 'practice' || S.playType !== 'online') return;
+      if (Array.isArray(p.states)) {
+        p.states.forEach(function(st) {
+          var pl = S.players.find(function(x) { return x.clientId === st.clientId; });
+          if (pl) pl.ready = !!st.ready;
+        });
+        Teum.UI.updateHUD();
+      }
+      return;
+    }
+
+    if (msg.type === 'start_countdown') {
+      if (S.onlineIsHost || countdownRunning) return;
+      countdownRunning = true;
+      Teum.UI.runOnlineCountdown(function() {
+        countdownRunning = false;
+        Teum.State.prepareNewChallengeAttempt(p.turnOrder);
+      });
+      return;
+    }
+
+    if (msg.type === 'prepare_attempt') {
+      if (S.onlineIsHost) return;
+      if (typeof p.attemptsUsed === 'number') S.attemptsUsed = p.attemptsUsed;
+      Teum.State.prepareNewChallengeAttempt(p.turnOrder);
+      return;
+    }
+
+    if (msg.type === 'attempt_begin') {
+      $('modal-attempt-start').classList.add('hidden');
+      if (Teum.State.isLocalTurn()) {
+        Teum.UI.showToast('내 차례입니다! 도전하세요!');
+      }
+      return;
+    }
+
+    if (msg.type === 'return_practice') {
+      $('modal-attempt-start').classList.add('hidden');
+      Teum.State.enterPracticeMode(true);
+      Teum.UI.showToast('호스트가 추가 연습 모드로 전환했습니다.');
+      return;
+    }
+
+    if (msg.type === 'shot_action') {
+      if (S.mode !== 'challenge') return;
+      if (p.game === 'timer' && S.gameId === 'timer') {
+        Teum.Games.timer.applyRemoteShot(p);
+      } else {
+        var g = getActiveCanvasGame();
+        if (g && g.applyRemoteShot) g.applyRemoteShot(p);
+      }
+      return;
+    }
+
+    if (msg.type === 'shot_outcome') {
+      if (S.mode !== 'challenge') return;
+      if (p.outcome) {
+        Teum.State.resolveShotOutcome(p.outcome, true);
+      }
+      return;
+    }
+
+    if (msg.type === 'gostop_go') {
+      if (S.onlineIsHost) return;
+      $('modal-gostop').classList.add('hidden');
+      Teum.State.advanceToNextStage(p.rule);
+      return;
+    }
+
+    if (msg.type === 'gostop_stop') {
+      if (S.onlineIsHost) return;
+      Teum.Audio.play('stageClear');
+      $('modal-gostop').classList.add('hidden');
+      Teum.UI.showFinalModal('stopped');
+      return;
+    }
+
+    if (msg.type === 'reveal_continue') {
+      if (S.onlineIsHost) return;
+      $('modal-reward-reveal').classList.add('hidden');
+      Teum.State.enterPracticeMode(true);
+      Teum.UI.showToast(Teum.state.stage + '단계 추가 연습을 시작합니다!');
+      return;
+    }
+  }
+
+  function startHostRoom() {
+    var S = Teum.state;
+    leaveOnlineRoom();
+    S.onlineRoomCode = makeRoomCode();
+    S.onlineIsHost = true;
+    S.onlineMembers = [{
+      clientId: Teum.Net.getClientId(),
+      name: (S.onlineMe.name || '').trim() || '재석이',
+      avatarId: S.onlineMe.avatarId,
+      isHost: true,
+      isBot: false
+    }];
+    Teum.UI.renderOnlineLobby();
+
+    Teum.Net.connectRoom(S.onlineRoomCode, true, handleNetMessage, function(st, text) {
+      Teum.UI.setOnlineNetStatus(st, text);
+      if (st === 'connected') {
+        broadcastRoomState();
+      }
+    });
+
+    hostBeaconTimer = setInterval(function() {
+      if (S.onlineIsHost && S.onlineRoomCode && S.screen === 'online') {
+        broadcastRoomState();
+      }
+    }, 2800);
+
+    Teum.UI.showToast('초대 코드 ' + S.onlineRoomCode + ' 생성!');
+  }
+
+  function joinGuestRoom(code) {
+    var S = Teum.state;
+    leaveOnlineRoom();
+    S.onlineRoomCode = code;
+    S.onlineIsHost = false;
+    S.onlineMembers = [{
+      clientId: Teum.Net.getClientId(),
+      name: (S.onlineMe.name || '').trim() || '재석이',
+      avatarId: S.onlineMe.avatarId,
+      isHost: false,
+      isBot: false
+    }];
+    Teum.UI.renderOnlineLobby();
+
+    function sendJoinPing() {
+      Teum.Net.send('join_req', {
+        clientId: Teum.Net.getClientId(),
+        name: (S.onlineMe.name || '').trim() || '재석이',
+        avatarId: S.onlineMe.avatarId
+      });
+    }
+
+    Teum.Net.connectRoom(code, false, handleNetMessage, function(st, text) {
+      Teum.UI.setOnlineNetStatus(st, text);
+      if (st === 'connected') {
+        sendJoinPing();
+        clearInterval(joinRetryTimer);
+        joinRetryTimer = setInterval(sendJoinPing, 1200);
+      }
+    });
+
+    joinTimeoutTimer = setTimeout(function() {
+      if (!S.onlineIsHost && S.onlineRoomCode === code && S.onlineMembers.length <= 1) {
+        clearOnlineTimers();
+        leaveOnlineRoom();
+        Teum.UI.renderOnlineLobby();
+        Teum.UI.showToast('방을 찾을 수 없습니다. 초대 코드와 호스트 방 개설 여부를 확인해 주세요.');
+      }
+    }, 9000);
+  }
+
+  function maybeTriggerHostAllReady() {
+    var S = Teum.state;
+    if (!S.onlineIsHost || S.mode !== 'practice' || S.playType !== 'online' || countdownRunning) return;
+    var humans = S.players.filter(function(p) { return !p.isBot; });
+    var allHumansReady = humans.length > 0 && humans.every(function(p) { return p.ready; });
+
+    if (allHumansReady) {
+      var pendingBots = S.players.filter(function(p) { return p.isBot && !p.ready; });
+      if (pendingBots.length > 0) {
+        pendingBots.forEach(function(bot, idx) {
+          setTimeout(function() {
+            if (S.mode !== 'practice' || !S.onlineIsHost) return;
+            var stillReady = S.players.filter(function(p) { return !p.isBot; }).every(function(p) { return p.ready; });
+            if (!stillReady) return;
+            bot.ready = true;
+            Teum.Audio.play('click');
+            Teum.UI.updateHUD();
+            Teum.UI.showToast(bot.name + ' 도전 준비 완료!');
+            Teum.Net.send('ready_sync', {
+              states: S.players.map(function(pl) { return { clientId: pl.clientId, ready: !!pl.ready }; })
+            });
+            checkOnlineAllReadyHost();
+          }, 450 + idx * 550);
+        });
+      } else {
+        checkOnlineAllReadyHost();
+      }
+    }
+  }
+
+  function checkOnlineAllReadyHost() {
+    var S = Teum.state;
+    if (!S.onlineIsHost || S.mode !== 'practice' || S.playType !== 'online' || countdownRunning) return;
+    var allReady = S.players.length >= 2 && S.players.every(function(p) { return p.ready; });
+    if (allReady) {
+      countdownRunning = true;
+      var indices = S.players.map(function(_, idx) { return idx; });
+      var order = Teum.State.shuffleArray(indices);
+      Teum.Net.send('start_countdown', {
+        turnOrder: order,
+        stage: S.stage,
+        rule: S.rule,
+        attemptsUsed: S.attemptsUsed
+      });
+      Teum.UI.runOnlineCountdown(function() {
+        countdownRunning = false;
+        Teum.State.prepareNewChallengeAttempt(order);
+      });
+    }
+  }
+
+  function toggleOnlineReady() {
+    var S = Teum.state;
+    if (S.mode !== 'practice' || S.playType !== 'online' || countdownRunning) return;
+    var me = Teum.State.getMyOnlinePlayer();
+    if (!me) return;
+    me.ready = !me.ready;
+    Teum.UI.updateHUD();
+
+    Teum.Net.send('ready_update', { clientId: me.clientId, ready: me.ready });
+
+    if (S.onlineIsHost) {
+      if (!me.ready) {
+        S.players.forEach(function(p) { if (p.isBot) p.ready = false; });
+        Teum.UI.updateHUD();
+      }
+      Teum.Net.send('ready_sync', {
+        states: S.players.map(function(pl) { return { clientId: pl.clientId, ready: !!pl.ready }; })
+      });
+      if (me.ready) maybeTriggerHostAllReady();
+    }
+  }
+
   function bindUIEvents() {
-    // Sound & Whistle preview buttons
     ['btn-home-whistle', 'btn-game-whistle'].forEach(function(id) {
       if ($(id)) $(id).addEventListener('click', function() {
         Teum.Audio.ensureCtx();
@@ -5541,7 +6719,6 @@ Teum.Main = (function() {
       });
     });
 
-    // Mode screen
     $('btn-mode-back').addEventListener('click', function() { Teum.Audio.play('click'); Teum.UI.showScreen('home'); });
     $('btn-choose-local').addEventListener('click', function() {
       Teum.Audio.play('click');
@@ -5550,13 +6727,11 @@ Teum.Main = (function() {
     });
     $('btn-choose-online').addEventListener('click', function() {
       Teum.Audio.play('click');
-      Teum.state.onlineRoomCode = '';
-      Teum.state.onlineMembers = [];
+      leaveOnlineRoom();
       Teum.UI.renderOnlineLobby();
       Teum.UI.showScreen('online');
     });
 
-    // Local setup
     $('btn-local-back').addEventListener('click', function() { Teum.Audio.play('click'); Teum.UI.showScreen('mode'); });
     $('btn-local-start').addEventListener('click', function() {
       Teum.Audio.ensureCtx();
@@ -5565,8 +6740,15 @@ Teum.Main = (function() {
       Teum.State.initSession(Teum.state.gameId, 'local');
     });
 
-    // Online lobby
-    $('btn-online-back').addEventListener('click', function() { Teum.Audio.play('click'); Teum.UI.showScreen('mode'); });
+    $('btn-online-back').addEventListener('click', function() {
+      Teum.Audio.play('click');
+      if (Teum.state.onlineRoomCode) {
+        leaveOnlineRoom();
+        Teum.UI.renderOnlineLobby();
+      } else {
+        Teum.UI.showScreen('mode');
+      }
+    });
     $('online-my-name').addEventListener('input', function(ev) { Teum.state.onlineMe.name = ev.target.value; });
     $('btn-online-avatar').addEventListener('click', function() {
       Teum.Audio.play('click');
@@ -5582,28 +6764,14 @@ Teum.Main = (function() {
 
     $('btn-create-room').addEventListener('click', function() {
       Teum.Audio.play('click');
-      Teum.state.onlineRoomCode = makeRoomCode();
-      Teum.state.onlineMembers = [{
-        name: (Teum.state.onlineMe.name || '').trim() || '재석이',
-        avatarId: Teum.state.onlineMe.avatarId,
-        isBot: false
-      }];
-      Teum.UI.renderOnlineLobby();
-      Teum.UI.showToast('초대 코드 ' + Teum.state.onlineRoomCode + ' 생성!');
+      startHostRoom();
     });
 
     $('btn-join-room').addEventListener('click', function() {
       var code = ($('online-code-input').value || '').trim().toUpperCase();
       if (code.length < 4) { Teum.UI.showToast('5자리 초대 코드를 입력해 주세요.'); return; }
       Teum.Audio.play('click');
-      Teum.state.onlineRoomCode = code;
-      var otherAv = Teum.AVATARS.find(function(a) { return a.id !== Teum.state.onlineMe.avatarId; }) || Teum.AVATARS[1];
-      Teum.state.onlineMembers = [
-        { name: (Teum.state.onlineMe.name || '').trim() || '재석이', avatarId: Teum.state.onlineMe.avatarId, isBot: false },
-        { name: otherAv.defaultNick, avatarId: otherAv.id, isBot: true }
-      ];
-      Teum.UI.renderOnlineLobby();
-      Teum.UI.showToast(code + ' 방에 입장했습니다!');
+      joinGuestRoom(code);
     });
 
     $('btn-copy-code').addEventListener('click', function() {
@@ -5614,27 +6782,47 @@ Teum.Main = (function() {
       Teum.UI.showToast('초대 코드 ' + Teum.state.onlineRoomCode + ' 복사 완료!');
     });
 
+    $('btn-copy-link').addEventListener('click', function() {
+      Teum.Audio.play('click');
+      var baseUrl = window.location.origin + window.location.pathname;
+      var inviteUrl = baseUrl + '?room=' + encodeURIComponent(Teum.state.onlineRoomCode) + '&game=' + encodeURIComponent(Teum.state.gameId);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(inviteUrl).catch(function() {});
+      }
+      Teum.UI.showToast('초대 링크가 복사되었습니다! 친구에게 공유하세요.');
+    });
+
     $('btn-add-bot').addEventListener('click', function() {
-      if (Teum.state.onlineMembers.length >= 4) return;
+      if (!Teum.state.onlineIsHost || Teum.state.onlineMembers.length >= 4) return;
       Teum.Audio.play('click');
       var used = Teum.state.onlineMembers.map(function(m) { return m.avatarId; });
       var av = Teum.AVATARS.find(function(a) { return used.indexOf(a.id) === -1; }) || Teum.AVATARS[0];
-      Teum.state.onlineMembers.push({ name: av.defaultNick, avatarId: av.id, isBot: true });
+      Teum.state.onlineMembers.push({
+        clientId: 'bot_' + Math.random().toString(36).slice(2, 8),
+        name: av.defaultNick,
+        avatarId: av.id,
+        isHost: false,
+        isBot: true
+      });
       Teum.UI.renderOnlineLobby();
-      Teum.UI.showToast(av.defaultNick + ' 친구가 입장했습니다!');
+      broadcastRoomState();
+      Teum.UI.showToast(av.defaultNick + ' AI 친구가 입장했습니다!');
     });
 
     $('btn-online-enter-practice').addEventListener('click', function() {
+      if (!Teum.state.onlineIsHost) return;
       if (Teum.state.onlineMembers.length < 2) { Teum.UI.showToast('최소 2명 이상 필요합니다.'); return; }
       Teum.Audio.ensureCtx();
       Teum.Audio.play('click');
+      clearInterval(hostBeaconTimer);
       Teum.UI.showScreen('game');
       Teum.State.initSession(Teum.state.gameId, 'online');
+      broadcastSessionInit();
     });
 
-    // Game Arena HUD Controls
     $('btn-game-home').addEventListener('click', function() {
       Teum.Audio.play('click');
+      if (Teum.state.playType === 'online') leaveOnlineRoom();
       Teum.UI.hideAllModals();
       Teum.UI.hideResultBanner();
       Teum.UI.showScreen('home');
@@ -5655,7 +6843,6 @@ Teum.Main = (function() {
       });
     });
 
-    // HUD Primary Button (Start Challenge OR Return to Practice ONLY before 1st shot!)
     $('btn-hud-primary').addEventListener('click', function() {
       Teum.Audio.play('click');
       if (Teum.state.mode === 'practice') {
@@ -5666,6 +6853,9 @@ Teum.Main = (function() {
         }
       } else {
         if (Teum.State.canReturnToPracticeDuringChallenge()) {
+          if (Teum.state.playType === 'online' && Teum.state.onlineIsHost) {
+            Teum.Net.send('return_practice', {});
+          }
           Teum.State.enterPracticeMode(true);
           Teum.UI.showToast('추가 연습 모드로 돌아왔습니다.');
         } else {
@@ -5674,7 +6864,6 @@ Teum.Main = (function() {
       }
     });
 
-    // Practice bottom bar buttons
     $('btn-practice-next').addEventListener('click', function() {
       Teum.Audio.play('click');
       Teum.state.practicePlayerIdx = (Teum.state.practicePlayerIdx + 1) % Teum.state.players.length;
@@ -5693,13 +6882,12 @@ Teum.Main = (function() {
       toggleOnlineReady();
     });
 
-    // Timer main button
     $('btn-timer-action').addEventListener('click', function() {
+      if (Teum.state.mode === 'challenge' && !Teum.State.isLocalTurn()) return;
       Teum.Audio.ensureCtx();
       Teum.Games.timer.onActionClick();
     });
 
-    // Modals close buttons
     document.querySelectorAll('[data-close-modal]').forEach(function(btn) {
       btn.addEventListener('click', function() {
         Teum.Audio.play('click');
@@ -5707,101 +6895,98 @@ Teum.Main = (function() {
       });
     });
 
-    // Attempt Start Banner buttons
     $('btn-attempt-extra-practice').addEventListener('click', function() {
+      if (Teum.state.playType === 'online' && !Teum.state.onlineIsHost) return;
       Teum.Audio.play('click');
       $('modal-attempt-start').classList.add('hidden');
+      if (Teum.state.playType === 'online') Teum.Net.send('return_practice', {});
       Teum.State.enterPracticeMode(true);
       Teum.UI.showToast('충분히 추가 연습 후 다시 도전하세요!');
     });
 
     $('btn-attempt-begin').addEventListener('click', function() {
+      if (Teum.state.playType === 'online' && !Teum.state.onlineIsHost) return;
       Teum.Audio.play('click');
       $('modal-attempt-start').classList.add('hidden');
-      if (Teum.state.playType === 'local' && Teum.state.players.length > 1) {
+      if (Teum.state.playType === 'online') {
+        Teum.Net.send('attempt_begin', {});
+        var firstP = Teum.State.getCurrentPlayer();
+        if (firstP && firstP.isBot) runBotTurn();
+        else if (Teum.State.isLocalTurn()) Teum.UI.showToast('내 차례입니다! 도전하세요!');
+      } else if (Teum.state.playType === 'local' && Teum.state.players.length > 1) {
         Teum.UI.showTurnPassModal();
-      } else if (Teum.state.playType === 'online' && Teum.State.getCurrentPlayer() && Teum.State.getCurrentPlayer().isBot) {
-        runBotTurn();
       }
     });
 
-    // Turn Pass OK
     $('btn-turn-pass-ok').addEventListener('click', function() {
       Teum.Audio.play('click');
       $('modal-turn-pass').classList.add('hidden');
     });
 
-    // GO / STOP Modal
     $('btn-go-next').addEventListener('click', function() {
       if (Teum.State.getAttemptsLeft() <= 0) return;
+      if (Teum.state.playType === 'online' && !Teum.state.onlineIsHost) return;
       Teum.Audio.play('click');
       $('modal-gostop').classList.add('hidden');
       Teum.State.advanceToNextStage();
+      if (Teum.state.playType === 'online') {
+        Teum.Net.send('gostop_go', { rule: Teum.state.rule });
+      }
     });
     $('btn-stop-keep').addEventListener('click', function() {
+      if (Teum.state.playType === 'online' && !Teum.state.onlineIsHost) return;
       Teum.Audio.play('stageClear');
       $('modal-gostop').classList.add('hidden');
+      if (Teum.state.playType === 'online') {
+        Teum.Net.send('gostop_stop', {});
+      }
       Teum.UI.showFinalModal('stopped');
     });
 
-    // Reward Reveal Continue -> Practice for new stage!
     $('btn-reveal-continue').addEventListener('click', function() {
+      if (Teum.state.playType === 'online' && !Teum.state.onlineIsHost) return;
       Teum.Audio.play('click');
       $('modal-reward-reveal').classList.add('hidden');
+      if (Teum.state.playType === 'online') {
+        Teum.Net.send('reveal_continue', {});
+      }
       Teum.State.enterPracticeMode(true);
       Teum.UI.showToast(Teum.state.stage + '단계 추가 연습을 시작합니다!');
     });
 
-    // Final Modal
     $('btn-final-home').addEventListener('click', function() {
       Teum.Audio.play('click');
+      if (Teum.state.playType === 'online') leaveOnlineRoom();
       Teum.UI.hideAllModals();
       Teum.UI.showScreen('home');
     });
     $('btn-final-replay').addEventListener('click', function() {
+      if (Teum.state.playType === 'online' && !Teum.state.onlineIsHost) {
+        Teum.UI.showToast('호스트가 다시 도전하기를 누르면 재시작됩니다.');
+        return;
+      }
       Teum.Audio.play('click');
       Teum.UI.hideAllModals();
       Teum.State.initSession(Teum.state.gameId, Teum.state.playType);
+      if (Teum.state.playType === 'online') broadcastSessionInit();
     });
   }
 
-  function toggleOnlineReady() {
-    var S = Teum.state;
-    if (S.mode !== 'practice' || S.playType !== 'online') return;
-    var me = S.players[0];
-    if (!me) return;
-    me.ready = !me.ready;
-    Teum.UI.updateHUD();
-
-    if (me.ready) {
-      // Simulate online friends finishing their own practice & readying up
-      var bots = S.players.filter(function(p) { return p.isBot && !p.ready; });
-      bots.forEach(function(bot, idx) {
-        setTimeout(function() {
-          if (S.mode !== 'practice' || !me.ready) return;
-          bot.ready = true;
-          Teum.Audio.play('click');
-          Teum.UI.updateHUD();
-          Teum.UI.showToast(bot.name + ' 도전 준비 완료!');
-          checkOnlineAllReady();
-        }, 550 + idx * 650);
-      });
-      checkOnlineAllReady();
-    } else {
-      S.players.forEach(function(p) { if (p.isBot) p.ready = false; });
-      Teum.UI.updateHUD();
-    }
-  }
-
-  function checkOnlineAllReady() {
-    var S = Teum.state;
-    if (S.mode !== 'practice' || S.playType !== 'online') return;
-    var allReady = S.players.length >= 2 && S.players.every(function(p) { return p.ready; });
-    if (allReady) {
-      Teum.UI.runOnlineCountdown(function() {
-        Teum.State.prepareNewChallengeAttempt();
-      });
-    }
+  function checkInviteUrlParams() {
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      var code = (params.get('room') || '').trim().toUpperCase();
+      var gParam = (params.get('game') || '').trim();
+      if (code.length >= 4) {
+        if (gParam && Teum.GAMES.some(function(g) { return g.id === gParam; })) {
+          Teum.state.gameId = gParam;
+        }
+        Teum.UI.renderOnlineLobby();
+        $('online-code-input').value = code;
+        Teum.UI.showScreen('online');
+        Teum.UI.showToast('초대 코드 ' + code + ' 입력 완료! 닉네임 확인 후 입장을 눌러주세요.');
+      }
+    } catch (e) {}
   }
 
   function init() {
@@ -5813,6 +6998,12 @@ Teum.Main = (function() {
     bindUIEvents();
     bindCanvasInput();
     window.addEventListener('resize', syncCanvasSize);
+    window.addEventListener('beforeunload', function() {
+      if (Teum.state.onlineRoomCode && Teum.Net) {
+        Teum.Net.send('leave_room', { clientId: Teum.Net.getClientId(), name: Teum.state.onlineMe.name });
+      }
+    });
+    checkInviteUrlParams();
     requestAnimationFrame(loop);
   }
 
@@ -5828,7 +7019,6 @@ Teum.Main = (function() {
     runBotTurn: runBotTurn
   };
 })();
-
 </script>
 </body>
 </html>
