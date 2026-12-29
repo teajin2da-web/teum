@@ -587,10 +587,18 @@ button, input {
   font-weight: 500;
 }
 
+#online-entry-view,
+#online-room-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
 .online-profile-row { display: flex; align-items: center; gap: 12px; }
 .field-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .field-label { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
-.join-row { display: flex; gap: 8px; }
+.join-row { display: flex; align-items: stretch; gap: 8px; }
+.join-row .text-input { flex: 1; min-width: 0; }
+.join-row .btn-primary { white-space: nowrap; flex-shrink: 0; padding: 11px 22px; }
 .code-input { text-transform: uppercase; letter-spacing: 3px; text-align: center; font-size: 16px; }
 
 .room-code-card { text-align: center; background: var(--honey-bg); }
@@ -1892,7 +1900,7 @@ button, input {
     <!-- ================= SCREEN 1: HOME HUB ================= -->
     <section id="screen-home" class="screen active">
       <header class="top-bar home-top-bar">
-        <span class="version-tag">tjnoh_ver20261230_6</span>
+        <span class="version-tag">tjnoh_ver20261230_7</span>
         <div class="top-actions">
           <button type="button" class="btn-icon-sq" id="btn-home-sound" aria-label="소리 켜기/끄기">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sound-ico-on">
