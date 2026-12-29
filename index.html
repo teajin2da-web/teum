@@ -1640,7 +1640,7 @@ button, input {
     <!-- ================= SCREEN 1: HOME HUB ================= -->
     <section id="screen-home" class="screen active">
       <header class="top-bar home-top-bar">
-        <span class="version-tag">tjnoh_ver20261229_3</span>
+        <span class="version-tag">tjnoh_ver20261229_4</span>
         <div class="top-actions">
           <button type="button" class="btn-icon-sq" id="btn-home-sound" aria-label="소리 켜기/끄기">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sound-ico-on">
@@ -2201,7 +2201,7 @@ Teum.GAMES = [
   },
   {
     id: 'alkkagi',
-    title: '지브리 바둑판 알까기',
+    title: '바둑판 알까기',
     shortDesc: '손가락으로 흑돌을 튕겨 백돌 전멸! 성공 시 실패할 때까지 무제한 연속 샷',
     tags: [
       { text: 'NEW', cls: 'tag-coral' },
@@ -2429,8 +2429,8 @@ Teum.generateStageRule = function(gameId, stage, playerCount) {
   } else if (gameId === 'alkkagi') {
     var alkCfg = stage === 1
       ? Teum.pickRandom([
-          { name: '기본 일렬 포진', layout: 'row3', blackCount: 5, whiteCount: 3, requireSurvivor: false, hasTrap: false, hasKing: false },
-          { name: '삼각 편대 포진', layout: 'tri3', blackCount: 5, whiteCount: 3, requireSurvivor: false, hasTrap: false, hasKing: false }
+          { name: '기본 일렬 포진', layout: 'row3', blackCount: 4, whiteCount: 3, requireSurvivor: false, hasTrap: false, hasKing: false },
+          { name: '삼각 편대 포진', layout: 'tri3', blackCount: 4, whiteCount: 3, requireSurvivor: false, hasTrap: false, hasKing: false }
         ])
       : (stage === 2
         ? Teum.pickRandom([
@@ -2440,7 +2440,7 @@ Teum.generateStageRule = function(gameId, stage, playerCount) {
         : Teum.pickRandom([
             { name: '금지알 지뢰밭 포진', layout: 'trap5',  blackCount: 3, whiteCount: 4, requireSurvivor: true, hasTrap: true,  hasKing: false },
             { name: '대왕 백돌 요새진',   layout: 'king5',  blackCount: 3, whiteCount: 5, requireSurvivor: true, hasTrap: false, hasKing: true },
-            { name: '금지알 + 대왕 백돌', layout: 'boss5',  blackCount: 4, whiteCount: 4, requireSurvivor: true, hasTrap: true,  hasKing: true }
+            { name: '금지알 + 대왕 백돌', layout: 'boss5',  blackCount: 3, whiteCount: 4, requireSurvivor: true, hasTrap: true,  hasKing: true }
           ]));
     rule.ruleType = 'ace';
     rule.targetCount = alkCfg.whiteCount;
@@ -2459,10 +2459,10 @@ Teum.generateStageRule = function(gameId, stage, playerCount) {
       (alkCfg.hasTrap ? ' · 금지 알(X) 낙하 시 즉시 실패!' : '');
   } else if (gameId === 'tower') {
     var tTarget = stage === 1 ? 30 : (stage === 2 ? 40 : 50);
-    var tBaseW = stage === 1 ? 0.54 : (stage === 2 ? 0.47 : 0.42);
-    var tSpeed = stage === 1 ? 0.56 : (stage === 2 ? 0.72 : 0.88);
-    var tAccel = stage === 1 ? 0.025 : (stage === 2 ? 0.055 : 0.075);
-    var tTol = stage === 1 ? 0.052 : (stage === 2 ? 0.044 : 0.038);
+    var tBaseW = stage === 1 ? 0.48 : (stage === 2 ? 0.42 : 0.37);
+    var tSpeed = stage === 1 ? 0.92 : (stage === 2 ? 1.15 : 1.35);
+    var tAccel = stage === 1 ? 0.09 : (stage === 2 ? 0.12 : 0.13);
+    var tTol = stage === 1 ? 0.034 : (stage === 2 ? 0.028 : 0.024);
     var tVar = stage === 3;
     var defaultRelay = 10;
     rule.ruleType = 'tower';
@@ -2475,9 +2475,9 @@ Teum.generateStageRule = function(gameId, stage, playerCount) {
     rule.variableSpeed = tVar;
     rule.relayStep = defaultRelay;
     rule.ruleTitle = '목표 층수 도달';
-    rule.ruleExplain = '움직이는 블록을 타이밍에 맞춰 탭해 ' + tTarget + '층까지 쌓으면 클리어! 연속 5회 퍼펙트부터 블록 폭이 다시 넓어집니다.';
+    rule.ruleExplain = '빠르게 움직이는 블록을 타이밍에 맞춰 탭해 ' + tTarget + '층까지 쌓으면 클리어! 연속 5회 퍼펙트부터 블록 폭이 다시 넓어집니다.';
     rule.extraDetail = '목표 ' + tTarget + '층 · 초기 폭 ' + Math.round(tBaseW * 100) + '% · ' +
-      (tVar ? '고속 + 변속 구간 등장' : (stage === 2 ? '중속 + 10층마다 가속' : '안정적인 기본 속도')) +
+      (tVar ? '초고속 + 변속 구간 등장' : (stage === 2 ? '고속 + 10층마다 가속' : '경쾌한 빠른 속도 + 가속')) +
       ' · 5연속 퍼펙트 폭 확장';
   } else if (gameId === 'timer') {
     var targets = stage === 1 ? [5.0] : (stage === 2 ? [6.0, 7.0] : [8.0, 9.0, 10.0]);
@@ -4630,10 +4630,10 @@ window.Teum = window.Teum || {};
 Teum.Games = Teum.Games || {};
 
 Teum.Games.alkkagi = (function() {
-  var HALF = 150;       // Virtual board half-size (300 x 300)
-  var FALL_LIM = 154;   // Center crossing this edge tumbles off the board
-  var STONE_R = 13.5;   // Standard stone radius in virtual units
-  var KING_R = 17.5;    // Stage 3 heavy King white stone radius
+  var HALF = 162;       // Virtual board half-size (324 x 324)
+  var FALL_LIM = 165;   // Center crossing this edge tumbles off the board
+  var STONE_R = 9.4;    // Smaller crisp Go-stone radius for higher skill difficulty
+  var KING_R = 13.2;    // Stage 3 heavy King white stone radius
 
   var bgImg = new Image();
   bgImg.src = Teum.ASSETS['./assets/stages/bg_alkkagi.jpg'];
@@ -4657,12 +4657,12 @@ Teum.Games.alkkagi = (function() {
   function computeMetrics(W, H) {
     M.W = W;
     M.H = H;
-    var availW = W - 26;
-    var availH = H - 154;
-    M.boardPx = Math.max(210, Math.min(availW, availH, 368));
+    var availW = W - 12;
+    var availH = H - 124;
+    M.boardPx = Math.max(236, Math.min(availW, availH, 444));
     M.scale = M.boardPx / (HALF * 2);
     M.cx = W * 0.5;
-    M.cy = Math.max(54 + M.boardPx * 0.5, Math.min(H - 88 - M.boardPx * 0.5, H * 0.485));
+    M.cy = Math.max(50 + M.boardPx * 0.5, Math.min(H - 74 - M.boardPx * 0.5, H * 0.475));
   }
 
   function v2sx(vx) { return M.cx + vx * M.scale; }
@@ -4679,7 +4679,7 @@ Teum.Games.alkkagi = (function() {
 
   function addStone(id, team, x, y, isKing) {
     var r = isKing ? KING_R : STONE_R;
-    var mass = isKing ? 1.85 : (team === 'trap' ? 1.05 : 1.0);
+    var mass = isKing ? 2.15 : (team === 'trap' ? 1.05 : 1.0);
     stones.push({
       id: id,
       team: team,
@@ -4703,52 +4703,52 @@ Teum.Games.alkkagi = (function() {
 
     // 1. Place black stones along the lower side
     var bCnt = rule.blackCount || 4;
-    var bSpan = Math.min(210, (bCnt - 1) * 52);
+    var bSpan = Math.min(220, (bCnt - 1) * 58);
     for (var bi = 0; bi < bCnt; bi++) {
       var bx = bCnt === 1 ? 0 : (-bSpan * 0.5 + (bSpan / (bCnt - 1)) * bi);
-      var by = 104 + (bi % 2 === 1 ? 10 : 0);
+      var by = 114 + (bi % 2 === 1 ? 10 : 0);
       addStone(id++, 'black', bx, by, false);
     }
 
-    // 2. Place white target stones (& optional king / trap)
+    // 2. Place white target stones further inland for genuine precision challenge
     var lay = rule.layout || 'row3';
     if (lay === 'row3') {
-      addStone(id++, 'white', -74, -76, false);
-      addStone(id++, 'white',   0, -86, false);
-      addStone(id++, 'white',  74, -76, false);
+      addStone(id++, 'white', -66, -62, false);
+      addStone(id++, 'white',   0, -72, false);
+      addStone(id++, 'white',  66, -62, false);
     } else if (lay === 'tri3') {
-      addStone(id++, 'white',   0, -98, false);
-      addStone(id++, 'white', -58, -50, false);
-      addStone(id++, 'white',  58, -50, false);
+      addStone(id++, 'white',   0, -82, false);
+      addStone(id++, 'white', -56, -34, false);
+      addStone(id++, 'white',  56, -34, false);
     } else if (lay === 'diamond4') {
-      addStone(id++, 'white',   0, -104, false);
-      addStone(id++, 'white', -66,  -56, false);
-      addStone(id++, 'white',  66,  -56, false);
-      addStone(id++, 'white',   0,  -12, false);
+      addStone(id++, 'white',   0, -90, false);
+      addStone(id++, 'white', -60, -44, false);
+      addStone(id++, 'white',  60, -44, false);
+      addStone(id++, 'white',   0,   2, false);
     } else if (lay === 'wall4') {
-      addStone(id++, 'white', -86, -86, false);
-      addStone(id++, 'white', -28, -54, false);
-      addStone(id++, 'white',  28, -54, false);
-      addStone(id++, 'white',  86, -86, false);
+      addStone(id++, 'white', -74, -74, false);
+      addStone(id++, 'white', -24, -38, false);
+      addStone(id++, 'white',  24, -38, false);
+      addStone(id++, 'white',  74, -74, false);
     } else if (lay === 'trap5') {
-      addStone(id++, 'white', -84, -92, false);
-      addStone(id++, 'white',  84, -92, false);
-      addStone(id++, 'white', -56, -24, false);
-      addStone(id++, 'white',  56, -24, false);
-      addStone(id++, 'trap',    0, -56, false);
+      addStone(id++, 'white', -72, -78, false);
+      addStone(id++, 'white',  72, -78, false);
+      addStone(id++, 'white', -50, -14, false);
+      addStone(id++, 'white',  50, -14, false);
+      addStone(id++, 'trap',    0, -44, false);
     } else if (lay === 'king5') {
-      addStone(id++, 'white',   0, -52, true); // Heavy King white stone in center!
-      addStone(id++, 'white', -84, -94, false);
-      addStone(id++, 'white',  84, -94, false);
-      addStone(id++, 'white', -62,  -6, false);
-      addStone(id++, 'white',  62,  -6, false);
+      addStone(id++, 'white',   0, -40, true); // Heavy King white stone in center!
+      addStone(id++, 'white', -76, -82, false);
+      addStone(id++, 'white',  76, -82, false);
+      addStone(id++, 'white', -54,   4, false);
+      addStone(id++, 'white',  54,   4, false);
     } else {
       // boss5: king + 3 white + 1 trap
-      addStone(id++, 'white',   0, -82, true);
-      addStone(id++, 'white', -86, -68, false);
-      addStone(id++, 'white',  86, -68, false);
-      addStone(id++, 'white',   0,   6, false);
-      addStone(id++, 'trap',  -42, -30, false);
+      addStone(id++, 'white',   0, -68, true);
+      addStone(id++, 'white', -76, -54, false);
+      addStone(id++, 'white',  76, -54, false);
+      addStone(id++, 'white',   0,  16, false);
+      addStone(id++, 'trap',  -38, -22, false);
     }
   }
 
@@ -4854,7 +4854,7 @@ Teum.Games.alkkagi = (function() {
         bestIdx = i;
       }
     }
-    return bestDist <= 68 ? bestIdx : -1;
+    return bestDist <= 54 ? bestIdx : -1;
   }
 
   function onPointerDown(x, y) {
@@ -5104,7 +5104,7 @@ Teum.Games.alkkagi = (function() {
     simElapsed += dt;
     var subSteps = 6;
     var subDt = dt / subSteps;
-    var fric = Math.pow(0.24, subDt); // smooth realistic wood friction
+    var fric = Math.pow(0.18, subDt); // crisp wood friction for larger board
 
     for (var step = 0; step < subSteps; step++) {
       // 1. Integrate positions
@@ -5260,13 +5260,13 @@ Teum.Games.alkkagi = (function() {
     ctx.lineWidth = 1.8;
     ctx.stroke();
 
-    // 9x9 Go Grid Lines
-    var pad = sz * 0.085;
+    // 11x11 Go Grid Lines (spacious classic Go-board feel)
+    var pad = sz * 0.068;
     var gSz = sz - pad * 2;
-    var step = gSz / 8;
-    ctx.strokeStyle = 'rgba(65, 45, 28, 0.58)';
-    ctx.lineWidth = 1.0;
-    for (var i = 0; i <= 8; i++) {
+    var step = gSz / 10;
+    ctx.strokeStyle = 'rgba(65, 45, 28, 0.56)';
+    ctx.lineWidth = 0.95;
+    for (var i = 0; i <= 10; i++) {
       var p = pad + i * step;
       ctx.beginPath();
       ctx.moveTo(x0 + p, y0 + pad);
@@ -5281,9 +5281,9 @@ Teum.Games.alkkagi = (function() {
 
     // 5 Hoshi (star points)
     ctx.fillStyle = '#3B2E26';
-    [[2, 2], [6, 2], [4, 4], [2, 6], [6, 6]].forEach(function(pt) {
+    [[2, 2], [8, 2], [5, 5], [2, 8], [8, 8]].forEach(function(pt) {
       ctx.beginPath();
-      ctx.arc(x0 + pad + pt[0] * step, y0 + pad + pt[1] * step, 2.7, 0, Math.PI * 2);
+      ctx.arc(x0 + pad + pt[0] * step, y0 + pad + pt[1] * step, 2.6, 0, Math.PI * 2);
       ctx.fill();
     });
 
@@ -5386,7 +5386,7 @@ Teum.Games.alkkagi = (function() {
     var sx = v2sx(st.x);
     var sy = v2sy(st.y);
     var ang = Math.atan2(dy, dx);
-    var len = Math.min(135, Math.max(30, dist * 1.15));
+    var len = Math.min(78, Math.max(24, dist * 0.72));
     var tx = sx + Math.cos(ang) * len;
     var ty = sy + Math.sin(ang) * len;
     var powerRatio = Math.min(1, dist / 115);
@@ -5421,8 +5421,9 @@ Teum.Games.alkkagi = (function() {
     var rule = Teum.state.rule;
     var bAlive = countAlive('black');
     var wAlive = countAlive('white');
-    var barY = M.cy + M.boardPx * 0.5 + 16;
-    if (barY > M.H - 72) barY = M.cy - M.boardPx * 0.5 - 32;
+    var barY = M.cy + M.boardPx * 0.5 + 10;
+    var maxBarY = (Teum.state.mode === 'practice') ? (M.H - 102) : (M.H - 46);
+    if (barY > maxBarY) barY = M.cy - M.boardPx * 0.5 - 34;
 
     var pillW = Math.min(M.W - 24, 314);
     var px = M.cx - pillW * 0.5;
@@ -5595,15 +5596,15 @@ Teum.Games.tower = (function() {
   }
 
   function getCurrentSpeed() {
-    var r = Teum.state.rule || { baseSpeed: 0.58, accelPer10: 0.03, variableSpeed: false };
+    var r = Teum.state.rule || { baseSpeed: 0.92, accelPer10: 0.09, variableSpeed: false };
     var tiers = Math.floor(currentFloor / 10);
     var spd = r.baseSpeed + tiers * r.accelPer10;
-    if (r.variableSpeed && currentFloor >= 6) {
+    if (r.variableSpeed && currentFloor >= 5) {
       // Rhythmic sneaky speed variation in Stage 3
-      var wave = 1.0 + 0.34 * Math.sin(activeBlock ? activeBlock.phaseT * 2.9 : 0);
+      var wave = 1.0 + 0.36 * Math.sin(activeBlock ? activeBlock.phaseT * 3.2 : 0);
       spd *= wave;
     }
-    return Math.min(1.65, spd);
+    return Math.min(2.35, spd);
   }
 
   function spawnNextMovingBlock() {
@@ -6002,8 +6003,8 @@ Teum.Games.tower = (function() {
         if (curP && curP.isBot && !Teum.state.turnBusy) {
           var top = stack[stack.length - 1];
           var err = Math.abs(activeBlock.x - top.x);
-          var aimThresh = Math.max(0.022, (Teum.state.rule ? Teum.state.rule.perfectTol : 0.045) * 1.35);
-          if (err <= aimThresh && activeBlock.phaseT > 0.32) {
+          var aimThresh = Math.max(0.028, spd * 0.042);
+          if (err <= aimThresh && activeBlock.phaseT > 0.24) {
             botScheduled = false;
             dropBlock(null);
           }
