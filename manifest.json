@@ -1,0 +1,29 @@
+{
+  "name": "틈만나면은~ 파티 게임",
+  "short_name": "틈만나면은~",
+  "description": "9종 협동 3단계 챌린지 & 밥값내기 파티 미니게임",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "fullscreen"
+  ],
+  "orientation": "portrait",
+  "background_color": "#FBF7EE",
+  "theme_color": "#FBF7EE",
+  "launch_handler": {
+    "client_mode": [
+      "navigate-existing",
+      "auto"
+    ]
+  },
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png?v=6",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

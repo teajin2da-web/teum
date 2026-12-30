@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=6" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=6" />
   <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=6" />
+  <link rel="manifest" href="./manifest.json?v=8" />
   <title>틈만나면은~ | 9종 파티 &amp; 밥값내기 미니게임</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -51,11 +52,14 @@
 }
 
 html, body {
+  position: fixed;
+  inset: 0;
   margin: 0;
   padding: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
+  overscroll-behavior: none;
   background: #ECE4D6;
   color: var(--ink);
   font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
@@ -71,12 +75,13 @@ button, input {
 .hidden { display: none !important; }
 
 #app {
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
   width: 100%;
   max-width: 480px;
-  height: 100dvh;
-  max-height: 100vh;
-  margin: 0 auto;
+  height: var(--app-h, 100%);
   background: var(--bg);
   border-left: 1.5px solid var(--border);
   border-right: 1.5px solid var(--border);
@@ -86,7 +91,14 @@ button, input {
 }
 
 @media (max-width: 500px) {
-  #app { border-left: none; border-right: none; }
+  #app {
+    left: 0;
+    right: 0;
+    transform: none;
+    max-width: none;
+    border-left: none;
+    border-right: none;
+  }
 }
 
 .screen {
@@ -102,7 +114,7 @@ button, input {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+  padding: calc(10px + max(env(safe-area-inset-top, 0px), var(--safe-top-fallback, 0px))) 14px 10px;
   background: #FFFDF8;
   border-bottom: 1.4px solid var(--border);
   flex-shrink: 0;
@@ -601,6 +613,44 @@ button, input {
 .join-row .btn-primary { white-space: nowrap; flex-shrink: 0; padding: 11px 22px; }
 .code-input { text-transform: uppercase; letter-spacing: 3px; text-align: center; font-size: 16px; }
 
+.pwa-hint-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: var(--sky-bg);
+  border: 1.35px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.pwa-hint-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pwa-hint-title {
+  font-family: 'Jua', sans-serif;
+  font-size: 14px;
+  color: #1F4E73;
+  margin-bottom: 2px;
+}
+.pwa-hint-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.btn-paste-join {
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+
 .room-code-card { text-align: center; background: var(--honey-bg); }
 .room-code-label { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
 .room-code-value { font-family: 'Jua', monospace; font-size: 32px; letter-spacing: 6px; color: var(--ink); margin: 4px 0 10px; }
@@ -631,7 +681,7 @@ button, input {
 .game-hud {
   background: var(--sage-bg);
   border-bottom: 1.5px solid var(--border);
-  padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px;
+  padding: calc(8px + max(env(safe-area-inset-top, 0px), var(--safe-top-fallback, 0px))) 10px 8px;
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -1341,7 +1391,7 @@ button, input {
   z-index: 15;
   background: linear-gradient(180deg, rgba(251, 247, 238, 0.85) 0%, rgba(251, 247, 238, 0) 100%);
   border-bottom: none;
-  padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 8px;
+  padding: calc(10px + max(env(safe-area-inset-top, 0px), var(--safe-top-fallback, 0px))) 14px 8px;
   pointer-events: none;
 }
 .home-top-bar .top-actions,
@@ -1371,7 +1421,7 @@ button, input {
   position: relative;
   width: calc(100% + 28px);
   margin: 0 -14px -4px;
-  padding: calc(34px + env(safe-area-inset-top, 0px)) 6px 10px;
+  padding: calc(34px + max(env(safe-area-inset-top, 0px), var(--safe-top-fallback, 0px))) 6px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1900,7 +1950,7 @@ button, input {
     <!-- ================= SCREEN 1: HOME HUB ================= -->
     <section id="screen-home" class="screen active">
       <header class="top-bar home-top-bar">
-        <span class="version-tag">tjnoh_ver20261230_7</span>
+        <span class="version-tag">tjnoh_ver20261230_8</span>
         <div class="top-actions">
           <button type="button" class="btn-icon-sq" id="btn-home-sound" aria-label="소리 켜기/끄기">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sound-ico-on">
@@ -2098,6 +2148,20 @@ button, input {
 
       <main class="scroll-body">
         <div id="online-entry-view">
+          <div id="pwa-fullscreen-hint" class="pwa-hint-card hidden">
+            <div class="pwa-hint-top">
+              <div>
+                <div class="pwa-hint-title">전체화면 바로가기 앱으로 즐기기</div>
+                <div id="pwa-hint-desc">브라우저 메뉴 없이 전체화면으로 즐기려면 홈 화면 앱을 사용해 보세요.</div>
+              </div>
+              <button type="button" class="btn-close-x" id="btn-dismiss-pwa-hint">닫기</button>
+            </div>
+            <div class="pwa-hint-actions">
+              <button type="button" class="btn-pill btn-whistle hidden" id="btn-pwa-install">전체화면 앱 설치</button>
+              <button type="button" class="btn-pill btn-sky-soft hidden" id="btn-pwa-copy-code">초대 코드만 복사</button>
+            </div>
+          </div>
+
           <div class="card">
             <div class="card-head">
               <div class="card-title-row">
@@ -2139,6 +2203,7 @@ button, input {
               <input type="text" id="online-code-input" class="text-input code-input" maxlength="5" placeholder="예: K7M2P" />
               <button type="button" class="btn-primary" id="btn-join-room">입장</button>
             </div>
+            <button type="button" class="btn-pill btn-sky-soft btn-paste-join" id="btn-paste-join">복사한 초대 코드 붙여넣기 &amp; 바로 입장</button>
           </div>
         </div>
 
@@ -3728,6 +3793,8 @@ Teum.state = {
   stateRev: 0,
   lastSyncedRev: 0,
   modalState: 'none', // 'none'|'attempt_start'|'gostop'|'reveal'|'final_allclear'|'final_stopped'|'final_exhausted'
+  attemptSeqId: 0,
+  begunAttemptSeqId: -1,
 
   players: [],
 
@@ -3946,11 +4013,18 @@ Teum.State = (function() {
       Teum.Main.resetActiveGameStage(false);
     }
 
+    if (opts && typeof opts.attemptSeqId === 'number') {
+      S.attemptSeqId = opts.attemptSeqId;
+    } else if (S.playType === 'local' || S.onlineIsHost) {
+      S.attemptSeqId = (S.attemptSeqId || 0) + 1;
+    }
     if (Teum.UI) {
       Teum.UI.updateHUD();
       Teum.UI.showAttemptStartBanner();
     }
-    if (Teum.Main && Teum.Main.bumpHostRev) Teum.Main.bumpHostRev();
+    if ((!opts || !opts.skipBumpRev) && Teum.Main && Teum.Main.bumpHostRev) {
+      Teum.Main.bumpHostRev();
+    }
   }
 
   function consumeAttempt() {
@@ -4090,14 +4164,13 @@ Teum.State = (function() {
           S.versusLoser = rows[rows.length - 1];
           setTimeout(function() { Teum.Audio.playFailWhistle(); }, 200);
           Teum.UI.showResultBanner('fail', outcome.title || ((curPl ? curPl.name : '도전자') + ' 커피 넘침!!'), '벌칙 확정: ' + S.penaltyText);
-          if (Teum.Main && Teum.Main.bumpHostRev) Teum.Main.bumpHostRev();
           setTimeout(function() {
             Teum.UI.hideResultBanner();
             S.turnBusy = false;
             if (S.screen !== 'game') return;
             S.modalState = 'final_versus';
             Teum.UI.showVersusFinalModal();
-            if (Teum.Main && Teum.Main.bumpHostRev) Teum.Main.bumpHostRev();
+            if (Teum.Main && Teum.Main.broadcastTurnSync) Teum.Main.broadcastTurnSync();
           }, 2150);
           return;
         }
@@ -4115,7 +4188,7 @@ Teum.State = (function() {
           Teum.UI.updateHUD();
           S.turnBusy = false;
           if (Teum.Main && Teum.Main.prepareNextShot) Teum.Main.prepareNextShot(false);
-          if (Teum.Main && Teum.Main.bumpHostRev) Teum.Main.bumpHostRev();
+          if (Teum.Main && Teum.Main.broadcastTurnSync) Teum.Main.broadcastTurnSync();
           if (S.playType === 'local' && S.players.length > 1) {
             Teum.UI.showTurnPassModal('드립 포트를 다음 주자에게 넘겨주세요!');
           } else if (S.playType === 'online' && !S.memberLeftPending) {
@@ -4166,7 +4239,7 @@ Teum.State = (function() {
             Teum.UI.updateHUD();
             S.turnBusy = false;
             if (Teum.Main && Teum.Main.prepareNextShot) Teum.Main.prepareNextShot(false);
-            if (Teum.Main && Teum.Main.bumpHostRev) Teum.Main.bumpHostRev();
+            if (Teum.Main && Teum.Main.broadcastTurnSync) Teum.Main.broadcastTurnSync();
             if (S.playType === 'local' && S.players.length > 1) {
               Teum.UI.showTurnPassModal('다음 도전자에게 기기를 넘겨주세요!');
             } else if (S.playType === 'online' && !S.memberLeftPending) {
@@ -4203,6 +4276,7 @@ Teum.State = (function() {
                 var tieOrder = shuffleArray(tiedIndices);
                 var prevMid2 = (S.rule && S.rule.menuId) ? S.rule.menuId : '';
                 var tieRule = Teum.generateStageRule('half_slice', 1, tieOrder.length, { difficulty: 'hard', excludeMenuId: prevMid2 });
+                var tieSeqId = (S.attemptSeqId || 0) + 1;
                 if (Teum.Main && Teum.Main.bumpHostRev) Teum.Main.bumpHostRev();
                 if (Teum.Net) {
                   Teum.Net.send('prepare_attempt', {
@@ -4210,10 +4284,11 @@ Teum.State = (function() {
                     attemptsUsed: S.attemptsUsed,
                     rule: tieRule,
                     versusTieRound: S.versusTieRound,
+                    attemptSeqId: tieSeqId,
                     stateRev: S.stateRev
                   });
                 }
-                prepareNewChallengeAttempt(tieOrder, { keepTieRound: true, remoteRule: tieRule });
+                prepareNewChallengeAttempt(tieOrder, { keepTieRound: true, remoteRule: tieRule, attemptSeqId: tieSeqId, skipBumpRev: true });
               } else {
                 Teum.UI.showToast('호스트가 서든데스 연장전을 준비 중입니다...');
               }
@@ -4238,7 +4313,7 @@ Teum.State = (function() {
           if (S.screen !== 'game') return;
           S.modalState = 'final_versus';
           Teum.UI.showVersusFinalModal();
-          if (Teum.Main && Teum.Main.bumpHostRev) Teum.Main.bumpHostRev();
+          if (Teum.Main && Teum.Main.broadcastTurnSync) Teum.Main.broadcastTurnSync();
         }, 3050);
         return;
       }
@@ -4249,7 +4324,6 @@ Teum.State = (function() {
       Teum.Audio.play('trapBuzz');
       setTimeout(function() { Teum.Audio.playFailWhistle(); }, 180);
       Teum.UI.showResultBanner('fail', outcome.title || '차수 실패!', outcome.sub || ('남은 기회 ' + getAttemptsLeft() + '회'));
-      if (Teum.Main && Teum.Main.bumpHostRev) Teum.Main.bumpHostRev();
       setTimeout(function() {
         Teum.UI.hideResultBanner();
         handleAttemptFailedFinish();
@@ -4291,7 +4365,7 @@ Teum.State = (function() {
           S.modalState = 'gostop';
           Teum.UI.showGoStopModal();
         }
-        if (Teum.Main && Teum.Main.bumpHostRev) Teum.Main.bumpHostRev();
+        if (Teum.Main && Teum.Main.broadcastTurnSync) Teum.Main.broadcastTurnSync();
       }, 1750);
       return;
     }
@@ -4310,7 +4384,6 @@ Teum.State = (function() {
           ? ('남은 차례로 목표 달성 불가 · 남은 기회 ' + getAttemptsLeft() + '회')
           : (outcome.sub ? (outcome.sub + ' · 남은 기회 ' + getAttemptsLeft() + '회') : ('남은 기회 ' + getAttemptsLeft() + '회')));
       Teum.UI.showResultBanner('fail', S.attemptsUsed + '차 도전 실패!', failReason);
-      if (Teum.Main && Teum.Main.bumpHostRev) Teum.Main.bumpHostRev();
       setTimeout(function() {
         Teum.UI.hideResultBanner();
         handleAttemptFailedFinish();
@@ -4342,7 +4415,7 @@ Teum.State = (function() {
       Teum.UI.updateHUD();
       S.turnBusy = false;
       if (Teum.Main && Teum.Main.prepareNextShot) Teum.Main.prepareNextShot(false);
-      if (Teum.Main && Teum.Main.bumpHostRev) Teum.Main.bumpHostRev();
+      if (Teum.Main && Teum.Main.broadcastTurnSync) Teum.Main.broadcastTurnSync();
 
       if (!keepSamePlayer && S.playType === 'local' && S.players.length > 1) {
         Teum.UI.showTurnPassModal();
@@ -4364,20 +4437,32 @@ Teum.State = (function() {
       S.securedStage = 0;
       S.modalState = 'final_exhausted';
       Teum.UI.showFinalModal('exhausted');
-      if (Teum.Main && Teum.Main.bumpHostRev) Teum.Main.bumpHostRev();
+      if (Teum.Main && Teum.Main.broadcastTurnSync) Teum.Main.broadcastTurnSync();
     } else if (S.playType === 'online') {
       if (S.onlineIsHost) {
         var indices = S.players.map(function(_, idx) { return idx; });
         var nextOrder = shuffleArray(indices);
+        var nextSeqId = (S.attemptSeqId || 0) + 1;
+        if (Teum.Main && Teum.Main.bumpHostRev) Teum.Main.bumpHostRev();
         if (Teum.Net) {
           Teum.Net.send('prepare_attempt', {
             turnOrder: nextOrder,
-            attemptsUsed: S.attemptsUsed
+            attemptsUsed: S.attemptsUsed,
+            stage: S.stage,
+            rule: S.rule,
+            attemptSeqId: nextSeqId,
+            stateRev: S.stateRev
           });
         }
-        prepareNewChallengeAttempt(nextOrder);
+        prepareNewChallengeAttempt(nextOrder, { attemptSeqId: nextSeqId, skipBumpRev: true });
       } else {
         Teum.UI.showToast('호스트가 다음 도전 차수를 준비 중입니다...');
+        var snapAtt = S.attemptsUsed;
+        setTimeout(function() {
+          if (S.screen === 'game' && S.playType === 'online' && !S.onlineIsHost && S.modalState !== 'attempt_start' && S.attemptsUsed === snapAtt && !S.attemptActive) {
+            if (Teum.Main && Teum.Main.requestSyncFromHost) Teum.Main.requestSyncFromHost(false);
+          }
+        }, 2400);
       }
     } else {
       prepareNewChallengeAttempt();
@@ -4828,6 +4913,7 @@ Teum.Games.curling = (function() {
   function getBoardSync() {
     return {
       game: 'curling',
+      phase: phase,
       zonePhase: zonePhase,
       prevSafeCount: prevSafeCount,
       caps: caps.map(function(c) {
@@ -4841,7 +4927,7 @@ Teum.Games.curling = (function() {
     };
   }
 
-  function applyBoardSync(sync) {
+  function applyBoardSync(sync, forFullSnapshot) {
     if (!sync || sync.game !== 'curling' || !Array.isArray(sync.caps)) return;
     if (typeof sync.zonePhase === 'number') {
       zonePhase = sync.zonePhase;
@@ -4857,11 +4943,19 @@ Teum.Games.curling = (function() {
         inSafe: !!c.inSafe, isCurrent: !!c.isCurrent
       };
     });
-    activeCap = caps.length > 0 ? caps[caps.length - 1] : null;
     prevSafeCount = typeof sync.prevSafeCount === 'number' ? sync.prevSafeCount : countCapsInSafeZone();
-    phase = 'settling';
     physAcc = 0;
     settledTimer = 0;
+    drag = null;
+    var shouldAim = !!forFullSnapshot || sync.phase === 'aim';
+    if (shouldAim) {
+      caps = caps.filter(function(c) { return !c.fallen; });
+      caps.forEach(function(c) { c.isCurrent = false; });
+      spawnReadyCap();
+    } else {
+      activeCap = caps.length > 0 ? caps[caps.length - 1] : null;
+      phase = 'settling';
+    }
   }
 
   function getMaxPossibleSafeCount(remainingTurns) {
@@ -5229,6 +5323,7 @@ Teum.Games.curling = (function() {
 
     caps.forEach(function(c) { if (!c.fallen) drawCap(ctx, c); });
 
+    if (phase === 'aim' && !activeCap) { spawnReadyCap(); }
     if (phase === 'aim' && activeCap) {
       if (drag && (drag.lastY - drag.startY) < -8) {
         var acSX = v2sx(activeCap.x);
@@ -6315,11 +6410,12 @@ Teum.Games.tower = (function() {
   function getBoardSync() {
     return {
       game: 'tower',
+      stateMode: stateMode,
       baseW: baseW,
       currentFloor: currentFloor,
       perfectStreak: perfectStreak,
       dropSeq: dropSeq,
-      stack: stack.slice(-26).map(function(b) {
+      stack: stack.slice(-28).map(function(b) {
         return {
           x: Math.round(b.x * 10000) / 10000,
           w: Math.round(b.w * 10000) / 10000,
@@ -6330,20 +6426,40 @@ Teum.Games.tower = (function() {
     };
   }
 
-  function applyBoardSync(sync) {
+  function applyBoardSync(sync, forFullSnapshot) {
     if (!sync || sync.game !== 'tower' || !Array.isArray(sync.stack) || sync.stack.length === 0) return;
+    var alreadySame = (
+      typeof sync.dropSeq === 'number' &&
+      sync.dropSeq === dropSeq &&
+      sync.currentFloor === currentFloor &&
+      stack.length > 0 &&
+      (sync.stateMode || 'play') === stateMode &&
+      (stateMode === 'ended' || !!activeBlock)
+    );
+    if (alreadySame && !forFullSnapshot) return;
+
     baseW = sync.baseW || baseW;
     currentFloor = sync.currentFloor || 0;
     perfectStreak = sync.perfectStreak || 0;
-    dropSeq = sync.dropSeq || dropSeq;
+    dropSeq = typeof sync.dropSeq === 'number' ? sync.dropSeq : dropSeq;
     stack = sync.stack.map(function(b) {
       return { x: b.x, w: b.w, floor: b.floor, colorIdx: b.colorIdx || (b.floor % BLOCK_COLORS.length) };
     });
     targetCamFloor = Math.max(0, currentFloor - 7);
     camFloor = targetCamFloor;
-    stateMode = 'play';
-    handoffTimer = 0;
-    spawnNextMovingBlock();
+    if (sync.stateMode === 'ended' && !forFullSnapshot) {
+      stateMode = 'ended';
+      activeBlock = null;
+      handoffTimer = 0;
+    } else if (sync.stateMode === 'ended' && Teum.state.modalState && Teum.state.modalState !== 'none') {
+      stateMode = 'ended';
+      activeBlock = null;
+      handoffTimer = 0;
+    } else {
+      stateMode = 'play';
+      handoffTimer = 0;
+      if (!alreadySame || !activeBlock) spawnNextMovingBlock();
+    }
   }
 
   function addFloat(nx, floor, text, color, big) {
@@ -6359,25 +6475,20 @@ Teum.Games.tower = (function() {
   }
 
   function dropBlock(remoteDrop) {
-    if (!activeBlock) return;
     if (!remoteDrop) {
-      if (stateMode !== 'play' || Teum.state.turnBusy) return;
+      if (!activeBlock || stateMode !== 'play' || Teum.state.turnBusy) return;
       if (Teum.state.mode === 'challenge' && !Teum.State.isLocalTurn()) return;
     }
 
     var S = Teum.state;
     var r = S.rule;
     var isPractice = (S.mode === 'practice');
+    if (stack.length === 0) {
+      stack = [{ x: (1 - baseW) * 0.5, w: baseW, floor: 0, colorIdx: 0 }];
+    }
     var top = stack[stack.length - 1];
 
-    Teum.State.markAttemptShotStarted();
-
-    var blkX = remoteDrop ? remoteDrop.x : activeBlock.x;
-    var blkW = remoteDrop ? remoteDrop.w : activeBlock.w;
-    var blkFloor = remoteDrop ? remoteDrop.floor : activeBlock.floor;
-    var colorIdx = blkFloor % BLOCK_COLORS.length;
-
-    // Prevent duplicate remote drops
+    // Prevent duplicate or stale remote drops
     if (remoteDrop && typeof remoteDrop.dropSeq === 'number') {
       if (remoteDrop.dropSeq <= dropSeq) return;
       dropSeq = remoteDrop.dropSeq;
@@ -6385,82 +6496,128 @@ Teum.Games.tower = (function() {
       dropSeq += 1;
     }
 
+    Teum.State.markAttemptShotStarted();
+
+    var blkFloor = remoteDrop ? remoteDrop.floor : activeBlock.floor;
+    // Heal missing intermediate floor(s) if a fast online drop was missed in transit
+    if (remoteDrop && typeof remoteDrop.topFloor === 'number' && remoteDrop.topFloor > top.floor) {
+      for (var gf = top.floor + 1; gf <= remoteDrop.topFloor; gf++) {
+        stack.push({
+          x: typeof remoteDrop.topX === 'number' ? remoteDrop.topX : top.x,
+          w: typeof remoteDrop.topW === 'number' ? remoteDrop.topW : top.w,
+          floor: gf,
+          colorIdx: gf % BLOCK_COLORS.length
+        });
+      }
+      top = stack[stack.length - 1];
+      currentFloor = top.floor;
+    }
+
+    var blkX = remoteDrop ? remoteDrop.x : activeBlock.x;
+    var blkW = remoteDrop ? remoteDrop.w : activeBlock.w;
+    var colorIdx = blkFloor % BLOCK_COLORS.length;
     var dx = blkX - top.x;
-    var tol = Math.max(0.018, (r && r.perfectTol) ? r.perfectTol : 0.048);
-    var isPerfect = Math.abs(dx) <= tol;
 
-    var newX = blkX;
-    var newW = blkW;
-    var expanded = false;
-    var collapsed = false;
+    var isPerfect, newX, newW, expanded, collapsed;
+    if (remoteDrop && typeof remoteDrop.newX === 'number' && typeof remoteDrop.newW === 'number') {
+      isPerfect = !!remoteDrop.isPerfect;
+      expanded = !!remoteDrop.expanded;
+      collapsed = !!remoteDrop.collapsed;
+      newX = remoteDrop.newX;
+      newW = remoteDrop.newW;
+      perfectStreak = typeof remoteDrop.perfectStreak === 'number' ? remoteDrop.perfectStreak : 0;
 
-    if (isPerfect) {
-      newX = top.x;
-      newW = top.w;
-      perfectStreak += 1;
-      if (perfectStreak >= 5 && newW < baseW - 0.004) {
-        var grow = Math.min(baseW - newW, baseW * 0.14);
-        newW = Math.min(baseW, newW + grow);
-        newX = Math.max(0.02, Math.min(0.98 - newW, newX - grow * 0.5));
-        expanded = true;
-      }
-      waves.push({ x: newX, y: floorToScreenY(blkFloor), w: newW, life: 0.55, maxLife: 0.55, gold: expanded });
-      if (expanded) {
-        Teum.Audio.play('towerExpand');
-        addFloat(newX + newW * 0.5, blkFloor + 1, '★ 5연속 폭 확장! +WIDE ★', '#C97B0C', true);
-      } else {
-        Teum.Audio.playTowerPerfect(perfectStreak);
-        var pLabel = perfectStreak >= 2 ? ('PERFECT! x' + perfectStreak) : 'PERFECT!';
-        addFloat(newX + newW * 0.5, blkFloor + 1, pLabel, '#2D6B44', perfectStreak >= 3);
-      }
-    } else {
-      var leftEdge = Math.max(top.x, blkX);
-      var rightEdge = Math.min(top.x + top.w, blkX + blkW);
-      var overlap = rightEdge - leftEdge;
-
-      if (overlap <= 0.012) {
-        collapsed = true;
+      if (isPerfect) {
+        waves.push({ x: newX, y: floorToScreenY(blkFloor), w: newW, life: 0.55, maxLife: 0.55, gold: expanded });
+        if (expanded) {
+          Teum.Audio.play('towerExpand');
+          addFloat(newX + newW * 0.5, blkFloor + 1, '★ 5연속 폭 확장! +WIDE ★', '#C97B0C', true);
+        } else {
+          Teum.Audio.playTowerPerfect(perfectStreak);
+          var pLabelR = perfectStreak >= 2 ? ('PERFECT! x' + perfectStreak) : 'PERFECT!';
+          addFloat(newX + newW * 0.5, blkFloor + 1, pLabelR, '#2D6B44', perfectStreak >= 3);
+        }
+      } else if (collapsed) {
         cutPieces.push({
-          x: blkX,
-          y: floorToScreenY(blkFloor),
-          w: blkW,
-          h: FLOOR_H,
-          vx: dx >= 0 ? 55 : -55,
-          vy: -40,
-          rot: 0,
-          vrot: dx >= 0 ? 3.2 : -3.2,
-          colorIdx: colorIdx,
-          alpha: 1
+          x: blkX, y: floorToScreenY(blkFloor), w: blkW, h: FLOOR_H,
+          vx: dx >= 0 ? 55 : -55, vy: -40, rot: 0, vrot: dx >= 0 ? 3.2 : -3.2,
+          colorIdx: colorIdx, alpha: 1
         });
         screenShake = 9;
-        perfectStreak = 0;
         Teum.Audio.play('towerCut');
       } else {
-        // Slice overhang piece
-        var cutX = (blkX < top.x) ? blkX : rightEdge;
-        var cutW = blkW - overlap;
-        if (cutW > 0.004) {
+        var rCutW = blkW - newW;
+        if (rCutW > 0.004) {
+          var rCutX = (blkX < newX) ? blkX : (newX + newW);
           cutPieces.push({
-            x: cutX,
-            y: floorToScreenY(blkFloor),
-            w: cutW,
-            h: FLOOR_H,
-            vx: (blkX < top.x) ? -68 : 68,
-            vy: -32,
-            rot: 0,
-            vrot: (blkX < top.x) ? -3.6 : 3.6,
-            colorIdx: colorIdx,
-            alpha: 1
+            x: rCutX, y: floorToScreenY(blkFloor), w: rCutW, h: FLOOR_H,
+            vx: (blkX < newX) ? -68 : 68, vy: -32, rot: 0, vrot: (blkX < newX) ? -3.6 : 3.6,
+            colorIdx: colorIdx, alpha: 1
           });
         }
-        newX = leftEdge;
-        newW = overlap;
-        perfectStreak = 0;
         Teum.Audio.play('towerCut');
+      }
+    } else {
+      var tol = Math.max(0.018, (r && r.perfectTol) ? r.perfectTol : 0.048);
+      isPerfect = Math.abs(dx) <= tol;
+      newX = blkX;
+      newW = blkW;
+      expanded = false;
+      collapsed = false;
+
+      if (isPerfect) {
+        newX = top.x;
+        newW = top.w;
+        perfectStreak += 1;
+        if (perfectStreak >= 5 && newW < baseW - 0.004) {
+          var grow = Math.min(baseW - newW, baseW * 0.14);
+          newW = Math.min(baseW, newW + grow);
+          newX = Math.max(0.02, Math.min(0.98 - newW, newX - grow * 0.5));
+          expanded = true;
+        }
+        waves.push({ x: newX, y: floorToScreenY(blkFloor), w: newW, life: 0.55, maxLife: 0.55, gold: expanded });
+        if (expanded) {
+          Teum.Audio.play('towerExpand');
+          addFloat(newX + newW * 0.5, blkFloor + 1, '★ 5연속 폭 확장! +WIDE ★', '#C97B0C', true);
+        } else {
+          Teum.Audio.playTowerPerfect(perfectStreak);
+          var pLabel = perfectStreak >= 2 ? ('PERFECT! x' + perfectStreak) : 'PERFECT!';
+          addFloat(newX + newW * 0.5, blkFloor + 1, pLabel, '#2D6B44', perfectStreak >= 3);
+        }
+      } else {
+        var leftEdge = Math.max(top.x, blkX);
+        var rightEdge = Math.min(top.x + top.w, blkX + blkW);
+        var overlap = rightEdge - leftEdge;
+
+        if (overlap <= 0.012) {
+          collapsed = true;
+          cutPieces.push({
+            x: blkX, y: floorToScreenY(blkFloor), w: blkW, h: FLOOR_H,
+            vx: dx >= 0 ? 55 : -55, vy: -40, rot: 0, vrot: dx >= 0 ? 3.2 : -3.2,
+            colorIdx: colorIdx, alpha: 1
+          });
+          screenShake = 9;
+          perfectStreak = 0;
+          Teum.Audio.play('towerCut');
+        } else {
+          var cutX = (blkX < top.x) ? blkX : rightEdge;
+          var cutW = blkW - overlap;
+          if (cutW > 0.004) {
+            cutPieces.push({
+              x: cutX, y: floorToScreenY(blkFloor), w: cutW, h: FLOOR_H,
+              vx: (blkX < top.x) ? -68 : 68, vy: -32, rot: 0, vrot: (blkX < top.x) ? -3.6 : 3.6,
+              colorIdx: colorIdx, alpha: 1
+            });
+          }
+          newX = leftEdge;
+          newW = overlap;
+          perfectStreak = 0;
+          Teum.Audio.play('towerCut');
+        }
       }
     }
 
-    // Broadcast non-collapse drop immediately to online spectators!
+    // Broadcast authoritative drop result immediately to online spectators!
     var relayStep = getRelayStep();
     var willSwitchTurn = (!collapsed && !isPractice && S.players.length > 1 && (blkFloor % relayStep === 0) && blkFloor < r.targetCount);
     var nextTurnIdx = willSwitchTurn ? ((S.turnIndex + 1) % S.turnOrder.length) : S.turnIndex;
@@ -6472,7 +6629,16 @@ Teum.Games.tower = (function() {
         x: Math.round(blkX * 10000) / 10000,
         w: Math.round(blkW * 10000) / 10000,
         floor: blkFloor,
-        nextTurnIdx: nextTurnIdx
+        newX: Math.round(newX * 10000) / 10000,
+        newW: Math.round(newW * 10000) / 10000,
+        collapsed: !!collapsed,
+        isPerfect: !!isPerfect,
+        expanded: !!expanded,
+        perfectStreak: perfectStreak,
+        nextTurnIdx: nextTurnIdx,
+        topFloor: top.floor,
+        topX: Math.round(top.x * 10000) / 10000,
+        topW: Math.round(top.w * 10000) / 10000
       });
     }
 
@@ -6481,20 +6647,28 @@ Teum.Games.tower = (function() {
       activeBlock = null;
       Teum.state.turnBusy = true;
       var reach = currentFloor;
-      setTimeout(function() {
-        Teum.State.resolveShotOutcome({
-          success: false,
-          instantFail: !isPractice,
-          title: isPractice ? ('연습 ' + reach + '층 달성!') : ('탑 붕괴! (' + reach + '/' + r.targetCount + '층)'),
-          sub: isPractice ? '감각을 익혀 실전에서 도전하세요!' : ('아슬아슬 ' + reach + '층에서 무너졌습니다!'),
-          overrideTotalCount: reach,
-          boardSync: getBoardSync()
-        }, !!remoteDrop);
-      }, 420);
+      if (!remoteDrop) {
+        setTimeout(function() {
+          Teum.State.resolveShotOutcome({
+            success: false,
+            instantFail: !isPractice,
+            title: isPractice ? ('연습 ' + reach + '층 달성!') : ('탑 붕괴! (' + reach + '/' + r.targetCount + '층)'),
+            sub: isPractice ? '감각을 익혀 실전에서 도전하세요!' : ('아슬아슬 ' + reach + '층에서 무너졌습니다!'),
+            overrideTotalCount: reach,
+            boardSync: getBoardSync()
+          }, false);
+        }, 420);
+      } else {
+        var snapDropSeq = dropSeq;
+        setTimeout(function() {
+          if (stateMode === 'ended' && dropSeq === snapDropSeq && Teum.state.turnBusy && Teum.Main && Teum.Main.requestSyncFromHost) {
+            Teum.Main.requestSyncFromHost(false);
+          }
+        }, 2600);
+      }
       return;
     }
 
-    // Lock block onto stack
     currentFloor = blkFloor;
     stack.push({
       x: newX,
@@ -6508,25 +6682,32 @@ Teum.Games.tower = (function() {
       if (Teum.UI && Teum.UI.updateHUD) Teum.UI.updateHUD();
     }
 
-    // Check Stage Clear (Challenge Mode)
     if (!isPractice && currentFloor >= r.targetCount) {
       stateMode = 'ended';
       activeBlock = null;
       Teum.state.turnBusy = true;
       addFloat(0.5, currentFloor + 2, '★ ' + currentFloor + '층 목표 달성! ★', '#C97B0C', true);
-      setTimeout(function() {
-        Teum.State.resolveShotOutcome({
-          success: true,
-          title: currentFloor + '층 완등 성공!',
-          sub: '환상의 팀워크로 목표 ' + r.targetCount + '층을 돌파했습니다!',
-          overrideTotalCount: currentFloor,
-          boardSync: getBoardSync()
-        }, !!remoteDrop);
-      }, 500);
+      if (!remoteDrop) {
+        setTimeout(function() {
+          Teum.State.resolveShotOutcome({
+            success: true,
+            title: currentFloor + '층 완등 성공!',
+            sub: '환상의 팀워크로 목표 ' + r.targetCount + '층을 돌파했습니다!',
+            overrideTotalCount: currentFloor,
+            boardSync: getBoardSync()
+          }, false);
+        }, 500);
+      } else {
+        var snapClrSeq = dropSeq;
+        setTimeout(function() {
+          if (stateMode === 'ended' && dropSeq === snapClrSeq && Teum.state.turnBusy && Teum.Main && Teum.Main.requestSyncFromHost) {
+            Teum.Main.requestSyncFromHost(false);
+          }
+        }, 2600);
+      }
       return;
     }
 
-    // Handle Relay Turn Handoff!
     if (willSwitchTurn) {
       S.turnIndex = remoteDrop && typeof remoteDrop.nextTurnIdx === 'number' ? remoteDrop.nextTurnIdx : nextTurnIdx;
       if (Teum.UI && Teum.UI.updateHUD) Teum.UI.updateHUD();
@@ -6540,9 +6721,8 @@ Teum.Games.tower = (function() {
         }
         return;
       } else {
-        // Online smooth relay handoff (no blocking modal!)
         stateMode = 'handoff';
-        handoffTimer = relayStep === 1 ? 0.36 : 0.72;
+        handoffTimer = relayStep === 1 ? 0.34 : 0.68;
         botScheduled = false;
         spawnNextMovingBlock();
         var nextP = Teum.State.getCurrentPlayer();
@@ -6553,7 +6733,6 @@ Teum.Games.tower = (function() {
         if (Teum.State.isLocalTurn()) {
           Teum.UI.showToast(relayStep === 1 ? '내 차례! 타이밍 탭!' : (currentFloor + '층 바통 터치! 내 차례입니다!'));
         }
-        if (Teum.Main && Teum.Main.bumpHostRev) Teum.Main.bumpHostRev();
         return;
       }
     }
@@ -7410,6 +7589,22 @@ Teum.Games.roulette = (function() {
     }
   }
 
+  function getBoardSync() {
+    return {
+      game: 'roulette',
+      wheelAngle: wheelAngle,
+      targetStart: targetStart,
+      spinning: spinning
+    };
+  }
+
+  function applyBoardSync(sync, forFullSnapshot) {
+    if (!sync || sync.game !== 'roulette') return;
+    if (typeof sync.wheelAngle === 'number') wheelAngle = sync.wheelAngle;
+    if (typeof sync.targetStart === 'number') targetStart = sync.targetStart;
+    spinning = forFullSnapshot ? true : !!sync.spinning;
+  }
+
   return {
     resetStage: resetStage,
     prepareNextShot: prepareNextShot,
@@ -7418,6 +7613,8 @@ Teum.Games.roulette = (function() {
     onPointerUp: function() {},
     runBotShot: runBotShot,
     applyRemoteShot: function(data) { stopWheel(data); },
+    getBoardSync: getBoardSync,
+    applyBoardSync: applyBoardSync,
     update: update,
     render: render
   };
@@ -7848,6 +8045,7 @@ Teum.Games.pingpong = (function() {
   function getBoardSync() {
     return {
       game: 'pingpong',
+      phase: phase,
       moveTime: moveTime,
       targets: targets.map(function(t) {
         return {
@@ -7861,13 +8059,14 @@ Teum.Games.pingpong = (function() {
     };
   }
 
-  function applyBoardSync(sync) {
+  function applyBoardSync(sync, forFullSnapshot) {
     if (!sync || sync.game !== 'pingpong') return;
     if (typeof sync.moveTime === 'number') {
       moveTime = sync.moveTime;
       syncMovingTargetsNow();
     }
     if (Array.isArray(sync.targets)) {
+      if (targets.length === 0) buildTargets();
       for (var i = 0; i < sync.targets.length && i < targets.length; i++) {
         var st = sync.targets[i];
         targets[i].isTrap = !!st.isTrap;
@@ -7879,13 +8078,19 @@ Teum.Games.pingpong = (function() {
         }
       }
     }
-    if (cueBall) {
-      cueBall.active = false;
-      cueBall.alpha = 0;
-    }
     flyingTops = [];
-    phase = 'settling';
     physAcc = 0;
+    drag = null;
+    var shouldAim = !!forFullSnapshot || sync.phase === 'aim';
+    if (shouldAim) {
+      spawnCueBall();
+    } else {
+      if (cueBall) {
+        cueBall.active = false;
+        cueBall.alpha = 0;
+      }
+      phase = 'settling';
+    }
   }
 
   function getRemainingValidTargets() {
@@ -8535,6 +8740,7 @@ Teum.Games.pingpong = (function() {
     }
 
     // 2. Balls behind the FAR edge of the table render BEFORE targets (and clip cleanly behind table!)
+    if (phase === 'aim' && (!cueBall || !cueBall.active || cueBall.alpha < 0.5)) { spawnCueBall(); }
     if (cueBall && !cueBall.inCup && cueBall.y < 0) {
       drawBall3D(ctx, cueBall, '#FFFDF8', '#D8CFC2', false, false, false);
     }
@@ -11310,23 +11516,38 @@ Teum.UI = (function() {
     $('modal-member-left').classList.remove('hidden');
   }
 
+  var countdownIv = null;
+  var countdownDoneTo = null;
+
+  function cancelOnlineCountdown() {
+    clearInterval(countdownIv);
+    clearTimeout(countdownDoneTo);
+    countdownIv = null;
+    countdownDoneTo = null;
+    var ov = $('countdown-overlay');
+    if (ov) ov.classList.add('hidden');
+  }
+
   function runOnlineCountdown(onDone) {
+    cancelOnlineCountdown();
     var ov = $('countdown-overlay');
     var num = $('countdown-num');
     ov.classList.remove('hidden');
     var count = 3;
     num.textContent = '3';
     Teum.Audio.play('countdown');
-    var iv = setInterval(function() {
+    countdownIv = setInterval(function() {
       count--;
       if (count > 0) {
         num.textContent = String(count);
         Teum.Audio.play('countdown');
       } else {
-        clearInterval(iv);
+        clearInterval(countdownIv);
+        countdownIv = null;
         num.textContent = 'GO!';
         Teum.Audio.play('countdownGo');
-        setTimeout(function() {
+        countdownDoneTo = setTimeout(function() {
+          countdownDoneTo = null;
           ov.classList.add('hidden');
           if (onDone) onDone();
         }, 550);
@@ -11359,7 +11580,8 @@ Teum.UI = (function() {
     showVersusFinalModal: showVersusFinalModal,
     showOnlineExitModal: showOnlineExitModal,
     showMemberLeftModal: showMemberLeftModal,
-    runOnlineCountdown: runOnlineCountdown
+    runOnlineCountdown: runOnlineCountdown,
+    cancelOnlineCountdown: cancelOnlineCountdown
   };
 })();
 
@@ -11411,10 +11633,12 @@ Teum.Main = (function() {
     return null;
   }
 
-  function applyActiveBoardSync(sync) {
+  var lastOnlineEventTs = 0;
+
+  function applyActiveBoardSync(sync, forFullSnapshot) {
     if (!sync) return;
     var g = getActiveCanvasGame();
-    if (g && g.applyBoardSync) g.applyBoardSync(sync);
+    if (g && g.applyBoardSync) g.applyBoardSync(sync, !!forFullSnapshot);
   }
 
   function bumpHostRev() {
@@ -11422,6 +11646,35 @@ Teum.Main = (function() {
     if (S.playType === 'online' && S.onlineIsHost) {
       S.stateRev = (S.stateRev || 0) + 1;
     }
+  }
+
+  function broadcastTurnSync() {
+    var S = Teum.state;
+    if (S.playType !== 'online' || !S.onlineIsHost || !Teum.Net) return;
+    bumpHostRev();
+    var g = getActiveCanvasGame();
+    Teum.Net.send('turn_sync', {
+      stateRev: S.stateRev,
+      mode: S.mode,
+      stage: S.stage,
+      attemptsUsed: S.attemptsUsed,
+      securedStage: S.securedStage,
+      turnOrder: S.turnOrder,
+      turnIndex: S.turnIndex,
+      attemptActive: S.attemptActive,
+      attemptShotTaken: S.attemptShotTaken,
+      attemptSuccessCount: S.attemptSuccessCount,
+      attemptStreakCount: S.attemptStreakCount,
+      shotSeq: S.shotSeq,
+      attemptSeqId: S.attemptSeqId || 0,
+      modalState: S.modalState || 'none',
+      versusResults: S.versusResults,
+      versusLoser: S.versusLoser,
+      versusTieRound: S.versusTieRound,
+      versusRoundTurnCount: S.versusRoundTurnCount,
+      versusPourCounts: S.versusPourCounts,
+      boardSync: (g && g.getBoardSync && S.screen === 'game') ? g.getBoardSync() : null
+    });
   }
 
   function buildFullStateSnapshot() {
@@ -11455,6 +11708,7 @@ Teum.Main = (function() {
       versusTieRound: S.versusTieRound,
       versusRoundTurnCount: S.versusRoundTurnCount,
       versusPourCounts: S.versusPourCounts,
+      attemptSeqId: S.attemptSeqId || 0,
       modalState: S.modalState || 'none',
       boardSync: boardSync
     };
@@ -11520,10 +11774,20 @@ Teum.Main = (function() {
       syncCanvasSize();
     }
 
+    if (countdownRunning) {
+      countdownRunning = false;
+      if (Teum.UI && Teum.UI.cancelOnlineCountdown) Teum.UI.cancelOnlineCountdown();
+    }
+    if (typeof snap.attemptSeqId === 'number') S.attemptSeqId = snap.attemptSeqId;
+
+    var snapModal = snap.modalState || 'none';
+    var readyForAim = (snapModal === 'none' || snapModal === 'attempt_start');
     if (snap.boardSync) {
-      applyActiveBoardSync(snap.boardSync);
+      applyActiveBoardSync(snap.boardSync, readyForAim);
     } else if (S.gameId === 'timer') {
       Teum.Games.timer.resetStage(S.mode === 'practice');
+    } else if (readyForAim && !gameChanged) {
+      prepareNextShot(S.mode === 'practice');
     }
 
     Teum.UI.hideAllModals();
@@ -11905,12 +12169,78 @@ Teum.Main = (function() {
     }
 
     if (msg.type === 'hb') {
-      // Self-healing state version check: if Guest fell behind Host, request instant state_sync!
       if (!S.onlineIsHost && p.isHost && typeof p.stateRev === 'number') {
-        if (p.stateRev > (S.lastSyncedRev || 0) && !countdownRunning && !S.turnBusy) {
+        var quietEnough = (Date.now() - lastOnlineEventTs) > 2200;
+        if (p.stateRev > (S.lastSyncedRev || 0) && !countdownRunning && !S.turnBusy && quietEnough) {
           requestSyncFromHost(false);
         }
       }
+      return;
+    }
+
+    if (msg.type === 'turn_sync') {
+      if (S.onlineIsHost || S.screen !== 'game') return;
+      lastOnlineEventTs = Date.now();
+      if (typeof p.stateRev === 'number') {
+        if (p.stateRev <= (S.lastSyncedRev || 0)) return;
+        S.lastSyncedRev = p.stateRev;
+      }
+      var targetModal = p.modalState || 'none';
+      var alreadyAligned = (
+        S.mode === p.mode &&
+        S.stage === p.stage &&
+        S.turnIndex === p.turnIndex &&
+        S.attemptsUsed === p.attemptsUsed &&
+        S.modalState === targetModal &&
+        (S.lastResolvedSeq || 0) >= (p.shotSeq || 0) &&
+        !S.turnBusy
+      );
+      if (alreadyAligned) {
+        S.attemptSuccessCount = p.attemptSuccessCount || 0;
+        S.attemptStreakCount = p.attemptStreakCount || 0;
+        Teum.UI.updateHUD();
+        return;
+      }
+      S.mode = p.mode || S.mode;
+      S.stage = p.stage || S.stage;
+      S.attemptsUsed = p.attemptsUsed || 0;
+      S.securedStage = p.securedStage || 0;
+      if (Array.isArray(p.turnOrder)) S.turnOrder = p.turnOrder.slice();
+      S.turnIndex = typeof p.turnIndex === 'number' ? p.turnIndex : S.turnIndex;
+      S.attemptActive = !!p.attemptActive;
+      S.attemptShotTaken = !!p.attemptShotTaken;
+      S.attemptSuccessCount = p.attemptSuccessCount || 0;
+      S.attemptStreakCount = p.attemptStreakCount || 0;
+      if (Array.isArray(p.versusResults)) S.versusResults = p.versusResults;
+      if (p.versusLoser !== undefined) S.versusLoser = p.versusLoser;
+      if (typeof p.versusTieRound === 'number') S.versusTieRound = p.versusTieRound;
+      if (typeof p.versusRoundTurnCount === 'number') S.versusRoundTurnCount = p.versusRoundTurnCount;
+      if (p.versusPourCounts) S.versusPourCounts = p.versusPourCounts;
+      if (typeof p.shotSeq === 'number') {
+        S.shotSeq = p.shotSeq;
+        S.lastResolvedSeq = p.shotSeq;
+      }
+      if (typeof p.attemptSeqId === 'number') S.attemptSeqId = p.attemptSeqId;
+      S.turnBusy = false;
+      Teum.UI.hideResultBanner();
+      var readyAim = (targetModal === 'none' || targetModal === 'attempt_start');
+      if (p.boardSync) {
+        applyActiveBoardSync(p.boardSync, readyAim);
+      } else if (S.gameId === 'timer' && readyAim) {
+        Teum.Games.timer.prepareNextShot(S.mode === 'practice');
+      } else if (readyAim) {
+        prepareNextShot(S.mode === 'practice');
+      }
+      Teum.UI.hideAllModals();
+      S.modalState = targetModal;
+      if (S.modalState === 'attempt_start') Teum.UI.showAttemptStartBanner();
+      else if (S.modalState === 'gostop') Teum.UI.showGoStopModal();
+      else if (S.modalState === 'reveal') Teum.UI.showRewardRevealModal();
+      else if (S.modalState === 'final_allclear') Teum.UI.showFinalModal('allclear');
+      else if (S.modalState === 'final_stopped') Teum.UI.showFinalModal('stopped');
+      else if (S.modalState === 'final_exhausted') Teum.UI.showFinalModal('exhausted');
+      else if (S.modalState === 'final_versus') Teum.UI.showVersusFinalModal();
+      Teum.UI.updateHUD();
       return;
     }
 
@@ -12117,14 +12447,24 @@ Teum.Main = (function() {
 
     if (msg.type === 'start_countdown') {
       if (S.onlineIsHost || countdownRunning) return;
+      lastOnlineEventTs = Date.now();
+      if (typeof p.stateRev === 'number') S.lastSyncedRev = Math.max(S.lastSyncedRev || 0, p.stateRev);
       if (p.rule) S.rule = p.rule;
       if (p.penaltyText) S.penaltyText = p.penaltyText;
       if (p.sliceDifficulty) S.sliceDifficulty = p.sliceDifficulty;
+      if (typeof p.attemptsUsed === 'number') S.attemptsUsed = p.attemptsUsed;
+      var cdSeqId = typeof p.attemptSeqId === 'number' ? p.attemptSeqId : ((S.attemptSeqId || 0) + 1);
       countdownRunning = true;
       Teum.UI.runOnlineCountdown(function() {
         countdownRunning = false;
         if (S.screen === 'game' && !S.memberLeftPending) {
-          Teum.State.prepareNewChallengeAttempt(p.turnOrder, { remoteRule: p.rule });
+          if (S.begunAttemptSeqId === cdSeqId) return;
+          if (S.mode === 'challenge' && S.modalState === 'attempt_start' && S.attemptSeqId === cdSeqId) return;
+          Teum.State.prepareNewChallengeAttempt(p.turnOrder, {
+            remoteRule: p.rule,
+            attemptSeqId: cdSeqId,
+            skipBumpRev: true
+          });
         }
       });
       return;
@@ -12132,20 +12472,51 @@ Teum.Main = (function() {
 
     if (msg.type === 'prepare_attempt') {
       if (S.onlineIsHost) return;
+      lastOnlineEventTs = Date.now();
+      if (countdownRunning) {
+        countdownRunning = false;
+        if (Teum.UI && Teum.UI.cancelOnlineCountdown) Teum.UI.cancelOnlineCountdown();
+      }
+      if (typeof p.stage === 'number') S.stage = p.stage;
       if (typeof p.attemptsUsed === 'number') S.attemptsUsed = p.attemptsUsed;
       if (typeof p.versusTieRound === 'number') S.versusTieRound = p.versusTieRound;
       if (typeof p.stateRev === 'number') S.lastSyncedRev = Math.max(S.lastSyncedRev || 0, p.stateRev);
+      var paSeqId = typeof p.attemptSeqId === 'number' ? p.attemptSeqId : ((S.attemptSeqId || 0) + 1);
+      if (S.begunAttemptSeqId === paSeqId) return;
+      if (S.mode === 'challenge' && S.modalState === 'attempt_start' && S.attemptSeqId === paSeqId) {
+        Teum.UI.updateHUD();
+        return;
+      }
       Teum.State.prepareNewChallengeAttempt(p.turnOrder, {
         keepTieRound: typeof p.versusTieRound === 'number' && p.versusTieRound > 0,
-        remoteRule: p.rule
+        remoteRule: p.rule,
+        attemptSeqId: paSeqId,
+        skipBumpRev: true
       });
       return;
     }
 
     if (msg.type === 'attempt_begin') {
-      S.modalState = 'none';
+      lastOnlineEventTs = Date.now();
+      if (countdownRunning) {
+        countdownRunning = false;
+        if (Teum.UI && Teum.UI.cancelOnlineCountdown) Teum.UI.cancelOnlineCountdown();
+      }
+      if (typeof p.attemptSeqId === 'number') {
+        S.begunAttemptSeqId = p.attemptSeqId;
+        S.attemptSeqId = p.attemptSeqId;
+      }
       if (typeof p.stateRev === 'number') S.lastSyncedRev = Math.max(S.lastSyncedRev || 0, p.stateRev);
+      if (S.mode !== 'challenge' && Array.isArray(p.turnOrder)) {
+        Teum.State.prepareNewChallengeAttempt(p.turnOrder, {
+          remoteRule: p.rule,
+          attemptSeqId: S.attemptSeqId,
+          skipBumpRev: true
+        });
+      }
+      S.modalState = 'none';
       $('modal-attempt-start').classList.add('hidden');
+      Teum.UI.updateHUD();
       if (Teum.State.isLocalTurn()) {
         Teum.UI.showToast('내 차례입니다! 도전하세요!');
       }
@@ -12162,6 +12533,7 @@ Teum.Main = (function() {
 
     if (msg.type === 'shot_action') {
       if (S.mode !== 'challenge' || S.screen !== 'game') return;
+      lastOnlineEventTs = Date.now();
       if (p.game === 'timer' && S.gameId === 'timer') {
         Teum.Games.timer.applyRemoteShot(p);
       } else {
@@ -12173,6 +12545,7 @@ Teum.Main = (function() {
 
     if (msg.type === 'shot_outcome') {
       if (S.mode !== 'challenge' || S.screen !== 'game') return;
+      lastOnlineEventTs = Date.now();
       if (p.outcome) {
         Teum.State.resolveShotOutcome(p.outcome, true, p.seq);
       }
@@ -12341,9 +12714,12 @@ Teum.Main = (function() {
         var prevMenu = (S.rule && S.rule.menuId) ? S.rule.menuId : '';
         S.rule = Teum.generateStageRule(S.gameId, 1, S.players.length, { difficulty: S.sliceDifficulty, excludeMenuId: prevMenu });
       }
+      var nextSeqId = (S.attemptSeqId || 0) + 1;
+      S.attemptSeqId = nextSeqId;
       bumpHostRev();
       Teum.Net.send('start_countdown', {
         stateRev: S.stateRev,
+        attemptSeqId: nextSeqId,
         turnOrder: order,
         stage: S.stage,
         rule: S.rule,
@@ -12354,7 +12730,16 @@ Teum.Main = (function() {
       Teum.UI.runOnlineCountdown(function() {
         countdownRunning = false;
         if (S.screen === 'game' && !S.memberLeftPending) {
-          Teum.State.prepareNewChallengeAttempt(order, { remoteRule: S.rule });
+          bumpHostRev();
+          Teum.Net.send('prepare_attempt', {
+            stateRev: S.stateRev,
+            attemptSeqId: nextSeqId,
+            turnOrder: order,
+            stage: S.stage,
+            rule: S.rule,
+            attemptsUsed: S.attemptsUsed
+          });
+          Teum.State.prepareNewChallengeAttempt(order, { remoteRule: S.rule, attemptSeqId: nextSeqId, skipBumpRev: true });
         }
       });
     }
@@ -12390,11 +12775,12 @@ Teum.Main = (function() {
   }
 
   function copyInviteLink() {
+    var code = Teum.state.onlineRoomCode || '';
     var inviteUrl = buildInviteUrl();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(inviteUrl).catch(function() {});
     }
-    Teum.UI.showToast('파티 초대 링크 복사 완료! 친구에게 공유하세요.');
+    Teum.UI.showToast('초대 링크 복사 완료! (방 코드: ' + code + ')');
   }
 
   function shareInviteAirDrop() {
@@ -12404,9 +12790,10 @@ Teum.Main = (function() {
     if (navigator.share) {
       navigator.share({
         title: '틈만나면은~ 파티 초대 (코드: ' + code + ')',
+        text: '틈만나면은~ 온라인 파티 초대! 방 코드: ' + code + ' (바로가기 앱에서 코드 붙여넣기로 바로 입장!)',
         url: inviteUrl
       }).then(function() {
-        Teum.UI.showToast('초대 링크를 공유했습니다!');
+        Teum.UI.showToast('초대 링크와 방 코드를 공유했습니다!');
       }).catch(function(err) {
         if (err && err.name === 'AbortError') return;
         copyInviteLink();
@@ -12415,6 +12802,19 @@ Teum.Main = (function() {
       copyInviteLink();
       Teum.UI.showToast('공유 창이 미지원되어 초대 링크를 클립보드에 복사했습니다.');
     }
+  }
+
+  function extractRoomCode(raw) {
+    if (!raw) return '';
+    var s = String(raw).trim();
+    var mUrl = s.match(/[?&]room=([A-Za-z0-9]{4,6})/i);
+    if (mUrl) return mUrl[1].toUpperCase();
+    var mLabel = s.match(/(?:코드|code)\s*[:：]?\s*([A-Za-z0-9]{4,6})/i);
+    if (mLabel) return mLabel[1].toUpperCase();
+    var tokens = s.toUpperCase().match(/\b[A-HJ-NP-Z2-9]{5}\b/g);
+    if (tokens && tokens.length > 0) return tokens[0];
+    var clean = s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    return clean.length >= 4 && clean.length <= 6 ? clean : '';
   }
 
   function bindUIEvents() {
@@ -12753,8 +13153,14 @@ Teum.Main = (function() {
       Teum.state.modalState = 'none';
       $('modal-attempt-start').classList.add('hidden');
       if (Teum.state.playType === 'online') {
+        Teum.state.begunAttemptSeqId = Teum.state.attemptSeqId || 0;
         bumpHostRev();
-        Teum.Net.send('attempt_begin', { stateRev: Teum.state.stateRev });
+        Teum.Net.send('attempt_begin', {
+          stateRev: Teum.state.stateRev,
+          attemptSeqId: Teum.state.attemptSeqId || 0,
+          turnOrder: Teum.state.turnOrder,
+          rule: Teum.state.rule
+        });
         var firstP = Teum.State.getCurrentPlayer();
         if (firstP && firstP.isBot) runBotTurn();
         else if (Teum.State.isLocalTurn()) Teum.UI.showToast('내 차례입니다! 도전하세요!');
@@ -12907,6 +13313,7 @@ Teum.Main = (function() {
       var prevMenu = (S.rule && S.rule.menuId) ? S.rule.menuId : '';
       var freshRule = Teum.generateStageRule(S.gameId, 1, S.players.length, { difficulty: S.sliceDifficulty, excludeMenuId: prevMenu });
       var order = Teum.State.shuffleArray(S.players.map(function(_, idx) { return idx; }));
+      var remSeqId = (S.attemptSeqId || 0) + 1;
       if (S.playType === 'online') {
         S.versusTieRound = 0;
         bumpHostRev();
@@ -12915,10 +13322,11 @@ Teum.Main = (function() {
           attemptsUsed: S.attemptsUsed,
           rule: freshRule,
           versusTieRound: 0,
+          attemptSeqId: remSeqId,
           stateRev: S.stateRev
         });
       }
-      Teum.State.prepareNewChallengeAttempt(order, { remoteRule: freshRule });
+      Teum.State.prepareNewChallengeAttempt(order, { remoteRule: freshRule, attemptSeqId: remSeqId, skipBumpRev: true });
     });
 
     $('btn-vf-leave-party').addEventListener('click', function() {
@@ -12930,6 +13338,182 @@ Teum.Main = (function() {
     });
   }
 
+  var deferredInstallPrompt = null;
+  var cachedPortraitSafeTop = 0;
+
+  function isStandaloneMode() {
+    return (window.navigator && window.navigator.standalone === true) ||
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  }
+
+  function measureEnvSafeTop() {
+    try {
+      var probe = document.createElement('div');
+      probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:0;padding-top:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none;';
+      document.body.appendChild(probe);
+      var px = parseFloat(window.getComputedStyle(probe).paddingTop) || 0;
+      document.body.removeChild(probe);
+      return Math.round(px);
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function syncViewportLayout() {
+    try {
+      window.scrollTo(0, 0);
+      if (document.documentElement) document.documentElement.scrollTop = 0;
+      if (document.body) document.body.scrollTop = 0;
+
+      var vh = (window.visualViewport && window.visualViewport.height)
+        ? Math.round(window.visualViewport.height)
+        : Math.round(window.innerHeight || document.documentElement.clientHeight || 667);
+      var vw = (window.visualViewport && window.visualViewport.width)
+        ? Math.round(window.visualViewport.width)
+        : Math.round(window.innerWidth || document.documentElement.clientWidth || 375);
+
+      document.documentElement.style.setProperty('--app-h', vh + 'px');
+
+      var isPortrait = vh >= vw;
+      var envTop = measureEnvSafeTop();
+      if (isPortrait && envTop > 0) {
+        cachedPortraitSafeTop = Math.max(cachedPortraitSafeTop, envTop);
+      }
+
+      var fallbackTop = 0;
+      if (isStandaloneMode() && isPortrait && envTop < 12) {
+        var isIOS = /iP(hone|ad|od)/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if (cachedPortraitSafeTop >= 20) {
+          fallbackTop = cachedPortraitSafeTop;
+        } else if (isIOS && Math.max(window.screen.height, window.screen.width) >= 812) {
+          fallbackTop = 47;
+        }
+      }
+      document.documentElement.style.setProperty('--safe-top-fallback', fallbackTop + 'px');
+    } catch (e) {}
+    syncCanvasSize();
+  }
+
+  function scheduleViewportSync() {
+    syncViewportLayout();
+    setTimeout(syncViewportLayout, 120);
+    setTimeout(syncViewportLayout, 340);
+    setTimeout(syncViewportLayout, 650);
+  }
+
+  function updatePwaHintUI(inviteCode) {
+    var box = $('pwa-fullscreen-hint');
+    if (!box) return;
+    if (isStandaloneMode()) {
+      box.classList.add('hidden');
+      return;
+    }
+    var isIOS = /iP(hone|ad|od)/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var desc = $('pwa-hint-desc');
+    var instBtn = $('btn-pwa-install');
+    var copyBtn = $('btn-pwa-copy-code');
+
+    if (inviteCode) {
+      box.classList.remove('hidden');
+      if (copyBtn) {
+        copyBtn.classList.remove('hidden');
+        copyBtn.setAttribute('data-code', inviteCode);
+      }
+      if (deferredInstallPrompt && instBtn) {
+        instBtn.classList.remove('hidden');
+        desc.textContent = '안드로이드에서는 아래 [전체화면 앱 설치] 후 초대 링크를 열면 바로 전체화면 앱으로 실행됩니다!';
+      } else if (isIOS) {
+        if (instBtn) instBtn.classList.add('hidden');
+        desc.textContent = '아이폰 정책상 링크는 사파리로 열립니다. 홈 화면 바로가기 앱이 있다면 [초대 코드만 복사] 후 앱에서 붙여넣어 전체화면으로 입장하세요!';
+      } else {
+        if (instBtn) instBtn.classList.add('hidden');
+        desc.textContent = '브라우저 메뉴에서 [홈 화면에 추가 / 앱 설치]를 하면 주소창 없는 전체화면으로 즐길 수 있습니다.';
+      }
+    } else if (deferredInstallPrompt && instBtn) {
+      box.classList.remove('hidden');
+      instBtn.classList.remove('hidden');
+      if (copyBtn) copyBtn.classList.add('hidden');
+      desc.textContent = '전체화면 앱을 설치해 두면 다음부터 초대 링크를 눌러도 바로 전체화면으로 실행됩니다!';
+    }
+  }
+
+  function bindExtraUxEvents() {
+    if ($('btn-paste-join')) {
+      $('btn-paste-join').addEventListener('click', function() {
+        Teum.Audio.ensureCtx();
+        Teum.Audio.play('click');
+        var tryExtractAndJoin = function(txt) {
+          var code = extractRoomCode(txt);
+          if (code.length >= 4) {
+            $('online-code-input').value = code;
+            Teum.UI.showToast('초대 코드 ' + code + ' 인식! 바로 입장합니다...');
+            joinGuestRoom(code);
+          } else {
+            Teum.UI.showToast('클립보드에서 초대 코드를 찾지 못했습니다. 5자리 코드를 복사해 주세요.');
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          navigator.clipboard.readText().then(tryExtractAndJoin).catch(function() {
+            var curVal = extractRoomCode($('online-code-input').value);
+            if (curVal.length >= 4) joinGuestRoom(curVal);
+            else Teum.UI.showToast('클립보드 권한이 필요합니다. 위 입력 칸을 길게 눌러 붙여넣기 후 입장해 주세요.');
+          });
+        } else {
+          Teum.UI.showToast('위 입력 칸을 길게 눌러 붙여넣기 후 입장을 눌러주세요.');
+        }
+      });
+    }
+
+    if ($('btn-dismiss-pwa-hint')) {
+      $('btn-dismiss-pwa-hint').addEventListener('click', function() {
+        $('pwa-fullscreen-hint').classList.add('hidden');
+      });
+    }
+
+    if ($('btn-pwa-copy-code')) {
+      $('btn-pwa-copy-code').addEventListener('click', function() {
+        var code = $('btn-pwa-copy-code').getAttribute('data-code') || ($('online-code-input').value || '').trim().toUpperCase();
+        if (!code) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).catch(function() {});
+        }
+        Teum.UI.showToast('코드 ' + code + ' 복사 완료! 홈 화면 바로가기 앱에서 붙여넣기 입장하세요.');
+      });
+    }
+
+    if ($('btn-pwa-install')) {
+      $('btn-pwa-install').addEventListener('click', function() {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(function() {
+          deferredInstallPrompt = null;
+          $('btn-pwa-install').classList.add('hidden');
+        }).catch(function() {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', function(ev) {
+      ev.preventDefault();
+      deferredInstallPrompt = ev;
+      var curCode = ($('online-code-input') && $('online-code-input').value) ? $('online-code-input').value.trim().toUpperCase() : '';
+      updatePwaHintUI(curCode);
+    });
+
+    document.addEventListener('focusout', function(ev) {
+      if (ev.target && (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA')) {
+        setTimeout(syncViewportLayout, 80);
+      }
+    });
+  }
+
+  function registerPwaServiceWorker() {
+    try {
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js').catch(function() {});
+      }
+    } catch (e) {}
+  }
+
   function checkInviteUrlParams() {
     try {
       var params = new URLSearchParams(window.location.search || '');
@@ -12938,6 +13522,7 @@ Teum.Main = (function() {
         Teum.UI.renderOnlineLobby();
         $('online-code-input').value = code;
         Teum.UI.showScreen('online');
+        updatePwaHintUI(code);
         Teum.UI.showToast('초대 코드 ' + code + ' 입력 완료! 닉네임 확인 후 입장을 눌러주세요.');
       }
     } catch (e) {}
@@ -12951,8 +13536,17 @@ Teum.Main = (function() {
     Teum.UI.renderHomeGames();
     Teum.UI.syncMuteIcons();
     bindUIEvents();
+    bindExtraUxEvents();
     bindCanvasInput();
-    window.addEventListener('resize', syncCanvasSize);
+
+    syncViewportLayout();
+    window.addEventListener('resize', scheduleViewportSync);
+    window.addEventListener('orientationchange', scheduleViewportSync);
+    window.addEventListener('pageshow', scheduleViewportSync);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', scheduleViewportSync);
+      window.visualViewport.addEventListener('scroll', syncViewportLayout);
+    }
 
     var sendLeaveBeacon = function() {
       if (Teum.state.onlineRoomCode && Teum.Net) {
@@ -12962,6 +13556,7 @@ Teum.Main = (function() {
     window.addEventListener('beforeunload', sendLeaveBeacon);
     window.addEventListener('pagehide', sendLeaveBeacon);
 
+    registerPwaServiceWorker();
     checkInviteUrlParams();
     requestAnimationFrame(loop);
   }
@@ -12978,6 +13573,8 @@ Teum.Main = (function() {
     runBotTurn: runBotTurn,
     applyActiveBoardSync: applyActiveBoardSync,
     bumpHostRev: bumpHostRev,
+    broadcastTurnSync: broadcastTurnSync,
+    requestSyncFromHost: requestSyncFromHost,
     onOnlineGamePicked: onOnlineGamePicked,
     syncVersusOpts: syncVersusOpts
   };
