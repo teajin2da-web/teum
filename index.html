@@ -1950,7 +1950,7 @@ button, input {
     <!-- ================= SCREEN 1: HOME HUB ================= -->
     <section id="screen-home" class="screen active">
       <header class="top-bar home-top-bar">
-        <span class="version-tag">tjnoh_ver20261230_8</span>
+        <span class="version-tag">tjnoh_ver20261230_9</span>
         <div class="top-actions">
           <button type="button" class="btn-icon-sq" id="btn-home-sound" aria-label="소리 켜기/끄기">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sound-ico-on">
@@ -13380,15 +13380,11 @@ Teum.Main = (function() {
         cachedPortraitSafeTop = Math.max(cachedPortraitSafeTop, envTop);
       }
 
-      var fallbackTop = 0;
-      if (isStandaloneMode() && isPortrait && envTop < 12) {
-        var isIOS = /iP(hone|ad|od)/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-        if (cachedPortraitSafeTop >= 20) {
-          fallbackTop = cachedPortraitSafeTop;
-        } else if (isIOS && Math.max(window.screen.height, window.screen.width) >= 812) {
-          fallbackTop = 47;
-        }
-      }
+      // Only restore cached safe-area if the OS actually reported an overlay inset (>20px) in portrait
+      // (with status-bar-style="default", iOS already places the viewport below the status bar so envTop is 0)
+      var fallbackTop = (isStandaloneMode() && isPortrait && envTop < 12 && cachedPortraitSafeTop >= 20)
+        ? cachedPortraitSafeTop
+        : 0;
       document.documentElement.style.setProperty('--safe-top-fallback', fallbackTop + 'px');
     } catch (e) {}
     syncCanvasSize();
