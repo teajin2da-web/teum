@@ -2,6 +2,11 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="Yeti" content="noindex, nofollow, noarchive" />
+  <meta name="Daumoa" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#FBF7EE" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1946,14 +1951,184 @@ button, input {
   gap: 8px;
 }
 
+/* ================= FRIEND-ONLY ACCESS GATE ================= */
+#app.app-locked {
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.access-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.access-gate.hidden {
+  display: none !important;
+}
+.access-card {
+  width: 100%;
+  max-width: 340px;
+  background: var(--card);
+  border: 1.8px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 10px 26px rgba(47, 36, 29, 0.14), 0 4px 0 var(--border);
+  padding: 24px 20px 20px;
+  text-align: center;
+}
+.access-card.shake {
+  animation: gateShake 0.34s ease;
+}
+@keyframes gateShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  45% { transform: translateX(7px); }
+  70% { transform: translateX(-5px); }
+  90% { transform: translateX(3px); }
+}
+.access-ico-wrap {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 12px;
+  border-radius: 20px;
+  background: var(--honey-bg);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px;
+}
+.access-ico-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.access-badge {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--sage-bg);
+  color: #295C3B;
+  border: 1.2px solid var(--border);
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+.access-title {
+  margin: 0 0 6px;
+  font-family: 'Jua', 'Noto Sans KR', sans-serif;
+  font-size: 22px;
+  color: var(--ink);
+}
+.access-desc {
+  margin: 0 0 16px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.access-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.access-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.access-input {
+  width: 100%;
+  padding: 12px 44px 12px 14px;
+  border-radius: 13px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-align: center;
+  color: var(--ink);
+  outline: none;
+}
+.access-input:focus {
+  border-color: var(--sage-dark);
+  box-shadow: 0 0 0 3px rgba(94, 166, 120, 0.18);
+}
+.access-eye-btn {
+  position: absolute;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.access-remember {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+  margin: 2px 0;
+}
+.access-remember input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--sage);
+}
+.access-error {
+  min-height: 18px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--coral-dark);
+}
+
 </style>
 </head>
 <body>
-  <div id="app">
+  <div id="access-gate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="access-title">
+    <div class="access-card" id="access-card">
+      <div class="access-ico-wrap">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-asset="./assets/icons/key.png" alt="비밀번호" />
+      </div>
+      <div class="access-badge">가족 · 지인 전용</div>
+      <h1 class="access-title" id="access-title">입장 비밀번호를 입력해 주세요</h1>
+      <p class="access-desc">지인끼리만 즐기는 비공개 파티 게임입니다.<br />공유받은 비밀번호를 입력하면 바로 입장됩니다.</p>
+      <form id="access-form" class="access-form" autocomplete="off">
+        <div class="access-input-wrap">
+          <input type="password" id="access-pass-input" class="access-input" inputmode="text" maxlength="20" placeholder="비밀번호 입력" autocomplete="off" />
+          <button type="button" id="btn-access-toggle" class="access-eye-btn" aria-label="비밀번호 보기">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+        <label class="access-remember">
+          <input type="checkbox" id="access-remember-chk" checked="checked" />
+          <span>이 기기에서는 다음에 자동 입장</span>
+        </label>
+        <div id="access-error" class="access-error"></div>
+        <button type="submit" class="btn-primary btn-lg" id="btn-access-submit">입장하기</button>
+      </form>
+    </div>
+  </div>
+  <div id="app" class="app-locked">
     <!-- ================= SCREEN 1: HOME HUB ================= -->
     <section id="screen-home" class="screen active">
       <header class="top-bar home-top-bar">
-        <span class="version-tag">tjnoh_ver20261230_10</span>
+        <span class="version-tag">tjnoh_ver20261230_11</span>
         <div class="top-actions">
           <button type="button" class="btn-icon-sq" id="btn-home-sound" aria-label="소리 켜기/끄기">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sound-ico-on">
@@ -2171,7 +2346,7 @@ button, input {
                 <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-asset="./assets/icons/profile.png" alt="" class="ico-card" />
                 <span>내 프로필</span>
               </div>
-              <span class="badge-pill" id="online-my-avatar-name">재석이</span>
+              <span class="badge-pill" id="online-my-avatar-name">재슥이</span>
             </div>
             <div class="online-profile-row">
               <button type="button" class="avatar-btn-lg" id="btn-online-avatar">
@@ -2179,7 +2354,7 @@ button, input {
               </button>
               <div class="field-col">
                 <label class="field-label" for="online-my-name">닉네임</label>
-                <input type="text" id="online-my-name" class="text-input" maxlength="8" value="재석이" />
+                <input type="text" id="online-my-name" class="text-input" maxlength="8" value="재슥이" />
               </div>
             </div>
           </div>
@@ -2434,7 +2609,7 @@ button, input {
         <div class="turn-pass-avatar-ring">
           <img id="turn-pass-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-asset="./assets/avatars/yoo.png" alt="" />
         </div>
-        <h3 id="turn-pass-name" class="turn-pass-name">재석이</h3>
+        <h3 id="turn-pass-name" class="turn-pass-name">재슥이</h3>
         <div id="turn-pass-sub" class="turn-pass-sub">집중해서 한 번에 성공하세요!</div>
         <button type="button" class="btn-primary btn-lg" id="btn-turn-pass-ok">준비 완료! 내 차례 시작</button>
       </div>
@@ -2503,7 +2678,7 @@ button, input {
           <div class="receipt-loser-ring">
             <img id="vf-loser-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-asset="./assets/avatars/yoo.png" alt="" />
           </div>
-          <div class="receipt-loser-name" id="vf-loser-name">재석이</div>
+          <div class="receipt-loser-name" id="vf-loser-name">재슥이</div>
           <div class="receipt-penalty-pill" id="vf-penalty-val">오늘 밥값 쏘기</div>
         </div>
         <p class="receipt-sub" id="vf-subtitle">표면장력 붕괴로 최종 벌칙에 당첨되었습니다!</p>
@@ -2566,14 +2741,14 @@ Teum.ASSETS = {"./assets/audio/whistle_fail.wav": "data:audio/wav;base64,UklGRrw
 window.Teum = window.Teum || {};
 
 Teum.AVATARS = [
-  { id: 'yoo',      name: '유재석', defaultNick: '재석이', src: Teum.ASSETS['./assets/avatars/yoo.png'],      color: '#C9E7D2' },
-  { id: 'yeonseok', name: '유연석', defaultNick: '연석이', src: Teum.ASSETS['./assets/avatars/yeonseok.png'], color: '#CBE4F6' },
-  { id: 'jimin',    name: '한지민', defaultNick: '지민이', src: Teum.ASSETS['./assets/avatars/jimin.png'],    color: '#FAD7C5' },
-  { id: 'taehyun',  name: '차태현', defaultNick: '태현이', src: Teum.ASSETS['./assets/avatars/taehyun.png'],  color: '#FCEBB6' },
-  { id: 'sukku',    name: '손석구', defaultNick: '석구',   src: Teum.ASSETS['./assets/avatars/sukku.png'],    color: '#D5E5C3' },
-  { id: 'kwangsoo', name: '이광수', defaultNick: '광수',   src: Teum.ASSETS['./assets/avatars/kwangsoo.png'], color: '#DDD1F0' },
-  { id: 'shinhye',  name: '박신혜', defaultNick: '신혜',   src: Teum.ASSETS['./assets/avatars/shinhye.png'],  color: '#FBD5DF' },
-  { id: 'jungsuk',  name: '조정석', defaultNick: '정석이', src: Teum.ASSETS['./assets/avatars/jungsuk.png'],  color: '#FBE0C3' }
+  { id: 'yoo',      name: '유재슥', defaultNick: '재슥이', src: Teum.ASSETS['./assets/avatars/yoo.png'],      color: '#C9E7D2' },
+  { id: 'yeonseok', name: '유연식', defaultNick: '연식이', src: Teum.ASSETS['./assets/avatars/yeonseok.png'], color: '#CBE4F6' },
+  { id: 'jimin',    name: '한지밍', defaultNick: '지밍이', src: Teum.ASSETS['./assets/avatars/jimin.png'],    color: '#FAD7C5' },
+  { id: 'taehyun',  name: '카태현', defaultNick: '카태현', src: Teum.ASSETS['./assets/avatars/taehyun.png'],  color: '#FCEBB6' },
+  { id: 'sukku',    name: '손슥구', defaultNick: '슥구',   src: Teum.ASSETS['./assets/avatars/sukku.png'],    color: '#D5E5C3' },
+  { id: 'kwangsoo', name: '이관수', defaultNick: '관수',   src: Teum.ASSETS['./assets/avatars/kwangsoo.png'], color: '#DDD1F0' },
+  { id: 'shinhye',  name: '박시네', defaultNick: '시네',   src: Teum.ASSETS['./assets/avatars/shinhye.png'],  color: '#FBD5DF' },
+  { id: 'jungsuk',  name: '조정돌', defaultNick: '정돌이', src: Teum.ASSETS['./assets/avatars/jungsuk.png'],  color: '#FBE0C3' }
 ];
 
 Teum.CAP_TYPES = {
@@ -3780,15 +3955,15 @@ Teum.state = {
 
   localCount: 3,
   localPlayers: [
-    { id: 0, name: '재석이', avatarId: 'yoo',      ready: false },
-    { id: 1, name: '연석이', avatarId: 'yeonseok', ready: false },
-    { id: 2, name: '지민이', avatarId: 'jimin',    ready: false },
-    { id: 3, name: '태현이', avatarId: 'taehyun',  ready: false },
-    { id: 4, name: '석구',   avatarId: 'sukku',    ready: false },
-    { id: 5, name: '광수',   avatarId: 'kwangsoo', ready: false }
+    { id: 0, name: '재슥이', avatarId: 'yoo',      ready: false },
+    { id: 1, name: '연식이', avatarId: 'yeonseok', ready: false },
+    { id: 2, name: '지밍이', avatarId: 'jimin',    ready: false },
+    { id: 3, name: '카태현', avatarId: 'taehyun',  ready: false },
+    { id: 4, name: '슥구',   avatarId: 'sukku',    ready: false },
+    { id: 5, name: '관수',   avatarId: 'kwangsoo', ready: false }
   ],
 
-  onlineMe: { name: '재석이', avatarId: 'yoo' },
+  onlineMe: { name: '재슥이', avatarId: 'yoo' },
   onlineRoomCode: '',
   onlineIsHost: false,
   onlineMembers: [],
@@ -12707,7 +12882,7 @@ Teum.Main = (function() {
     S.stateRev = 1;
     S.onlineMembers = [{
       clientId: Teum.Net.getClientId(),
-      name: (S.onlineMe.name || '').trim() || '재석이',
+      name: (S.onlineMe.name || '').trim() || '재슥이',
       avatarId: S.onlineMe.avatarId,
       isHost: true,
       isBot: false
@@ -12747,7 +12922,7 @@ Teum.Main = (function() {
     S.lastSyncedRev = 0;
     S.onlineMembers = [{
       clientId: Teum.Net.getClientId(),
-      name: (S.onlineMe.name || '').trim() || '재석이',
+      name: (S.onlineMe.name || '').trim() || '재슥이',
       avatarId: S.onlineMe.avatarId,
       isHost: false,
       isBot: false
@@ -12758,7 +12933,7 @@ Teum.Main = (function() {
     function sendJoinPing() {
       Teum.Net.send('join_req', {
         clientId: Teum.Net.getClientId(),
-        name: (S.onlineMe.name || '').trim() || '재석이',
+        name: (S.onlineMe.name || '').trim() || '재슥이',
         avatarId: S.onlineMe.avatarId
       });
     }
@@ -13638,6 +13813,113 @@ Teum.Main = (function() {
     } catch (e) {}
   }
 
+  /* ===== Friend-Only Password Gate ===== */
+  // 비밀번호를 바꾸고 싶다면 아래 ACCESS_PASS_PLAIN 에 새 비밀번호를 적거나, 해시값을 교체하세요.
+  var ACCESS_CONFIG = {
+    passPlain: '',
+    passHash: '6da9d65f057a3189',
+    storageKey: 'teum_gate_auth_6da9d65f'
+  };
+
+  function hashAccessPass(str) {
+    var s = String(str || '').trim();
+    var salted = 'teum_priv_2026::' + s + '::family';
+    var h1 = 2166136261 >>> 0;
+    var h2 = 33554467 >>> 0;
+    for (var i = 0; i < salted.length; i++) {
+      var c = salted.charCodeAt(i);
+      h1 ^= c;
+      h1 = Math.imul(h1, 16777619) >>> 0;
+      h2 ^= (c + 31);
+      h2 = Math.imul(h2, 2246822519) >>> 0;
+    }
+    return ('00000000' + h1.toString(16)).slice(-8) + ('00000000' + h2.toString(16)).slice(-8);
+  }
+
+  function isAccessValid(inputVal) {
+    var v = String(inputVal || '').trim();
+    if (!v) return false;
+    if (ACCESS_CONFIG.passPlain) {
+      return v === String(ACCESS_CONFIG.passPlain).trim();
+    }
+    return hashAccessPass(v) === ACCESS_CONFIG.passHash;
+  }
+
+  function hasSavedAccess() {
+    try {
+      var expected = ACCESS_CONFIG.passPlain ? hashAccessPass(ACCESS_CONFIG.passPlain) : ACCESS_CONFIG.passHash;
+      if (window.localStorage && window.localStorage.getItem(ACCESS_CONFIG.storageKey) === expected) return true;
+      if (window.sessionStorage && window.sessionStorage.getItem(ACCESS_CONFIG.storageKey) === expected) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function saveAccessToken(remember) {
+    try {
+      var token = ACCESS_CONFIG.passPlain ? hashAccessPass(ACCESS_CONFIG.passPlain) : ACCESS_CONFIG.passHash;
+      if (remember && window.localStorage) {
+        window.localStorage.setItem(ACCESS_CONFIG.storageKey, token);
+      } else if (window.sessionStorage) {
+        window.sessionStorage.setItem(ACCESS_CONFIG.storageKey, token);
+      }
+    } catch (e) {}
+  }
+
+  function setupAccessGate(onUnlocked) {
+    var gate = $('access-gate');
+    var appEl = $('app');
+    var unlockNow = function() {
+      if (gate) gate.classList.add('hidden');
+      if (appEl) appEl.classList.remove('app-locked');
+      syncViewportLayout();
+      if (typeof onUnlocked === 'function') onUnlocked();
+    };
+
+    if (!gate || hasSavedAccess()) {
+      unlockNow();
+      return;
+    }
+
+    var form = $('access-form');
+    var inp = $('access-pass-input');
+    var errEl = $('access-error');
+    var card = $('access-card');
+    var eyeBtn = $('btn-access-toggle');
+    var remChk = $('access-remember-chk');
+
+    if (eyeBtn && inp) {
+      eyeBtn.addEventListener('click', function() {
+        var isPwd = inp.type === 'password';
+        inp.type = isPwd ? 'text' : 'password';
+        eyeBtn.setAttribute('aria-label', isPwd ? '비밀번호 숨기기' : '비밀번호 보기');
+      });
+    }
+
+    if (form && inp) {
+      form.addEventListener('submit', function(ev) {
+        ev.preventDefault();
+        Teum.Audio.ensureCtx();
+        var val = inp.value;
+        if (isAccessValid(val)) {
+          Teum.Audio.play('success');
+          if (errEl) errEl.textContent = '';
+          saveAccessToken(remChk ? !!remChk.checked : true);
+          inp.blur();
+          unlockNow();
+        } else {
+          Teum.Audio.play('fail');
+          if (errEl) errEl.textContent = '비밀번호가 일치하지 않습니다. 다시 확인해 주세요.';
+          if (card) {
+            card.classList.remove('shake');
+            void card.offsetWidth;
+            card.classList.add('shake');
+          }
+          inp.select();
+        }
+      });
+    }
+  }
+
   function checkInviteUrlParams() {
     try {
       var params = new URLSearchParams(window.location.search || '');
@@ -13684,7 +13966,9 @@ Teum.Main = (function() {
     window.addEventListener('pagehide', sendLeaveBeacon);
 
     registerPwaServiceWorker();
-    checkInviteUrlParams();
+    setupAccessGate(function() {
+      checkInviteUrlParams();
+    });
     requestAnimationFrame(loop);
   }
 
