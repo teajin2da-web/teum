@@ -2211,7 +2211,7 @@ button, input {
     <!-- ================= SCREEN 1: HOME HUB ================= -->
     <section id="screen-home" class="screen active">
       <header class="top-bar home-top-bar">
-        <span class="version-tag">tjnoh_ver20261231_1</span>
+        <span class="version-tag">tjnoh_ver20261231_2</span>
         <div class="top-actions">
           <button type="button" class="btn-icon-sq" id="btn-home-sound" aria-label="소리 켜기/끄기">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sound-ico-on">
@@ -2581,7 +2581,7 @@ button, input {
         <div id="gyro-start-overlay" class="gyro-start-overlay hidden">
           <div class="gyro-start-card">
             <span class="gyro-status-chip" id="gyro-status-chip">자이로 · 손목 톡톡 감지</span>
-            <div class="gyro-start-hint" id="gyro-start-hint">폰을 탁구채처럼 편하게 들고<br />아래 버튼을 누르면 영점을 맞추고 공을 띄웁니다!</div>
+            <div class="gyro-start-hint" id="gyro-start-hint">폰을 편하게 들고 버튼을 누르면 영점(중앙)이 맞춰집니다.<br />상하좌우로 기울여 탁구채를 움직여 공을 받아보세요!</div>
             <button type="button" class="btn-primary btn-lg" id="btn-gyro-start">영점 맞추고 시작!</button>
           </div>
         </div>
@@ -2941,7 +2941,7 @@ Teum.GAMES = [
   {
     id: 'paddle_rally',
     title: '자이로 탁구 리프팅',
-    shortDesc: '폰을 탁구채처럼 기울여 중심을 잡고, 손목 톡톡 치기로 공을 높이 띄워 연속 튕기기!',
+    shortDesc: '폰을 상하좌우로 기울여 탁구채를 이동! 손목 톡톡 치기로 공을 띄워 연속 튕기기',
     tags: [
       { text: 'NEW', cls: 'tag-coral' },
       { text: '자이로·손목 톡', cls: 'tag-sky' },
@@ -2980,7 +2980,7 @@ Teum.GAMES = [
     id: 'paddle_versus',
     modeType: 'versus',
     title: '자이로 탁구 끝장내기',
-    shortDesc: '라켓 축소·바람 돌파! 손목 톡톡 리프팅으로 가장 적게 튕긴 꼴찌 1명이 벌칙 당첨',
+    shortDesc: '자이로 이동·라켓 축소·바람 돌파! 손목 톡톡 리프팅 최저 기록 꼴찌 1명이 벌칙',
     tags: [
       { text: 'NEW', cls: 'tag-coral' },
       { text: '밥값내기', cls: 'tag-coral' },
@@ -3173,7 +3173,7 @@ Teum.generateStageRule = function(gameId, stage, playerCount, opts) {
       windLabel: pvCfg.windLabel,
       windSeed: Math.round(Math.random() * 10000),
       ruleTitle: '자이로 탁구 끝장내기 (' + pvKor + ')',
-      ruleExplain: '폰을 탁구채처럼 기울여 공이 화면 밖이나 라켓 밖으로 나가지 않게 튕기고, 손목 톡톡 치기로 높이를 유지하세요! 전원 도전 후 가장 적은 횟수를 기록한 꼴찌 1명이 벌칙에 당첨됩니다.',
+      ruleExplain: '영점 기준으로 폰을 상하좌우로 기울여 탁구채를 이동시켜 공을 받아내고, 손목 톡톡 치기로 높이를 유지하세요! 전원 도전 후 가장 적은 횟수를 기록한 꼴찌 1명이 벌칙에 당첨됩니다.',
       extraDetail: '난이도 ' + pvKor + ' · ' + pvCfg.windLabel + ' · 튕길수록 라켓 축소 & 바람 강화 · 동점 시 생존 시간 비교(완전 동점 시 어려움 서든데스)'
     };
   }
@@ -11216,16 +11216,17 @@ Teum.Games.half_slice = (function() {
 
 /* ===== js/games/paddle_bounce.js ===== */
 /* ==========================================================================
-   js/games/paddle_bounce.js — Top-Down 2.5D Gyro Ping-Pong Lifting Minigame
-   - Dedicated Ghibli hand-painted assets:
-     * bg_paddle_rally.jpg / bg_paddle_versus.jpg (top-down stages)
-     * paddle_red.webp / paddle_gold.webp (normalized blade center 0.50, 0.34, r=0.435*w)
-     * ball_white.webp / ball_gold.webp (ping-pong ball sprites)
-   - Supports BOTH:
-     1) 'paddle_rally'  (Co-op 3-Stage Challenge: stage 1~3 paddle/ball/wind)
-     2) 'paddle_versus' (Meal-Bet Versus: lowest bounces loses, progressive shrink)
+   js/games/paddle_bounce.js — Top-Down 2.5D Gyro Ping-Pong Lifting (Option 1)
+   - Option 1 (Pure Chase & Contact-Offset Physics):
+     * Calibrated Zero Point (0°, 0°) maps to screen center (0, 0).
+     * Tilting the phone Up/Down/Left/Right freely moves the PADDLE itself
+       across the entire playfield!
+     * Mid-air ball moves purely by momentum + light drag + wind (no artificial tilt push).
+     * Contact offset on the paddle steers the ball: hit center (sweet spot) to stabilize,
+       or chase past the ball & strike with the inner-facing side to knock it back inward!
    - True 3D bounce physics (x, y, z) with elastic decay + Wrist-Flick Upward Boost
-   - Gyro Tilt Steering (DeviceOrientation) + Auto-Calibration + Touch/Button fallback
+   - Dedicated Ghibli assets: bg_paddle_rally/versus, paddle_red/gold, ball_white/gold
+   - Real-time 12.5Hz online spectator sync (including paddle px, py) & AI Bot
    ========================================================================== */
 window.Teum = window.Teum || {};
 Teum.Games = Teum.Games || {};
@@ -11249,7 +11250,7 @@ Teum.Games.paddle_bounce = (function() {
   var ballGoldImg = new Image();
   ballGoldImg.src = Teum.ASSETS['./assets/props/ball_gold.webp'];
 
-  // Standardized paddle sprite constants (360x520 canvas, blade center at (0.50, 0.34), radius 0.435*360)
+  // Standardized paddle sprite constants (360x564 canvas, blade center at (0.50, 0.315), radius 0.435*360)
   var PAD_SPR_W = 360;
   var PAD_SPR_H = 564;
   var PAD_BLADE_R_FRAC = 0.435;
@@ -11284,8 +11285,8 @@ Teum.Games.paddle_bounce = (function() {
   // Ball 3D state
   var ball = { x: 0, y: 0, z: 120, vx: 0, vy: 0, vz: 0, peakZ: 120, rot: 0 };
 
-  // Paddle visual & tilt state
-  var paddle = { x: 0, y: 0, tiltX: 0, tiltY: 0, lift: 0, hitGlow: 0, sweetGlow: 0, flickFlash: 0 };
+  // Free-moving paddle state (moves across entire playfield based on zero-point gyro!)
+  var paddle = { x: 0, y: 0, vx: 0, vy: 0, tiltX: 0, tiltY: 0, lift: 0, hitGlow: 0, sweetGlow: 0, flickFlash: 0 };
 
   // Wind state
   var wind = { x: 0, y: 0, targetX: 0, targetY: 0, angle: 0, mag: 0, phaseT: 0 };
@@ -11307,10 +11308,10 @@ Teum.Games.paddle_bounce = (function() {
   var flickBufferTimer = 0;
   var flickBufferStrength = 0;
 
-  // Touch / Mouse fallback tilt & tap-flick
+  // Touch / Mouse fallback direct-follow paddle position & tap-flick
   var touchActive = false;
   var touchStartX = 0, touchStartY = 0, touchStartTs = 0;
-  var touchTiltX = 0, touchTiltY = 0;
+  var touchTargetX = 0, touchTargetY = 0;
   var touchMovedDist = 0;
 
   // Online spectator & bot state
@@ -11327,11 +11328,12 @@ Teum.Games.paddle_bounce = (function() {
     return gid === 'paddle_rally' || gid === 'paddle_versus';
   }
 
-  function getSensMultiplier() {
+  // Tilt angle (degrees) from zero-point that reaches full playfield boundary
+  function getFullTiltDeg() {
     var s = Teum.state.sensitivity || 'soft';
-    if (s === 'high') return 1.38;
-    if (s === 'normal') return 1.12;
-    return 0.88;
+    if (s === 'high') return 16;
+    if (s === 'normal') return 22;
+    return 28;
   }
 
   function getFlickThreshold() {
@@ -11339,6 +11341,14 @@ Teum.Games.paddle_bounce = (function() {
     if (s === 'high') return 1.75;
     if (s === 'normal') return 2.25;
     return 2.75;
+  }
+
+  function getPaddleLimits() {
+    // Allow paddle center to travel near screen borders so its rim can rescue edge balls!
+    return {
+      maxX: Math.max(40, BOUND_X - curPaddleR * 0.20),
+      maxY: Math.max(60, BOUND_Y - curPaddleR * 0.20)
+    };
   }
 
   function computeMetrics(W, H) {
@@ -11441,10 +11451,15 @@ Teum.Games.paddle_bounce = (function() {
     }
     filtTiltX = 0;
     filtTiltY = 0;
-    touchTiltX = 0;
-    touchTiltY = 0;
+    touchTargetX = 0;
+    touchTargetY = 0;
+    if (phase === 'ready') {
+      paddle.x = 0; paddle.y = 0;
+      paddle.vx = 0; paddle.vy = 0;
+      paddle.tiltX = 0; paddle.tiltY = 0;
+    }
     if (showMsg && Teum.UI && Teum.UI.showToast) {
-      Teum.UI.showToast(gyroAvailable ? '현재 기울기를 영점(0°)으로 맞췄습니다!' : '중앙 영점을 초기화했습니다!');
+      Teum.UI.showToast(gyroAvailable ? '현재 각도를 화면 중앙 영점(0°)으로 맞췄습니다!' : '탁구채 영점을 중앙으로 초기화했습니다!');
     }
   }
 
@@ -11472,7 +11487,7 @@ Teum.Games.paddle_bounce = (function() {
         } else {
           gyroPermState = 'denied';
           if (Teum.UI && Teum.UI.showToast) {
-            Teum.UI.showToast('센서 권한이 거부되어 터치 기울기 모드로 시작합니다.');
+            Teum.UI.showToast('센서 권한이 거부되어 터치 이동 모드로 시작합니다.');
           }
           beginRally();
         }
@@ -11517,19 +11532,19 @@ Teum.Games.paddle_bounce = (function() {
       var needPerm = (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function' && gyroPermState !== 'granted');
 
       if (gyroAvailable) {
-        chip.textContent = '자이로 · 손목 톡톡 센서 활성';
+        chip.textContent = '자이로 이동 · 손목 톡톡 활성';
         chip.classList.remove('touch-mode');
-        hint.innerHTML = '폰을 탁구채처럼 편하게 기울여 중심을 잡고,<br />공이 낮아지면 <strong>손목을 위로 톡톡!</strong> 쳐올리세요';
+        hint.innerHTML = '영점 기준으로 폰을 상하좌우로 기울여 <strong>탁구채를 이동</strong>하고,<br />공이 낮아지면 <strong>손목을 위로 톡톡!</strong> 쳐올리세요';
         btn.textContent = '영점 맞추고 시작!';
       } else if (needPerm) {
         chip.textContent = '아이폰 자이로 · 모션 센서 연결';
         chip.classList.remove('touch-mode');
-        hint.innerHTML = '버튼을 눌러 동작 센서를 허용하고,<br />편한 각도에서 영점을 맞춰 바로 시작하세요!';
+        hint.innerHTML = '버튼을 눌러 동작 센서를 허용하고,<br />편한 각도를 중앙 영점으로 맞춰 바로 시작하세요!';
         btn.textContent = '센서 연결 & 시작!';
       } else {
-        chip.textContent = '자이로 자동 감지 · 터치 드래그 지원';
+        chip.textContent = '자이로 자동 감지 · 터치 이동 지원';
         chip.classList.add('touch-mode');
-        hint.innerHTML = '스마트폰: 기울기 + 손목 톡톡 치기<br />PC·태블릿: 화면 드래그 기울기 + [톡!] 버튼';
+        hint.innerHTML = '스마트폰: 기울여 탁구채 이동 + 손목 톡톡 치기<br />PC·태블릿: 화면 드래그 이동 + [톡!] 버튼';
         btn.textContent = '영점 맞추고 시작!';
       }
     }
@@ -11608,8 +11623,10 @@ Teum.Games.paddle_bounce = (function() {
     ball.vx = 0; ball.vy = 0; ball.vz = 0; ball.peakZ = 115; ball.rot = 0;
 
     paddle.x = 0; paddle.y = 0;
+    paddle.vx = 0; paddle.vy = 0;
     paddle.tiltX = 0; paddle.tiltY = 0;
     paddle.lift = 0; paddle.hitGlow = 0; paddle.sweetGlow = 0; paddle.flickFlash = 0;
+    touchTargetX = 0; touchTargetY = 0;
 
     wind.x = 0; wind.y = 0; wind.targetX = 0; wind.targetY = 0;
     wind.mag = 0; wind.angle = 0;
@@ -11642,17 +11659,24 @@ Teum.Games.paddle_bounce = (function() {
     flickBufferTimer = 0;
     flickBufferStrength = 0;
 
-    ball.x = (Math.random() - 0.5) * 14;
-    ball.y = (Math.random() - 0.5) * 14;
-    ball.z = 130;
-    ball.vx = (Math.random() - 0.5) * 18;
-    ball.vy = (Math.random() - 0.5) * 18;
-    ball.vz = -45;
-    ball.peakZ = 130;
+    // Serve ball cleanly over center with gentle initial drift so chasing begins right away!
+    var serveAng = Math.random() * Math.PI * 2;
+    var serveSpd = 28 + Math.random() * 18;
+    ball.x = (Math.random() - 0.5) * 16;
+    ball.y = (Math.random() - 0.5) * 16;
+    ball.z = 132;
+    ball.vx = Math.cos(serveAng) * serveSpd;
+    ball.vy = Math.sin(serveAng) * serveSpd;
+    ball.vz = -42;
+    ball.peakZ = 132;
+
+    paddle.x = 0; paddle.y = 0;
+    paddle.vx = 0; paddle.vy = 0;
+    touchTargetX = 0; touchTargetY = 0;
 
     Teum.State.markAttemptShotStarted();
     Teum.Audio.play('click');
-    addCallout(0, -52, '시작! 손목 톡톡!', '#2D6B44', true);
+    addCallout(0, -56, '시작! 따라가며 톡톡!', '#2D6B44', true);
     syncOverlayUI();
 
     if (Teum.state.mode === 'challenge' && Teum.state.playType === 'online' && Teum.Net) {
@@ -11713,23 +11737,33 @@ Teum.Games.paddle_bounce = (function() {
       return;
     }
 
-    var sens = getSensMultiplier();
-    var tiltForce = (210 + ball.vz * 0.34) * sens;
-    ball.vx = ball.vx * 0.74 + paddle.tiltX * tiltForce;
-    ball.vy = ball.vy * 0.74 + paddle.tiltY * tiltForce;
-
+    // Option 1 Pure Chase & Contact-Offset Physics:
+    // Hitting the center stabilizes the ball; striking off-center sends it along (ball - paddle)!
+    // So if the ball drifts toward the right edge, move paddle slightly further right to knock it back left!
     var normDist = dist / Math.max(1, curPaddleR);
-    var isSweet = normDist <= 0.36;
+    var isSweet = normDist <= 0.30;
     var isEdge = normDist >= 0.78;
+    var nx = dist > 0.5 ? (dx / dist) : 0;
+    var ny = dist > 0.5 ? (dy / dist) : 0;
 
     if (isSweet) {
-      ball.vx *= 0.86;
-      ball.vy *= 0.86;
+      // Calm sweet-spot control + tiny organic drift so the rally stays lively
+      ball.vx = ball.vx * 0.62 + nx * (normDist * 58) + paddle.vx * 0.12 + (Math.random() - 0.5) * 14;
+      ball.vy = ball.vy * 0.62 + ny * (normDist * 58) + paddle.vy * 0.12 + (Math.random() - 0.5) * 14;
       paddle.sweetGlow = 1.0;
-    } else if (isEdge && dist > 1) {
-      var kick = 42 + (normDist - 0.75) * 90;
-      ball.vx += (dx / dist) * kick;
-      ball.vy += (dy / dist) * kick;
+    } else {
+      var offRatio = clamp((normDist - 0.16) / 0.84, 0.12, 1.15);
+      var offsetKick = offRatio * (192 + ball.vz * 0.22);
+      if (isEdge) offsetKick += 34;
+      ball.vx = ball.vx * 0.72 + nx * offsetKick + paddle.vx * 0.14;
+      ball.vy = ball.vy * 0.72 + ny * offsetKick + paddle.vy * 0.14;
+    }
+
+    // Keep horizontal speed fair & playable
+    var hSpd = Math.hypot(ball.vx, ball.vy);
+    if (hSpd > 265) {
+      ball.vx = (ball.vx / hSpd) * 265;
+      ball.vy = (ball.vy / hSpd) * 265;
     }
 
     bounceCount += 1;
@@ -11762,7 +11796,7 @@ Teum.Games.paddle_bounce = (function() {
 
     if (ball.vz < MIN_ALIVE_VZ + 52) {
       lowHeightWarnT = 1.1;
-      addCallout(0, 48, '높이 부족! 손목 톡!', '#C44332', true);
+      addCallout(clamp(ball.x, -90, 90), clamp(ball.y + 44, -120, 140), '높이 부족! 손목 톡!', '#C44332', true);
     }
 
     if (S.gameId === 'paddle_rally' && S.mode === 'challenge') {
@@ -11779,7 +11813,7 @@ Teum.Games.paddle_bounce = (function() {
           Teum.State.resolveShotOutcome({
             success: true,
             title: newTeamTotal + '회 리프팅 클리어!',
-            sub: '완벽한 균형과 손목 톡톡으로 목표 ' + r.targetCount + '회를 달성했습니다!',
+            sub: '완벽한 이동 컨트롤과 손목 톡톡으로 목표 ' + r.targetCount + '회를 달성했습니다!',
             overrideTotalCount: newTeamTotal,
             bounces: bounceCount,
             surviveSec: Math.round(rallyTime * 10) / 10,
@@ -11879,6 +11913,7 @@ Teum.Games.paddle_bounce = (function() {
       phase = 'playing';
       bounceCount = 0;
       rallyTime = 0;
+      paddle.x = 0; paddle.y = 0;
       syncOverlayUI();
       return;
     }
@@ -11923,8 +11958,14 @@ Teum.Games.paddle_bounce = (function() {
   }
 
   // -----------------------------------------------------------------------
-  // Pointer Fallback (Desktop / Tablet / Tap-to-Flick)
+  // Pointer Fallback (Desktop / Tablet Direct Paddle Follow + Tap-to-Flick)
   // -----------------------------------------------------------------------
+  function setTouchTargetFromScreen(sx, sy) {
+    var lim = getPaddleLimits();
+    touchTargetX = clamp((sx - M.cx) / M.scale, -lim.maxX, lim.maxX);
+    touchTargetY = clamp((sy - M.cy) / M.scale, -lim.maxY, lim.maxY);
+  }
+
   function onPointerDown(x, y) {
     if (phase !== 'playing') return;
     if (Teum.state.mode === 'challenge' && !Teum.State.isLocalTurn()) return;
@@ -11940,9 +11981,8 @@ Teum.Games.paddle_bounce = (function() {
     var dx = x - touchStartX;
     var dy = y - touchStartY;
     touchMovedDist = Math.max(touchMovedDist, Math.hypot(dx, dy));
-    if (!gyroAvailable) {
-      touchTiltX = clamp((x - M.cx) / (M.W * 0.36), -1, 1);
-      touchTiltY = clamp((y - M.cy) / (M.H * 0.30), -1, 1);
+    if (!gyroAvailable && touchMovedDist > 6) {
+      setTouchTargetFromScreen(x, y);
     }
   }
 
@@ -11950,12 +11990,9 @@ Teum.Games.paddle_bounce = (function() {
     if (!touchActive) return;
     touchActive = false;
     var dtMs = Date.now() - touchStartTs;
+    // Short tap anywhere triggers wrist-flick assist ("톡! UP")
     if (phase === 'playing' && dtMs < 240 && touchMovedDist < 18) {
       triggerWristFlick(0.82, 'tap');
-    }
-    if (!gyroAvailable) {
-      touchTiltX *= 0.25;
-      touchTiltY *= 0.25;
     }
   }
 
@@ -12031,14 +12068,16 @@ Teum.Games.paddle_bounce = (function() {
     if (isRemoteSpectating) {
       updateWind(dt);
       if (remoteTarget && phase === 'playing') {
-        var k = Math.min(1, dt * 14);
+        var k = Math.min(1, dt * 15);
         ball.x += ((remoteTarget.x || 0) - ball.x) * k;
         ball.y += ((remoteTarget.y || 0) - ball.y) * k;
         ball.z += ((remoteTarget.z || 0) - ball.z) * k;
         paddle.tiltX += ((remoteTarget.tiltX || 0) - paddle.tiltX) * k;
         paddle.tiltY += ((remoteTarget.tiltY || 0) - paddle.tiltY) * k;
-        paddle.x = paddle.tiltX * 18;
-        paddle.y = paddle.tiltY * 18;
+        var rpx = typeof remoteTarget.px === 'number' ? remoteTarget.px : (paddle.tiltX * 120);
+        var rpy = typeof remoteTarget.py === 'number' ? remoteTarget.py : (paddle.tiltY * 150);
+        paddle.x += (rpx - paddle.x) * k;
+        paddle.y += (rpy - paddle.y) * k;
         if (typeof remoteTarget.wx === 'number') wind.x = remoteTarget.wx;
         if (typeof remoteTarget.wy === 'number') wind.y = remoteTarget.wy;
         wind.mag = Math.hypot(wind.x, wind.y);
@@ -12047,15 +12086,21 @@ Teum.Games.paddle_bounce = (function() {
       return;
     }
 
+    var lim = getPaddleLimits();
+    var fullDeg = getFullTiltDeg();
+
     if (phase === 'ready') {
       updateWind(dt * 0.4);
+      // Preview live zero-point paddle movement even before starting!
       if (gyroAvailable && hasRawOri) {
-        var dg0 = clamp(wrapAngleDelta(rawGamma - baseGamma), -35, 35) / 35;
-        var db0 = clamp(rawBeta - baseBeta, -35, 35) / 35;
-        filtTiltX += (dg0 - filtTiltX) * Math.min(1, dt * 10);
-        filtTiltY += (db0 - filtTiltY) * Math.min(1, dt * 10);
+        var dg0 = clamp(wrapAngleDelta(rawGamma - baseGamma), -fullDeg, fullDeg) / fullDeg;
+        var db0 = clamp(rawBeta - baseBeta, -fullDeg, fullDeg) / fullDeg;
+        filtTiltX += (dg0 - filtTiltX) * Math.min(1, dt * 12);
+        filtTiltY += (db0 - filtTiltY) * Math.min(1, dt * 12);
         paddle.tiltX = filtTiltX;
         paddle.tiltY = filtTiltY;
+        paddle.x += (filtTiltX * lim.maxX * 0.45 - paddle.x) * Math.min(1, dt * 10);
+        paddle.y += (filtTiltY * lim.maxY * 0.45 - paddle.y) * Math.min(1, dt * 10);
       }
       ball.x = paddle.x;
       ball.y = paddle.y;
@@ -12077,37 +12122,65 @@ Teum.Games.paddle_bounce = (function() {
     rallyTime += dt;
     updateWind(dt);
 
+    // 1. Compute Free-Moving Paddle Target Position (Bot vs Gyro vs Touch)
+    var prevPx = paddle.x;
+    var prevPy = paddle.y;
+    var targetX = paddle.x;
+    var targetY = paddle.y;
+
     if (botActive) {
-      botErrPhase += dt * 2.4;
-      var failBias = (bounceCount >= botGoalBounces) ? 0.85 : 0.0;
-      var wantX = clamp((-ball.x * 0.015 - ball.vx * 0.005) + Math.sin(botErrPhase) * (0.14 + failBias), -1, 1);
-      var wantY = clamp((-ball.y * 0.015 - ball.vy * 0.005) + Math.cos(botErrPhase * 1.2) * (0.14 + failBias), -1, 1);
-      paddle.tiltX += (wantX - paddle.tiltX) * Math.min(1, dt * 8);
-      paddle.tiltY += (wantY - paddle.tiltY) * Math.min(1, dt * 8);
-      if (bounceCount < botGoalBounces && ball.z < 36 && ball.vz < 0 && Math.abs(ball.vz) < 195 && flickBufferTimer <= 0) {
-        triggerWristFlick(0.75, 'bot');
+      botErrPhase += dt * 2.5;
+      if (bounceCount >= botGoalBounces) {
+        // Intentionally miss after reaching bot's randomized skill cap
+        targetX = clamp(ball.x + (ball.x >= 0 ? -curPaddleR * 1.45 : curPaddleR * 1.45), -lim.maxX, lim.maxX);
+        targetY = clamp(ball.y + Math.sin(botErrPhase) * 55, -lim.maxY, lim.maxY);
+      } else {
+        // Smart chase: position slightly outside the ball so bounce redirects it toward center!
+        var leadX = ball.x + ball.vx * 0.12 + ball.x * 0.18 + Math.sin(botErrPhase) * 12;
+        var leadY = ball.y + ball.vy * 0.12 + ball.y * 0.18 + Math.cos(botErrPhase * 1.2) * 12;
+        targetX = clamp(leadX, -lim.maxX, lim.maxX);
+        targetY = clamp(leadY, -lim.maxY, lim.maxY);
+        if (ball.z < 36 && ball.vz < 0 && Math.abs(ball.vz) < 195 && flickBufferTimer <= 0) {
+          triggerWristFlick(0.76, 'bot');
+        }
       }
+      var bk = Math.min(1, dt * 8.5);
+      paddle.x += (targetX - paddle.x) * bk;
+      paddle.y += (targetY - paddle.y) * bk;
+      paddle.tiltX = clamp(paddle.x / lim.maxX, -1, 1);
+      paddle.tiltY = clamp(paddle.y / lim.maxY, -1, 1);
     } else if (gyroAvailable && hasRawOri) {
-      var dGamma = clamp(wrapAngleDelta(rawGamma - baseGamma), -34, 34) / 34;
-      var dBeta = clamp(rawBeta - baseBeta, -34, 34) / 34;
-      filtTiltX += (dGamma - filtTiltX) * Math.min(1, dt * 13);
-      filtTiltY += (dBeta - filtTiltY) * Math.min(1, dt * 13);
+      var dGamma = clamp(wrapAngleDelta(rawGamma - baseGamma), -fullDeg, fullDeg) / fullDeg;
+      var dBeta = clamp(rawBeta - baseBeta, -fullDeg, fullDeg) / fullDeg;
+      var fk = Math.min(1, dt * 15);
+      filtTiltX += (dGamma - filtTiltX) * fk;
+      filtTiltY += (dBeta - filtTiltY) * fk;
       paddle.tiltX = filtTiltX;
       paddle.tiltY = filtTiltY;
+
+      targetX = clamp(filtTiltX * lim.maxX, -lim.maxX, lim.maxX);
+      targetY = clamp(filtTiltY * lim.maxY, -lim.maxY, lim.maxY);
+      var pk = Math.min(1, dt * 18);
+      paddle.x += (targetX - paddle.x) * pk;
+      paddle.y += (targetY - paddle.y) * pk;
     } else {
-      paddle.tiltX += (touchTiltX - paddle.tiltX) * Math.min(1, dt * 12);
-      paddle.tiltY += (touchTiltY - paddle.tiltY) * Math.min(1, dt * 12);
+      var tk = Math.min(1, dt * 16);
+      paddle.x += (clamp(touchTargetX, -lim.maxX, lim.maxX) - paddle.x) * tk;
+      paddle.y += (clamp(touchTargetY, -lim.maxY, lim.maxY) - paddle.y) * tk;
+      paddle.tiltX = clamp(paddle.x / lim.maxX, -1, 1);
+      paddle.tiltY = clamp(paddle.y / lim.maxY, -1, 1);
     }
 
-    paddle.x = paddle.tiltX * 16;
-    paddle.y = paddle.tiltY * 16;
+    // Track instantaneous paddle velocity (clamped) for subtle tactile physics & lean
+    var invDt = dt > 0.001 ? (1 / dt) : 60;
+    paddle.vx = clamp((paddle.x - prevPx) * invDt, -420, 420);
+    paddle.vy = clamp((paddle.y - prevPy) * invDt, -420, 420);
 
-    var airDrag = Math.pow(0.84, dt);
-    var sens = getSensMultiplier();
-
-    var tiltAccel = 72 * sens;
-    ball.vx = ball.vx * airDrag + (paddle.tiltX * tiltAccel + wind.x * (ball.z > 6 ? 1.0 : 0.3)) * dt;
-    ball.vy = ball.vy * airDrag + (paddle.tiltY * tiltAccel + wind.y * (ball.z > 6 ? 1.0 : 0.3)) * dt;
+    // 2. Integrate Ball 3D Physics (Option 1: Pure Momentum + Air Drag + Wind!)
+    var airDrag = Math.pow(0.89, dt);
+    var windFactor = ball.z > 6 ? 1.0 : 0.35;
+    ball.vx = ball.vx * airDrag + wind.x * windFactor * dt;
+    ball.vy = ball.vy * airDrag + wind.y * windFactor * dt;
 
     ball.x += ball.vx * dt;
     ball.y += ball.vy * dt;
@@ -12116,6 +12189,7 @@ Teum.Games.paddle_bounce = (function() {
     ball.vz -= GRAVITY * dt;
     ball.z += ball.vz * dt;
 
+    // 3. Check Out-of-Screen Bounds
     var maxX = BOUND_X - curBallR * 0.35;
     var maxY = BOUND_Y - curBallR * 0.35;
     if (ball.x < -maxX) { triggerTurnFail('화면 밖으로 이탈!', 'left', false); return; }
@@ -12123,6 +12197,7 @@ Teum.Games.paddle_bounce = (function() {
     if (ball.y < -maxY) { triggerTurnFail('화면 밖으로 이탈!', 'top', false); return; }
     if (ball.y >  maxY) { triggerTurnFail('화면 밖으로 이탈!', 'bottom', false); return; }
 
+    // 4. Check Paddle Contact at z <= 0
     if (ball.z <= 0 && ball.vz < 0) {
       var dist = Math.hypot(ball.x - paddle.x, ball.y - paddle.y);
       if (dist <= curPaddleR + curBallR * 0.45) {
@@ -12133,6 +12208,7 @@ Teum.Games.paddle_bounce = (function() {
       }
     }
 
+    // 5. Stream real-time spectator frames in online challenge mode (~12.5 Hz)
     if (S.mode === 'challenge' && S.playType === 'online' && Teum.Net) {
       var now = Date.now();
       if (now - lastNetSendTs >= 80) {
@@ -12143,6 +12219,8 @@ Teum.Games.paddle_bounce = (function() {
           x: Math.round(ball.x * 10) / 10,
           y: Math.round(ball.y * 10) / 10,
           z: Math.round(ball.z * 10) / 10,
+          px: Math.round(paddle.x * 10) / 10,
+          py: Math.round(paddle.y * 10) / 10,
           tiltX: Math.round(paddle.tiltX * 100) / 100,
           tiltY: Math.round(paddle.tiltY * 100) / 100,
           wx: Math.round(wind.x),
@@ -12156,7 +12234,7 @@ Teum.Games.paddle_bounce = (function() {
   }
 
   // -----------------------------------------------------------------------
-  // Top-Down 2.5D Ghibli Renderer (Dedicated Sprites + Dynamic 2.5D Lighting)
+  // Top-Down 2.5D Ghibli Renderer (Free-Moving Paddle + Zero-Point Anchor)
   // -----------------------------------------------------------------------
   function drawBackground(ctx, W, H) {
     var img = (Teum.state.gameId === 'paddle_versus') ? bgVersusImg : bgCoopImg;
@@ -12183,11 +12261,28 @@ Teum.Games.paddle_bounce = (function() {
 
     ctx.save();
     Teum.drawRoundRect(ctx, x0, y0, bw, bh, 18);
-    ctx.strokeStyle = 'rgba(59, 46, 38, 0.25)';
+    ctx.strokeStyle = 'rgba(59, 46, 38, 0.26)';
     ctx.lineWidth = 2;
     ctx.setLineDash([7, 6]);
     ctx.stroke();
     ctx.setLineDash([]);
+
+    // Subtle Calibrated Zero-Point Anchor at Screen Center (0, 0)
+    var zcx = v2sx(0);
+    var zcy = v2sy(0);
+    ctx.beginPath();
+    ctx.arc(zcx, zcy, 15 * M.scale, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(59, 46, 38, 0.22)';
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([3, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.moveTo(zcx - 7, zcy); ctx.lineTo(zcx + 7, zcy);
+    ctx.moveTo(zcx, zcy - 7); ctx.lineTo(zcx, zcy + 7);
+    ctx.strokeStyle = 'rgba(59, 46, 38, 0.24)';
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
 
     if (phase === 'playing') {
       var proxX = Math.max(0, (Math.abs(ball.x) - BOUND_X * 0.62) / (BOUND_X * 0.38));
@@ -12264,18 +12359,20 @@ Teum.Games.paddle_bounce = (function() {
     var isVersus = (Teum.state.gameId === 'paddle_versus');
     var pImg = isVersus ? paddleGoldImg : paddleRedImg;
 
-    var tiltMag = Math.min(1, Math.hypot(paddle.tiltX, paddle.tiltY));
-    var scaleX = 1.0 - Math.abs(paddle.tiltX) * 0.085;
-    var scaleY = 1.0 - Math.abs(paddle.tiltY) * 0.085;
+    // Subtle organic wrist tilt & movement lean (keeps blade circular collision true)
+    var leanRot = clamp(paddle.vx * 0.00042 + paddle.tiltX * 0.08, -0.18, 0.18);
+    var scaleX = 1.0 - Math.abs(paddle.tiltX) * 0.055;
+    var scaleY = 1.0 - Math.abs(paddle.tiltY) * 0.055;
 
     ctx.save();
     // 1. Dynamic Drop Shadow on Wooden Deck / Stone Patio
-    var shOffX = 8 - paddle.tiltX * 13 + paddle.lift * 7;
-    var shOffY = 17 - paddle.tiltY * 13 + paddle.lift * 15;
+    var shOffX = 8 - paddle.tiltX * 10 + paddle.lift * 7;
+    var shOffY = 17 - paddle.tiltY * 10 + paddle.lift * 15;
     ctx.save();
     ctx.translate(px + shOffX, py + shOffY);
+    ctx.rotate(leanRot);
     ctx.scale(scaleX, scaleY);
-    ctx.fillStyle = 'rgba(42, 26, 14, ' + (0.30 - paddle.lift * 0.08).toFixed(2) + ')';
+    ctx.fillStyle = 'rgba(42, 26, 14, ' + (0.28 - paddle.lift * 0.08).toFixed(2) + ')';
     ctx.beginPath();
     ctx.ellipse(0, 0, rPx * 1.02, rPx * 1.06, 0, 0, Math.PI * 2);
     ctx.fill();
@@ -12285,6 +12382,7 @@ Teum.Games.paddle_bounce = (function() {
 
     // 2. Main Hand-Painted Ghibli Paddle Sprite (aligned 1:1 with curPaddleR!)
     ctx.translate(px, py);
+    ctx.rotate(leanRot);
     ctx.scale(scaleX, scaleY);
 
     if (pImg && pImg.complete && pImg.naturalWidth > 0) {
@@ -12294,7 +12392,6 @@ Teum.Games.paddle_bounce = (function() {
       var offY = -drawH * PAD_BLADE_CY_FRAC;
       ctx.drawImage(pImg, offX, offY, drawW, drawH);
 
-      // Flick / Hit warm sheen overlay clipped to rubber circle
       if (paddle.flickFlash > 0.02 || paddle.hitGlow > 0.02) {
         ctx.save();
         ctx.beginPath();
@@ -12306,7 +12403,6 @@ Teum.Games.paddle_bounce = (function() {
         ctx.restore();
       }
     } else {
-      // Fallback vector paddle
       ctx.beginPath();
       ctx.arc(0, 0, rPx, 0, Math.PI * 2);
       ctx.fillStyle = isVersus ? '#DF7C3E' : '#D24E3E';
@@ -12316,12 +12412,12 @@ Teum.Games.paddle_bounce = (function() {
       ctx.stroke();
     }
 
-    // 3. Sweet Spot Golden Ring at Center
+    // 3. Sweet Spot Golden Ring at Center (30% radius — stable calm zone!)
     ctx.beginPath();
-    ctx.arc(0, 0, rPx * 0.35, 0, Math.PI * 2);
+    ctx.arc(0, 0, rPx * 0.30, 0, Math.PI * 2);
     ctx.strokeStyle = paddle.sweetGlow > 0.05
-      ? ('rgba(255, 242, 145, ' + (0.62 + paddle.sweetGlow * 0.38).toFixed(2) + ')')
-      : 'rgba(255, 248, 214, 0.42)';
+      ? ('rgba(255, 242, 145, ' + (0.65 + paddle.sweetGlow * 0.35).toFixed(2) + ')')
+      : 'rgba(255, 248, 214, 0.45)';
     ctx.lineWidth = paddle.sweetGlow > 0.05 ? 3.2 : 1.7;
     ctx.stroke();
 
@@ -12333,20 +12429,6 @@ Teum.Games.paddle_bounce = (function() {
     ctx.setLineDash([4, 5]);
     ctx.stroke();
     ctx.setLineDash([]);
-
-    // 5. Live Tilt Direction Indicator Bubble on Rim
-    if (tiltMag > 0.06) {
-      var ang = Math.atan2(paddle.tiltY, paddle.tiltX);
-      var bx = Math.cos(ang) * (rPx - 6);
-      var by = Math.sin(ang) * (rPx - 6);
-      ctx.beginPath();
-      ctx.arc(bx, by, 4 + tiltMag * 3.5, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255, 244, 168, ' + (0.50 + tiltMag * 0.48).toFixed(2) + ')';
-      ctx.fill();
-      ctx.strokeStyle = '#3B2E26';
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-    }
 
     ctx.restore();
   }
@@ -12373,12 +12455,13 @@ Teum.Games.paddle_bounce = (function() {
       ctx.fill();
       ctx.restore();
 
-      if (phase === 'playing' && ball.z > 22) {
+      // Clear landing target reticle on playfield (green/cream if paddle is under ball, coral if you need to chase!)
+      if (phase === 'playing' && ball.z > 16) {
         ctx.save();
         ctx.beginPath();
-        ctx.arc(bx, by, curBallR * M.scale * 0.65, 0, Math.PI * 2);
-        ctx.strokeStyle = onPad ? 'rgba(255, 250, 224, 0.55)' : 'rgba(223, 86, 66, 0.78)';
-        ctx.lineWidth = 1.6;
+        ctx.arc(bx, by, curBallR * M.scale * 0.72, 0, Math.PI * 2);
+        ctx.strokeStyle = onPad ? 'rgba(255, 250, 224, 0.68)' : 'rgba(223, 86, 66, 0.88)';
+        ctx.lineWidth = onPad ? 1.8 : 2.4;
         ctx.stroke();
         ctx.restore();
       }
@@ -12815,9 +12898,9 @@ Teum.UI = (function() {
       } else if (S.gameId === 'half_slice') {
         infoTxt.textContent = '선택한 난이도 메뉴 중 랜덤 1종이 출제되며, 절반(50:50)에서 가장 멀리 자른 1명이 벌칙에 당첨됩니다.';
       } else if (S.gameId === 'paddle_versus') {
-        infoTxt.textContent = '자이로 기울기 + 손목 톡톡 치기로 최대한 많이 튕기세요! 가장 적은 횟수의 꼴찌 1명이 벌칙에 당첨됩니다.';
+        infoTxt.textContent = '영점 기준 자이로 이동 + 손목 톡톡 치기로 최대한 많이 튕기세요! 가장 적은 횟수의 꼴찌 1명이 벌칙에 당첨됩니다.';
       } else if (S.gameId === 'paddle_rally') {
-        infoTxt.textContent = '폰을 탁구채처럼 들고 손목 톡톡 치기로 목표 횟수 달성! 2·3단계 비밀 보상은 GO 선택 시 오픈됩니다.';
+        infoTxt.textContent = '영점 기준으로 탁구채를 상하좌우 이동 & 손목 톡톡 치기로 목표 달성! 2·3단계 비밀 보상은 GO 선택 시 오픈됩니다.';
       } else {
         infoTxt.textContent = '1단계 보상은 연습부터 공개되며, 2·3단계 비밀 보상은 GO 선택 시 오픈됩니다.';
       }
@@ -13311,7 +13394,7 @@ Teum.UI = (function() {
       var mNm = (Teum.state.rule && Teum.state.rule.menuName) ? Teum.state.rule.menuName : '랜덤 메뉴';
       $('turn-pass-sub').textContent = '메뉴: ' + mNm + ' · 50:50에 가장 가깝게 한 번에 그어주세요!';
     } else if (Teum.state.gameId === 'paddle_versus') {
-      $('turn-pass-sub').textContent = '폰을 탁구채처럼 들고 영점을 맞춰 최대한 많이 튕기세요!';
+      $('turn-pass-sub').textContent = '영점을 맞추고 탁구채를 상하좌우로 움직여 최대한 많이 튕기세요!';
     } else {
       var unit = Teum.state.rule.gameId === 'tower' ? '층' : (Teum.state.rule.gameId === 'alkkagi' ? '알' : '');
       $('turn-pass-sub').textContent = '집중해서 이어가세요! (현재 ' + Teum.state.attemptSuccessCount + '/' + Teum.state.rule.targetCount + unit + ')';
